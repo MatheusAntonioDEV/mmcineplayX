@@ -420,6 +420,54 @@
     cursor: default;
   }
 
+  /* destaque no botão que deve ser clicado na tela real do Drive */
+  .gdrive-mock .mock-highlight-wrap {
+    position: relative;
+    display: inline-block;
+    margin-top: 30px;
+  }
+  .gdrive-mock .mock-arrow {
+    position: absolute;
+    top: -38px;
+    left: 50%;
+    transform: translateX(-50%);
+    color: #00a8b0;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+    white-space: nowrap;
+    animation: mockBounce 1.2s ease-in-out infinite;
+  }
+  .gdrive-mock .mock-arrow::after {
+    content: "";
+    display: block;
+    margin: 3px auto 0;
+    width: 0;
+    height: 0;
+    border-left: 7px solid transparent;
+    border-right: 7px solid transparent;
+    border-top: 10px solid #00a8b0;
+  }
+  .gdrive-mock .mock-btn-target {
+    margin-top: 0 !important;
+    padding: 10px 16px;
+    border: 2px solid #00a8b0 !important;
+    background: #e6feff !important;
+    color: #062a2c !important;
+    font-weight: 700;
+    box-shadow: 0 0 0 4px rgba(0,168,176,0.18), 0 0 18px rgba(0,168,176,0.45);
+    animation: mockGlow 1.5s ease-in-out infinite;
+  }
+  @keyframes mockBounce {
+    0%, 100% { transform: translateX(-50%) translateY(0); }
+    50%      { transform: translateX(-50%) translateY(5px); }
+  }
+  @keyframes mockGlow {
+    0%, 100% { box-shadow: 0 0 0 4px rgba(0,168,176,0.18), 0 0 18px rgba(0,168,176,0.45); }
+    50%      { box-shadow: 0 0 0 7px rgba(0,168,176,0.28), 0 0 26px rgba(0,168,176,0.8); }
+  }
+
   .drive-modal-check {
     display: flex;
     align-items: center;
@@ -508,7 +556,10 @@
       <p>
         O arquivo <span class="gdrive-file" id="mockFileName">Resident Evil (2026).mp4</span> (2,1G) é muito grande para a verificação de vírus do Google. Você ainda quer fazer o download?
       </p>
-      <button type="button">Fazer o download mesmo assim</button>
+      <div class="mock-highlight-wrap">
+        <div class="mock-arrow">Clique aqui</div>
+        <button type="button" class="mock-btn-target">Fazer o download mesmo assim</button>
+      </div>
     </div>
 
     <label class="drive-modal-check">
