@@ -278,7 +278,7 @@
   const TMDB_API_KEY = '00107471ff5d7366970d39e8a7bf635d';
   const TMDB_LANG = 'pt-BR';
   const TMDB_IMG = 'https://image.tmdb.org/t/p/';
-  const TMDB_CACHE_KEY = 'mmcineplay_tmdb_v1';
+  const TMDB_CACHE_KEY = 'mmcineplay_tmdb_v2';
   const TMDB_CACHE_TTL = 7 * 24 * 60 * 60 * 1000;
 
   let catalog = [];
@@ -291,6 +291,23 @@
   const overlayInner = document.getElementById('overlayInner');
   const overlayClose = document.getElementById('overlayClose');
 
+  // ---------- Título limpo ----------
+  function cleanTitle(raw) {
+    if (!raw) return '';
+    let s = String(raw);
+    s = s.replace(/\.(mp4|mkv|avi|mov|webm)$/i, '');
+    s = s.replace(/[\(\[\{]\s*(19|20)\d{2}\s*[\)\]\}]/g, ' ');
+    s = s.replace(/\b(1080p|720p|480p|2160p|4k|uhd|web-dl|webrip|bluray|brrip|hdtv|h264|x264|hevc|x265|aac|ac3|dts|dual|audio|legendado|dublado|completo)\b/gi, ' ');
+    s = s.replace(/\s+(19|20)\d{2}\s*$/g, ' ');
+    s = s.replace(/\s+/g, ' ').trim();
+    return s;
+  }
+  function yearFromTitle(raw) {
+    if (!raw) return '';
+    const m = String(raw).match(/(19|20)\d{2}/);
+    return m ? m[0] : '';
+  }
+
   // ---------- TMDB ----------
   function readCache() {
     try { return JSON.parse(localStorage.getItem(TMDB_CACHE_KEY) || '{}'); }
@@ -299,11 +316,39 @@
   function writeCache(c) {
     try { localStorage.setItem(TMDB_CACHE_KEY, JSON.stringify(c)); } catch (_) {}
   }
+  async function searchTmdb(type, query, year) {
+    if (!query) return [];
+    const yearParam = year
+      ? (type === 'movie' ? `&year=${year}` : `&first_air_date_year=${year}`)
+      : '';
+    const r = await fetch(
+      `https://api.themoviedb.org/3/search/${type}?api_key=${TMDB_API_KEY}&language=${TMDB_LANG}&query=${encodeURIComponent(query)}${yearParam}`
+    );
+    if (!r.ok) return [];
+    const j = await r.json();
+    return j.results || [];
+  }
+  function pickBest(results, desiredYear) {
+    if (!results || results.length === 0) return null;
+    if (!desiredYear) return results[0];
+    const scored = results.map((r) => {
+      const d = r.release_date || r.first_air_date || '';
+      const y = d ? parseInt(d.slice(0, 4), 10) : 0;
+      const diff = y && desiredYear ? Math.abs(y - desiredYear) : 9999;
+      return { r, diff, pop: r.popularity || 0 };
+    });
+    scored.sort((a, b) => a.diff - b.diff || b.pop - a.pop);
+    return scored[0].r;
+  }
   async function fetchTmdb(item) {
     if (!TMDB_API_KEY) return null;
     const type = item.tmdbType || (item.type === 'movie' ? 'movie' : 'tv');
+    const rawTitle = item.title || item.series || '';
+    const clean = cleanTitle(rawTitle);
+    const year = item.year || yearFromTitle(rawTitle) || '';
+
     const cache = readCache();
-    const cacheKey = `${type}:${item.tmdbId || item.title}:${item.year || ''}`;
+    const cacheKey = `${type}:${item.tmdbId || clean}:${year}`;
     const hit = cache[cacheKey];
     if (hit && Date.now() - hit.ts < TMDB_CACHE_TTL) return hit.data;
 
@@ -314,18 +359,26 @@
           `https://api.themoviedb.org/3/${type}/${item.tmdbId}?api_key=${TMDB_API_KEY}&language=${TMDB_LANG}`
         );
         if (r.ok) data = await r.json();
-      } else {
-        const q = encodeURIComponent(item.title || item.series || '');
-        const yearParam = type === 'movie'
-          ? (item.year ? `&year=${item.year}` : '')
-          : (item.year ? `&first_air_date_year=${item.year}` : '');
-        const r = await fetch(
-          `https://api.themoviedb.org/3/search/${type}?api_key=${TMDB_API_KEY}&language=${TMDB_LANG}&query=${q}${yearParam}`
-        );
-        if (r.ok) {
-          const j = await r.json();
-          data = (j.results && j.results[0]) || null;
+      }
+      if (!data && clean) {
+        let results = await searchTmdb(type, clean, year);
+        if (results.length === 0 && year) {
+          results = await searchTmdb(type, clean, null);
         }
+        if (results.length === 0 && clean.includes(':')) {
+          const short = clean.split(':')[0].trim();
+          if (short) results = await searchTmdb(type, short, null);
+        }
+        if (results.length === 0) {
+          const r = await fetch(
+            `https://api.themoviedb.org/3/search/multi?api_key=${TMDB_API_KEY}&language=${TMDB_LANG}&query=${encodeURIComponent(clean)}`
+          );
+          if (r.ok) {
+            const j = await r.json();
+            results = (j.results || []).filter((x) => x.media_type === type);
+          }
+        }
+        data = pickBest(results, parseInt(year, 10) || 0);
       }
     } catch (_) { data = null; }
 
@@ -343,7 +396,7 @@
         voteAverage: 0,
         posterUrl: '',
         backdropUrl: '',
-        releaseYear: ''
+        releaseYear: item.year ? String(item.year) : ''
       };
     }
     const title = tmdb.title || tmdb.name || item.title;
@@ -393,11 +446,12 @@
     return ep.tmdbTitle || ep.title;
   }
   function cardTitle(ep) {
-    return ep.type === 'movie' ? displayTitle(ep) : (ep.series || ep.tmdbTitle || ep.title);
+    if (ep.tmdbFound && ep.tmdbTitle) return ep.tmdbTitle;
+    return ep.type === 'movie' ? ep.title : (ep.series || ep.title);
   }
   function subtitle(ep) {
     if (ep.type === 'movie') return ep.releaseYear || String(ep.year || '');
-    const base = `${ep.series} · T${ep.season} E${ep.episode}`;
+    const base = `T${ep.season} E${ep.episode}`;
     return ep.releaseYear ? `${base} · ${ep.releaseYear}` : base;
   }
   function starIcon() {
