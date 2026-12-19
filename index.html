@@ -204,7 +204,6 @@
   .badge.drive { background: rgba(34,197,94,0.15); color: var(--green); border: 1px solid rgba(34,197,94,0.35); }
   .badge.youtube { background: rgba(239,68,68,0.15); color: var(--red); border: 1px solid rgba(239,68,68,0.35); }
 
-  /* ---------- Overlay ---------- */
   .overlay {
     position: fixed; inset: 0;
     background: rgba(0,0,0,0.94);
@@ -231,7 +230,6 @@
   }
   .overlay-inner iframe { width: 100%; height: 100%; border: 0; display: block; }
 
-  /* Card cinema do Drive */
   .cinema-panel {
     position: relative;
     width: 100%; height: 100%;
@@ -321,6 +319,23 @@
     color: var(--text-dim);
     margin-top: 4px;
   }
+  .stream-note {
+    position: absolute; left: 20px; bottom: 14px;
+    background: rgba(7,11,18,0.85);
+    backdrop-filter: blur(6px);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 10px 14px;
+    display: flex; gap: 10px; align-items: center;
+    font-size: 13px; color: var(--text-dim);
+    z-index: 2;
+  }
+  .stream-note button, .stream-note a {
+    background: var(--cyan); color: #070b12; border: none;
+    border-radius: 6px; padding: 6px 12px;
+    font-weight: 700; font-size: 13px; cursor: pointer;
+    text-decoration: none;
+  }
 
   @media (max-width: 720px) {
     nav { padding: 12px 16px; }
@@ -342,6 +357,7 @@
     }
     .cinema-poster { width: 120px; }
     .cinema-title { font-size: 22px; }
+    .stream-note { left: 10px; right: 10px; bottom: 10px; }
   }
 </style>
 </head>
@@ -385,25 +401,23 @@
   const overlayInner = document.getElementById('overlayInner');
   const overlayClose = document.getElementById('overlayClose');
 
-  // ---------- Regras de fonte ----------
+  // ---------- Fontes ----------
+  function hasYoutube(ep) { return !!(ep.videoId && ep.videoId.length > 5); }
+  function hasDrive(ep) { return !!(ep.driveId && ep.driveId.length > 5); }
+  function sourceCount(ep) { return (hasYoutube(ep) ? 1 : 0) + (hasDrive(ep) ? 1 : 0); }
+
   function youtubeEmbed(ep) {
-    if (ep.source !== 'youtube' || !ep.videoId) return '';
     return `https://www.youtube-nocookie.com/embed/${encodeURIComponent(ep.videoId)}?autoplay=1&rel=0&modestbranding=1`;
   }
   function youtubeWatch(ep) {
-    if (ep.source !== 'youtube' || !ep.videoId) return '';
     return `https://www.youtube.com/watch?v=${encodeURIComponent(ep.videoId)}`;
   }
   function driveView(ep) {
-    if (ep.source !== 'drive' || !ep.driveId) return '';
     return `https://drive.google.com/file/d/${encodeURIComponent(ep.driveId)}/view`;
   }
   function driveDownload(ep) {
-    if (ep.source !== 'drive' || !ep.driveId) return '';
     return `https://drive.google.com/uc?export=download&id=${encodeURIComponent(ep.driveId)}`;
   }
-  function canStream(ep) { return ep.source === 'youtube' && !!ep.videoId; }
-  function canDownload(ep) { return (ep.source === 'youtube' && !!ep.videoId) || (ep.source === 'drive' && !!ep.driveId); }
 
   // ---------- Título limpo ----------
   function cleanTitle(raw) {
@@ -528,19 +542,19 @@
 
   // ---------- Helpers ----------
   function fallbackThumb(ep) {
-    if (ep.source === 'youtube' && ep.videoId) {
+    if (hasYoutube(ep)) {
       return `https://img.youtube.com/vi/${ep.videoId}/hqdefault.jpg`;
     }
-    if (ep.source === 'drive' && ep.driveId) {
+    if (hasDrive(ep)) {
       return `https://lh3.googleusercontent.com/d/${ep.driveId}=w1600`;
     }
     return '';
   }
   function wideThumb(ep) {
-    if (ep.source === 'youtube' && ep.videoId) {
+    if (hasYoutube(ep)) {
       return `https://img.youtube.com/vi/${ep.videoId}/maxresdefault.jpg`;
     }
-    if (ep.source === 'drive' && ep.driveId) {
+    if (hasDrive(ep)) {
       return `https://lh3.googleusercontent.com/d/${ep.driveId}=w1600`;
     }
     return '';
@@ -572,22 +586,41 @@
     return `<svg viewBox="0 0 24 24" fill="currentColor"><path d="M5 20h14v-2H5v2zM12 2v10.5l3.5-3.5 1.4 1.4L12 16.3 7.1 10.4l1.4-1.4L12 12.5V2z"/></svg>`;
   }
 
+  // ---------- Rótulos de botão ----------
+  function playLabels(ep) {
+    const n = sourceCount(ep);
+    const labels = [];
+    if (hasYoutube(ep)) {
+      labels.push({
+        key: 'youtube',
+        text: n > 1 ? 'Reproduzir via YouTube' : 'Reproduzir',
+        primary: true,
+        icon: playIcon()
+      });
+    }
+    if (hasDrive(ep)) {
+      labels.push({
+        key: 'drive',
+        text: n > 1 ? 'Reproduzir via Drive' : 'Reproduzir',
+        primary: !hasYoutube(ep),
+        icon: playIcon()
+      });
+    }
+    return labels;
+  }
+
   // ---------- Render ----------
   function heroActionButtons(ep) {
     const parts = [];
-    if (canStream(ep)) {
-      parts.push(`<button class="btn btn-primary" id="heroPlay">
-        ${playIcon()}
-        Assistir no YouTube
-      </button>`);
-    }
-    if (canDownload(ep)) {
-      const cls = canStream(ep) ? 'btn-ghost' : 'btn-primary';
-      const label = ep.source === 'drive' ? 'Reproduzir' : 'Baixar do YouTube';
-      parts.push(`<button class="btn ${cls}" id="heroDownload">
-        ${ep.source === 'drive' ? playIcon() : downloadIcon()}
-        ${label}
-      </button>`);
+    const labels = playLabels(ep);
+    labels.forEach((b) => {
+      const cls = b.primary ? 'btn-primary' : 'btn-ghost';
+      parts.push(`<button class="btn ${cls}" data-action="play-${b.key}">${b.icon} ${b.text}</button>`);
+    });
+    if (hasDrive(ep)) {
+      parts.push(`<a class="btn btn-ghost" href="${driveDownload(ep)}" target="_blank" rel="noopener">${downloadIcon()} Baixar arquivo</a>`);
+    } else if (hasYoutube(ep)) {
+      parts.push(`<a class="btn btn-ghost" href="${youtubeWatch(ep)}" target="_blank" rel="noopener">${downloadIcon()} Abrir no YouTube</a>`);
     }
     return parts.join('');
   }
@@ -606,8 +639,8 @@
     const meta = [];
     if (featured.type === 'movie') meta.push(featured.releaseYear || featured.year);
     else meta.push(`T${featured.season} E${featured.episode}`);
-    if (featured.source === 'youtube') meta.push('YouTube');
-    if (featured.source === 'drive') meta.push('Google Drive');
+    if (hasYoutube(featured)) meta.push('YouTube');
+    if (hasDrive(featured)) meta.push('Google Drive');
     const scoreHtml = featured.voteAverage
       ? `<span class="score">${starIcon()}${featured.voteAverage.toFixed(1)}</span>`
       : '';
@@ -622,16 +655,21 @@
       ${overviewHtml}
       <div class="hero-actions">${heroActionButtons(featured)}</div>
     `;
-    const playBtn = document.getElementById('heroPlay');
-    if (playBtn) playBtn.addEventListener('click', () => openOverlay(featured, 'stream'));
-    const dlBtn = document.getElementById('heroDownload');
-    if (dlBtn) dlBtn.addEventListener('click', () => openOverlay(featured, 'download'));
+
+    heroContent.querySelectorAll('[data-action]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const act = btn.getAttribute('data-action');
+        if (act === 'play-youtube') openStream(featured);
+        if (act === 'play-drive') openCinema(featured);
+      });
+    });
   }
 
-  function sourceBadge(ep) {
-    if (ep.source === 'drive') return '<span class="badge drive">Drive</span>';
-    if (ep.source === 'youtube') return '<span class="badge youtube">YouTube</span>';
-    return '';
+  function sourceBadges(ep) {
+    const b = [];
+    if (hasYoutube(ep)) b.push('<span class="badge youtube">YouTube</span>');
+    if (hasDrive(ep)) b.push('<span class="badge drive">Drive</span>');
+    return b.join('');
   }
 
   function cardHtml(ep) {
@@ -643,21 +681,18 @@
       ? `<img src="${img.url}" alt="${displayTitle(ep)}" loading="lazy"
              onerror="this.src='${fallbackThumb(ep)}'; this.onerror=null;" />`
       : '';
-    const playSvg = canStream(ep)
-      ? '<path d="M8 5v14l11-7z"/>'
-      : '<path d="M8 5v14l11-7z"/>';
     return `
       <div class="card" data-id="${ep.id}">
         <div class="card-thumb ${img.cls}">
           ${imgHtml}
           <div class="card-play">
             <div class="card-play-circle">
-              <svg viewBox="0 0 24 24" fill="currentColor">${playSvg}</svg>
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
             </div>
           </div>
         </div>
         <div class="card-info">
-          <div class="card-name">${typeBadge}${sourceBadge(ep)}${cardTitle(ep)}</div>
+          <div class="card-name">${typeBadge}${sourceBadges(ep)}${cardTitle(ep)}</div>
           <div class="card-sub">${subtitle(ep)}</div>
         </div>
       </div>
@@ -695,52 +730,70 @@
       el.addEventListener('click', () => {
         const id = el.getAttribute('data-id');
         const found = catalog.find((e) => e.id === id);
-        if (found) openOverlay(found, canStream(found) ? 'stream' : 'download');
+        if (!found) return;
+        if (hasYoutube(found) && !hasDrive(found)) {
+          openStream(found);
+        } else {
+          openCinema(found);
+        }
       });
     });
   }
 
   function buildStreamPanel(ep) {
     const embed = youtubeEmbed(ep);
+    const extras = [];
+    extras.push(`<button id="overlayDownloadBtn">Baixar vídeo</button>`);
+    if (hasDrive(ep)) {
+      extras.push(`<button id="overlayDriveBtn">Reproduzir via Drive</button>`);
+    }
     return `
       <iframe src="${embed}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
-      <div class="overlay-note" style="position:absolute;left:20px;bottom:14px;background:rgba(7,11,18,0.85);backdrop-filter:blur(6px);border:1px solid var(--line);border-radius:8px;padding:10px 14px;display:flex;gap:10px;align-items:center;font-size:13px;color:var(--text-dim);z-index:2;">
+      <div class="stream-note">
         <span>Tocando no YouTube</span>
-        <button id="overlayDownloadBtn" style="background:var(--cyan);color:#070b12;border:none;border-radius:6px;padding:6px 12px;font-weight:700;font-size:13px;cursor:pointer;">Baixar vídeo</button>
+        ${extras.join('')}
       </div>
     `;
   }
 
   function buildCinemaPanel(ep) {
-    const isDrive = ep.source === 'drive';
     const poster = ep.posterUrl || wideThumb(ep) || '';
     const backdrop = ep.backdropUrl || wideThumb(ep) || '';
     const badges = [];
     badges.push(ep.type === 'movie'
       ? '<span class="badge movie">Filme</span>'
       : '<span class="badge series">Série</span>');
-    badges.push(sourceBadge(ep));
+    if (hasYoutube(ep)) badges.push('<span class="badge youtube">YouTube</span>');
+    if (hasDrive(ep)) badges.push('<span class="badge drive">Drive</span>');
 
     const meta = [];
     if (ep.type === 'movie') meta.push(ep.releaseYear || ep.year);
     else meta.push(`T${ep.season} E${ep.episode}`);
-    if (isDrive) meta.push('Google Drive');
     const scoreHtml = ep.voteAverage
       ? `<span class="score">${starIcon()}${ep.voteAverage.toFixed(1)}</span>`
       : '';
 
-    const overview = ep.overview || (isDrive
-      ? 'Arquivo hospedado no Google Drive.'
-      : 'Vídeo disponível no YouTube.');
+    const overview = ep.overview || 'Escolha por onde quer reproduzir.';
 
+    const labels = playLabels(ep);
     const actions = [];
-    if (isDrive) {
-      actions.push(`<a class="btn btn-primary" href="${driveView(ep)}" target="_blank" rel="noopener">${playIcon()} Reproduzir</a>`);
+    labels.forEach((b) => {
+      const cls = b.primary ? 'btn-primary' : 'btn-ghost';
+      if (b.key === 'youtube') {
+        actions.push(`<button class="btn ${cls}" data-action="play-youtube">${b.icon} ${b.text}</button>`);
+      } else {
+        actions.push(`<a class="btn ${cls}" href="${driveView(ep)}" target="_blank" rel="noopener">${b.icon} ${b.text}</a>`);
+      }
+    });
+    if (hasDrive(ep)) {
       actions.push(`<a class="btn btn-ghost" href="${driveDownload(ep)}" target="_blank" rel="noopener">${downloadIcon()} Baixar arquivo</a>`);
-    } else {
-      actions.push(`<button class="btn btn-primary" id="panelStreamBtn">${playIcon()} Assistir agora</button>`);
+    } else if (hasYoutube(ep)) {
       actions.push(`<a class="btn btn-ghost" href="${youtubeWatch(ep)}" target="_blank" rel="noopener">${downloadIcon()} Abrir no YouTube</a>`);
     }
+
+    const note = hasDrive(ep)
+      ? 'A reprodução via Drive abre em uma nova aba.'
+      : '';
 
     return `
       <div class="cinema-panel">
@@ -753,29 +806,30 @@
           <div class="cinema-info">
             <div class="cinema-badges">${badges.join('')}</div>
             <h2 class="cinema-title">${displayTitle(ep)}</h2>
-            <div class="cinema-meta">
-              ${meta.filter(Boolean).join(' · ')}
-              ${scoreHtml}
-            </div>
+            <div class="cinema-meta">${meta.filter(Boolean).join(' · ')} ${scoreHtml}</div>
             <p class="cinema-overview">${overview}</p>
             <div class="cinema-actions">${actions.join('')}</div>
-            ${isDrive ? '<div class="cinema-note">A reprodução abre no Google Drive em uma nova aba.</div>' : ''}
+            ${note ? `<div class="cinema-note">${note}</div>` : ''}
           </div>
         </div>
       </div>
     `;
   }
 
-  function openOverlay(ep, mode) {
-    if (mode === 'stream' && canStream(ep)) {
-      overlayInner.innerHTML = buildStreamPanel(ep);
-      const dl = document.getElementById('overlayDownloadBtn');
-      if (dl) dl.addEventListener('click', () => openOverlay(ep, 'download'));
-    } else {
-      overlayInner.innerHTML = buildCinemaPanel(ep);
-      const streamBtn = document.getElementById('panelStreamBtn');
-      if (streamBtn) streamBtn.addEventListener('click', () => openOverlay(ep, 'stream'));
-    }
+  function openStream(ep) {
+    overlayInner.innerHTML = buildStreamPanel(ep);
+    const dl = document.getElementById('overlayDownloadBtn');
+    if (dl) dl.addEventListener('click', () => openCinema(ep));
+    const drv = document.getElementById('overlayDriveBtn');
+    if (drv) drv.addEventListener('click', () => window.open(driveView(ep), '_blank', 'noopener'));
+    overlay.classList.add('open');
+  }
+
+  function openCinema(ep) {
+    overlayInner.innerHTML = buildCinemaPanel(ep);
+    overlayInner.querySelectorAll('[data-action="play-youtube"]').forEach((btn) => {
+      btn.addEventListener('click', () => openStream(ep));
+    });
     overlay.classList.add('open');
   }
 
