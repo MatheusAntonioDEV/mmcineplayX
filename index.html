@@ -337,6 +337,114 @@
     text-decoration: none;
   }
 
+  /* ---------- Modal de aviso do Drive ---------- */
+  .drive-modal {
+    position: fixed; inset: 0;
+    background: rgba(0,0,0,0.82);
+    backdrop-filter: blur(6px);
+    z-index: 2000;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+  }
+  .drive-modal.open { display: flex; }
+  .drive-modal-card {
+    width: 100%;
+    max-width: 640px;
+    background: var(--bg-elev);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    box-shadow: 0 24px 80px rgba(0,0,0,0.7);
+    padding: 26px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+  .drive-modal-head {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .drive-modal-head .dot {
+    width: 10px; height: 10px; border-radius: 50%;
+    background: var(--amber);
+    box-shadow: 0 0 12px rgba(245,158,11,0.6);
+  }
+  .drive-modal-title {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 800;
+  }
+  .drive-modal-text {
+    margin: 0;
+    color: #c3ccd8;
+    font-size: 14px;
+    line-height: 1.55;
+  }
+  .drive-modal-text strong { color: #ffffff; }
+
+  .gdrive-mock {
+    background: #ffffff;
+    color: #202124;
+    border-radius: 8px;
+    padding: 22px 24px;
+    font-family: Roboto, Arial, sans-serif;
+    box-shadow: inset 0 0 0 1px #e0e0e0;
+  }
+  .gdrive-mock h4 {
+    margin: 0 0 10px;
+    font-size: 18px;
+    font-weight: 400;
+    color: #202124;
+  }
+  .gdrive-mock p {
+    margin: 0 0 10px;
+    font-size: 14px;
+    color: #5f6368;
+    line-height: 1.45;
+  }
+  .gdrive-mock .gdrive-file {
+    color: #1a73e8;
+    font-weight: 500;
+  }
+  .gdrive-mock button {
+    margin-top: 4px;
+    padding: 8px 14px;
+    font-size: 13px;
+    font-weight: 500;
+    background: #f1f3f4;
+    color: #202124;
+    border: 1px solid #dadce0;
+    border-radius: 4px;
+    cursor: default;
+  }
+
+  .drive-modal-check {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--text-dim);
+    font-size: 13px;
+    cursor: pointer;
+    user-select: none;
+  }
+  .drive-modal-check input {
+    width: 16px; height: 16px;
+    accent-color: var(--cyan);
+    cursor: pointer;
+  }
+  .drive-modal-actions {
+    display: flex;
+    gap: 10px;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+  }
+  .drive-modal-actions .btn {
+    padding: 10px 18px;
+    font-size: 14px;
+  }
+
   @media (max-width: 720px) {
     nav { padding: 12px 16px; }
     .search { width: 160px; }
@@ -358,6 +466,7 @@
     .cinema-poster { width: 120px; }
     .cinema-title { font-size: 22px; }
     .stream-note { left: 10px; right: 10px; bottom: 10px; }
+    .drive-modal-card { padding: 18px; }
   }
 </style>
 </head>
@@ -383,6 +492,37 @@
   <div class="overlay-inner" id="overlayInner"></div>
 </div>
 
+<!-- Modal de aviso do Google Drive -->
+<div class="drive-modal" id="driveModal">
+  <div class="drive-modal-card">
+    <div class="drive-modal-head">
+      <span class="dot"></span>
+      <h3 class="drive-modal-title">Aviso do Google Drive</h3>
+    </div>
+    <p class="drive-modal-text">
+      Como o arquivo passa de 100 MB, o Google Drive pode exibir uma tela de verificação antes de iniciar o download. Quando isso acontecer, clique em <strong>"Fazer o download mesmo assim"</strong>:
+    </p>
+
+    <div class="gdrive-mock">
+      <h4>O Google Drive não pode fazer a verificação de vírus neste arquivo.</h4>
+      <p>
+        O arquivo <span class="gdrive-file" id="mockFileName">Resident Evil (2026).mp4</span> (2,1G) é muito grande para a verificação de vírus do Google. Você ainda quer fazer o download?
+      </p>
+      <button type="button">Fazer o download mesmo assim</button>
+    </div>
+
+    <label class="drive-modal-check">
+      <input type="checkbox" id="driveDontShowAgain" />
+      <span>Não mostrar isso novamente</span>
+    </label>
+
+    <div class="drive-modal-actions">
+      <button class="btn btn-ghost" id="driveModalCancel">Cancelar</button>
+      <button class="btn btn-primary" id="driveModalConfirm">Entendi, abrir download</button>
+    </div>
+  </div>
+</div>
+
 <script>
   // ====== CONFIG TMDB ======
   const TMDB_API_KEY = '00107471ff5d7366970d39e8a7bf635d';
@@ -390,6 +530,7 @@
   const TMDB_IMG = 'https://image.tmdb.org/t/p/';
   const TMDB_CACHE_KEY = 'mmcineplay_tmdb_v2';
   const TMDB_CACHE_TTL = 7 * 24 * 60 * 60 * 1000;
+  const DRIVE_ACK_KEY = 'mmcineplay_drive_dl_ack_v1';
 
   let catalog = [];
   const nav = document.getElementById('nav');
@@ -400,6 +541,54 @@
   const overlay = document.getElementById('overlay');
   const overlayInner = document.getElementById('overlayInner');
   const overlayClose = document.getElementById('overlayClose');
+
+  const driveModal = document.getElementById('driveModal');
+  const driveDontShowAgain = document.getElementById('driveDontShowAgain');
+  const driveModalCancel = document.getElementById('driveModalCancel');
+  const driveModalConfirm = document.getElementById('driveModalConfirm');
+  const mockFileName = document.getElementById('mockFileName');
+
+  let pendingDriveUrl = null;
+
+  function hasDriveAck() {
+    try { return localStorage.getItem(DRIVE_ACK_KEY) === '1'; }
+    catch (_) { return false; }
+  }
+  function setDriveAck() {
+    try { localStorage.setItem(DRIVE_ACK_KEY, '1'); } catch (_) {}
+  }
+
+  function requestDriveDownload(url, label) {
+    if (!url) return;
+    if (hasDriveAck()) {
+      window.open(url, '_blank', 'noopener');
+      return;
+    }
+    pendingDriveUrl = url;
+    mockFileName.textContent = label || 'arquivo.mp4';
+    driveDontShowAgain.checked = false;
+    driveModal.classList.add('open');
+  }
+
+  driveModalCancel.addEventListener('click', () => {
+    pendingDriveUrl = null;
+    driveModal.classList.remove('open');
+  });
+
+  driveModalConfirm.addEventListener('click', () => {
+    if (driveDontShowAgain.checked) setDriveAck();
+    const url = pendingDriveUrl;
+    pendingDriveUrl = null;
+    driveModal.classList.remove('open');
+    if (url) window.open(url, '_blank', 'noopener');
+  });
+
+  driveModal.addEventListener('click', (e) => {
+    if (e.target === driveModal) {
+      pendingDriveUrl = null;
+      driveModal.classList.remove('open');
+    }
+  });
 
   // ---------- Fontes ----------
   function hasYoutube(ep) { return !!(ep.videoId && ep.videoId.length > 5); }
@@ -417,6 +606,10 @@
   }
   function driveDownload(ep) {
     return `https://drive.google.com/uc?export=download&id=${encodeURIComponent(ep.driveId)}`;
+  }
+  function driveDownloadLabel(ep) {
+    const base = ep.title || ep.series || 'arquivo';
+    return `${base}.mp4`;
   }
 
   // ---------- Título limpo ----------
@@ -618,7 +811,7 @@
       parts.push(`<button class="btn ${cls}" data-action="play-${b.key}">${b.icon} ${b.text}</button>`);
     });
     if (hasDrive(ep)) {
-      parts.push(`<a class="btn btn-ghost" href="${driveDownload(ep)}" target="_blank" rel="noopener">${downloadIcon()} Baixar arquivo</a>`);
+      parts.push(`<button class="btn btn-ghost" data-action="download-drive">${downloadIcon()} Baixar arquivo</button>`);
     } else if (hasYoutube(ep)) {
       parts.push(`<a class="btn btn-ghost" href="${youtubeWatch(ep)}" target="_blank" rel="noopener">${downloadIcon()} Abrir no YouTube</a>`);
     }
@@ -661,6 +854,9 @@
         const act = btn.getAttribute('data-action');
         if (act === 'play-youtube') openStream(featured);
         if (act === 'play-drive') openCinema(featured);
+        if (act === 'download-drive') {
+          requestDriveDownload(driveDownload(featured), driveDownloadLabel(featured));
+        }
       });
     });
   }
@@ -786,7 +982,7 @@
       }
     });
     if (hasDrive(ep)) {
-      actions.push(`<a class="btn btn-ghost" href="${driveDownload(ep)}" target="_blank" rel="noopener">${downloadIcon()} Baixar arquivo</a>`);
+      actions.push(`<button class="btn btn-ghost" data-action="download-drive">${downloadIcon()} Baixar arquivo</button>`);
     } else if (hasYoutube(ep)) {
       actions.push(`<a class="btn btn-ghost" href="${youtubeWatch(ep)}" target="_blank" rel="noopener">${downloadIcon()} Abrir no YouTube</a>`);
     }
@@ -830,6 +1026,11 @@
     overlayInner.querySelectorAll('[data-action="play-youtube"]').forEach((btn) => {
       btn.addEventListener('click', () => openStream(ep));
     });
+    overlayInner.querySelectorAll('[data-action="download-drive"]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        requestDriveDownload(driveDownload(ep), driveDownloadLabel(ep));
+      });
+    });
     overlay.classList.add('open');
   }
 
@@ -839,7 +1040,16 @@
   }
   overlayClose.addEventListener('click', closeOverlay);
   overlay.addEventListener('click', (e) => { if (e.target === overlay) closeOverlay(); });
-  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeOverlay(); });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+      if (driveModal.classList.contains('open')) {
+        pendingDriveUrl = null;
+        driveModal.classList.remove('open');
+      } else {
+        closeOverlay();
+      }
+    }
+  });
 
   searchEl.addEventListener('input', () => renderRows(searchEl.value));
   window.addEventListener('scroll', () => {
