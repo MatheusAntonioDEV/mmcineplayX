@@ -13,7 +13,6 @@
     --text: #e8f0f7;
     --text-dim: #7a8799;
     --cyan: #00d9e0;
-    --cyan-soft: #0891b2;
     --violet: #a855f7;
     --amber: #f59e0b;
     --red: #ef4444;
@@ -31,14 +30,9 @@
   ::-webkit-scrollbar-thumb { background: #233043; border-radius: 4px; }
   ::-webkit-scrollbar-track { background: transparent; }
 
-  /* ---------- Navbar ---------- */
   nav {
-    position: fixed;
-    top: 0; left: 0; right: 0;
-    z-index: 100;
-    display: flex;
-    align-items: center;
-    gap: 16px;
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; gap: 16px;
     padding: 14px 28px;
     background: linear-gradient(to bottom, rgba(7,11,18,0.95), rgba(7,11,18,0.0));
     transition: background 0.3s ease;
@@ -48,28 +42,15 @@
     backdrop-filter: blur(12px);
     border-bottom: 1px solid var(--line);
   }
-  .logo {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    font-weight: 800;
-    font-size: 20px;
-    letter-spacing: -0.5px;
-  }
+  .logo { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 20px; letter-spacing: -0.5px; }
   .logo-mark {
-    width: 32px; height: 32px;
-    display: grid; place-items: center;
+    width: 32px; height: 32px; display: grid; place-items: center;
     background: linear-gradient(135deg, var(--cyan), var(--violet));
-    border-radius: 8px;
-    font-size: 14px;
-    font-weight: 900;
-    color: #070b12;
+    border-radius: 8px; font-size: 14px; font-weight: 900; color: #070b12;
   }
   .logo-text {
     background: linear-gradient(90deg, #ffffff 0%, var(--cyan) 100%);
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
+    -webkit-background-clip: text; background-clip: text; color: transparent;
   }
   .search {
     margin-left: auto;
@@ -77,104 +58,68 @@
     border: 1px solid var(--line);
     border-radius: 8px;
     padding: 8px 14px 8px 36px;
-    color: var(--text);
-    font-size: 14px;
-    width: 260px;
-    outline: none;
-    position: relative;
+    color: var(--text); font-size: 14px; width: 260px; outline: none;
     background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='%237a8799' viewBox='0 0 24 24'><path d='M15.5 14h-.79l-.28-.27A6.471 6.471 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z'/></svg>");
-    background-repeat: no-repeat;
-    background-position: 12px center;
+    background-repeat: no-repeat; background-position: 12px center;
   }
   .search:focus { border-color: var(--cyan); }
 
-  /* ---------- Hero ---------- */
-  .hero {
-    position: relative;
-    height: 78vh;
-    min-height: 500px;
-    width: 100%;
-    overflow: hidden;
-  }
+  .hero { position: relative; height: 82vh; min-height: 520px; width: 100%; overflow: hidden; }
   .hero-bg {
-    position: absolute;
-    inset: 0;
-    background-size: cover;
-    background-position: center 30%;
+    position: absolute; inset: 0;
+    background-size: cover; background-position: center 30%;
     background-color: #0a1018;
+    transition: background-image 0.4s ease;
   }
   .hero-bg::after {
     content: "";
-    position: absolute;
-    inset: 0;
+    position: absolute; inset: 0;
     background:
       linear-gradient(to top, var(--bg) 0%, rgba(7,11,18,0.4) 45%, rgba(7,11,18,0.1) 100%),
       linear-gradient(to right, rgba(7,11,18,0.95) 0%, rgba(7,11,18,0.6) 40%, transparent 70%);
   }
   .hero-content {
-    position: relative;
-    z-index: 2;
-    height: 100%;
-    display: flex;
-    flex-direction: column;
-    justify-content: flex-end;
-    padding: 0 28px 90px;
-    max-width: 720px;
+    position: relative; z-index: 2; height: 100%;
+    display: flex; flex-direction: column; justify-content: flex-end;
+    padding: 0 28px 90px; max-width: 760px;
   }
   .hero-badge {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
+    display: inline-flex; align-items: center; gap: 6px;
     padding: 4px 10px;
     background: rgba(0,217,224,0.12);
     border: 1px solid rgba(0,217,224,0.35);
-    border-radius: 4px;
-    color: var(--cyan);
-    font-size: 11px;
-    font-weight: 700;
-    letter-spacing: 1px;
-    text-transform: uppercase;
-    width: fit-content;
-    margin-bottom: 12px;
+    border-radius: 4px; color: var(--cyan);
+    font-size: 11px; font-weight: 700; letter-spacing: 1px;
+    text-transform: uppercase; width: fit-content; margin-bottom: 12px;
   }
   .hero-title {
-    font-size: 58px;
-    font-weight: 900;
-    line-height: 1.05;
-    letter-spacing: -2px;
-    margin: 0 0 12px;
+    font-size: 58px; font-weight: 900; line-height: 1.05;
+    letter-spacing: -2px; margin: 0 0 12px;
     text-shadow: 0 4px 24px rgba(0,0,0,0.6);
   }
   .hero-meta {
-    color: var(--text-dim);
-    font-size: 14px;
-    margin-bottom: 16px;
-    display: flex;
-    gap: 12px;
-    align-items: center;
+    color: var(--text-dim); font-size: 14px; margin-bottom: 10px;
+    display: flex; gap: 14px; align-items: center; flex-wrap: wrap;
   }
-  .hero-actions {
-    display: flex;
-    gap: 10px;
-    margin-top: 4px;
+  .hero-meta .score {
+    color: var(--amber); font-weight: 700; display: inline-flex; align-items: center; gap: 4px;
   }
+  .hero-meta .score svg { width: 14px; height: 14px; }
+  .hero-overview {
+    color: #c3ccd8; font-size: 14px; line-height: 1.5;
+    margin: 0 0 18px; max-width: 560px;
+    display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;
+    text-shadow: 0 2px 8px rgba(0,0,0,0.7);
+  }
+  .hero-actions { display: flex; gap: 10px; margin-top: 4px; }
   .btn {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    padding: 12px 22px;
-    border-radius: 6px;
-    font-weight: 700;
-    font-size: 15px;
-    border: none;
-    cursor: pointer;
-    transition: transform 0.15s ease, background 0.2s ease;
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 12px 22px; border-radius: 6px;
+    font-weight: 700; font-size: 15px; border: none;
+    cursor: pointer; transition: transform 0.15s ease, background 0.2s ease;
   }
   .btn:hover { transform: translateY(-1px); }
-  .btn-primary {
-    background: var(--cyan);
-    color: #070b12;
-  }
+  .btn-primary { background: var(--cyan); color: #070b12; }
   .btn-primary:hover { background: #22eef5; }
   .btn-ghost {
     background: rgba(255,255,255,0.14);
@@ -184,196 +129,124 @@
   .btn-ghost:hover { background: rgba(255,255,255,0.22); }
   .btn svg { width: 18px; height: 18px; }
 
-  /* ---------- Fileiras ---------- */
   main { padding-bottom: 60px; margin-top: -60px; position: relative; z-index: 3; }
   .row { margin-bottom: 34px; }
   .row-title {
-    font-size: 18px;
-    font-weight: 700;
-    margin: 0 0 12px;
-    padding: 0 28px;
-    color: var(--text);
+    font-size: 18px; font-weight: 700; margin: 0 0 12px;
+    padding: 0 28px; color: var(--text);
   }
   .row-list {
-    display: flex;
-    gap: 12px;
-    padding: 0 28px 20px;
+    display: flex; gap: 14px;
+    padding: 0 28px 22px;
     overflow-x: auto;
     scroll-snap-type: x proximity;
     scrollbar-width: none;
   }
   .row-list::-webkit-scrollbar { display: none; }
 
-  /* ---------- Card ---------- */
   .card {
-    flex: 0 0 auto;
-    width: 240px;
+    flex: 0 0 auto; width: 200px;
     scroll-snap-align: start;
-    position: relative;
-    cursor: pointer;
+    position: relative; cursor: pointer;
     transition: transform 0.25s ease;
     border-radius: 8px;
   }
   .card:hover { transform: scale(1.06); z-index: 5; }
   .card-thumb {
-    position: relative;
-    width: 100%;
-    aspect-ratio: 16 / 9;
-    border-radius: 8px;
-    overflow: hidden;
+    position: relative; width: 100%;
+    border-radius: 8px; overflow: hidden;
     background: var(--bg-card);
     border: 1px solid var(--line);
   }
-  .card:hover .card-thumb { border-color: var(--cyan); box-shadow: 0 8px 32px rgba(0,217,224,0.18); }
+  .card-thumb.poster { aspect-ratio: 2 / 3; }
+  .card-thumb.wide { aspect-ratio: 16 / 9; }
+  .card:hover .card-thumb {
+    border-color: var(--cyan);
+    box-shadow: 0 8px 32px rgba(0,217,224,0.18);
+  }
   .card-thumb img {
-    width: 100%; height: 100%;
-    object-fit: cover;
-    display: block;
-    transition: filter 0.25s ease;
+    width: 100%; height: 100%; object-fit: cover;
+    display: block; transition: filter 0.25s ease;
   }
   .card:hover .card-thumb img { filter: brightness(0.55); }
   .card-play {
-    position: absolute;
-    inset: 0;
-    display: grid;
-    place-items: center;
-    opacity: 0;
-    transition: opacity 0.2s ease;
+    position: absolute; inset: 0;
+    display: grid; place-items: center;
+    opacity: 0; transition: opacity 0.2s ease;
   }
   .card:hover .card-play { opacity: 1; }
   .card-play-circle {
-    width: 52px; height: 52px;
-    border-radius: 50%;
-    background: var(--cyan);
-    color: #070b12;
-    display: grid;
-    place-items: center;
+    width: 52px; height: 52px; border-radius: 50%;
+    background: var(--cyan); color: #070b12;
+    display: grid; place-items: center;
     box-shadow: 0 4px 20px rgba(0,217,224,0.5);
   }
   .card-play-circle svg { width: 22px; height: 22px; margin-left: 2px; }
-  .card-info {
-    padding: 8px 2px 0;
-  }
+  .card-info { padding: 8px 2px 0; }
   .card-name {
-    font-size: 13px;
-    font-weight: 600;
-    color: var(--text);
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
+    font-size: 13px; font-weight: 600; color: var(--text);
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
   }
   .card-sub {
-    font-size: 11px;
-    color: var(--text-dim);
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
+    font-size: 11px; color: var(--text-dim);
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
     margin-top: 2px;
   }
   .badge {
-    display: inline-block;
-    font-size: 9px;
-    font-weight: 800;
-    letter-spacing: 0.5px;
-    padding: 2px 6px;
-    border-radius: 3px;
-    text-transform: uppercase;
-    margin-right: 4px;
+    display: inline-block; font-size: 9px; font-weight: 800;
+    letter-spacing: 0.5px; padding: 2px 6px;
+    border-radius: 3px; text-transform: uppercase; margin-right: 4px;
   }
   .badge.movie { background: rgba(245,158,11,0.15); color: var(--amber); border: 1px solid rgba(245,158,11,0.35); }
   .badge.series { background: rgba(168,85,247,0.15); color: var(--violet); border: 1px solid rgba(168,85,247,0.35); }
   .badge.drive { background: rgba(34,197,94,0.15); color: var(--green); border: 1px solid rgba(34,197,94,0.35); }
   .badge.youtube { background: rgba(239,68,68,0.15); color: var(--red); border: 1px solid rgba(239,68,68,0.35); }
 
-  /* ---------- Player overlay ---------- */
   .overlay {
-    position: fixed;
-    inset: 0;
+    position: fixed; inset: 0;
     background: rgba(0,0,0,0.94);
-    z-index: 1000;
-    display: none;
-    align-items: center;
-    justify-content: center;
-    padding: 40px;
+    z-index: 1000; display: none;
+    align-items: center; justify-content: center; padding: 40px;
   }
   .overlay.open { display: flex; }
   .overlay-close {
-    position: absolute;
-    top: 20px; right: 24px;
-    width: 40px; height: 40px;
-    border-radius: 50%;
-    background: rgba(255,255,255,0.1);
-    border: none;
-    color: var(--text);
-    font-size: 22px;
-    cursor: pointer;
-    display: grid;
-    place-items: center;
+    position: absolute; top: 20px; right: 24px;
+    width: 40px; height: 40px; border-radius: 50%;
+    background: rgba(255,255,255,0.1); border: none;
+    color: var(--text); font-size: 22px; cursor: pointer;
+    display: grid; place-items: center;
     transition: background 0.2s ease;
   }
   .overlay-close:hover { background: rgba(255,255,255,0.2); }
   .overlay-inner {
-    width: 100%;
-    max-width: 1200px;
+    width: 100%; max-width: 1200px;
     aspect-ratio: 16 / 9;
-    background: #000;
-    border-radius: 12px;
-    overflow: hidden;
+    background: #000; border-radius: 12px; overflow: hidden;
     box-shadow: 0 20px 80px rgba(0,0,0,0.8);
   }
-  .overlay-inner iframe {
-    width: 100%; height: 100%;
-    border: 0;
-    display: block;
-  }
+  .overlay-inner iframe { width: 100%; height: 100%; border: 0; display: block; }
   .overlay-drive {
-    width: 100%;
-    height: 100%;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 16px;
-    padding: 40px;
-    text-align: center;
+    width: 100%; height: 100%;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    gap: 16px; padding: 40px; text-align: center;
   }
-  .overlay-drive h2 {
-    margin: 0;
-    font-size: 22px;
-  }
-  .overlay-drive p {
-    color: var(--text-dim);
-    max-width: 420px;
-    margin: 0;
-    font-size: 14px;
-  }
-  .overlay-drive .actions {
-    display: flex;
-    gap: 10px;
-    flex-wrap: wrap;
-    justify-content: center;
-  }
-  .overlay-drive a {
-    text-decoration: none;
-  }
+  .overlay-drive h2 { margin: 0; font-size: 22px; }
+  .overlay-drive p { color: var(--text-dim); max-width: 420px; margin: 0; font-size: 14px; }
+  .overlay-drive .actions { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; }
+  .overlay-drive a { text-decoration: none; }
 
-  /* ---------- Empty / loading ---------- */
-  .empty {
-    text-align: center;
-    color: var(--text-dim);
-    padding: 80px 20px;
-    font-size: 14px;
-  }
+  .empty { text-align: center; color: var(--text-dim); padding: 80px 20px; font-size: 14px; }
 
   @media (max-width: 720px) {
     nav { padding: 12px 16px; }
     .search { width: 160px; }
-    .hero { height: 62vh; min-height: 380px; }
+    .hero { height: 66vh; min-height: 400px; }
     .hero-content { padding: 0 16px 60px; }
     .hero-title { font-size: 34px; letter-spacing: -1px; }
     .row-title { padding: 0 16px; font-size: 16px; }
     .row-list { padding: 0 16px 16px; gap: 10px; }
-    .card { width: 180px; }
+    .card { width: 140px; }
     .overlay { padding: 16px; }
   }
 </style>
@@ -401,6 +274,13 @@
 </div>
 
 <script>
+  // ====== CONFIG TMDB ======
+  const TMDB_API_KEY = '00107471ff5d7366970d39e8a7bf635d';
+  const TMDB_LANG = 'pt-BR';
+  const TMDB_IMG = 'https://image.tmdb.org/t/p/';
+  const TMDB_CACHE_KEY = 'mmcineplay_tmdb_v1';
+  const TMDB_CACHE_TTL = 7 * 24 * 60 * 60 * 1000;
+
   let catalog = [];
   const nav = document.getElementById('nav');
   const heroBg = document.getElementById('heroBg');
@@ -411,7 +291,87 @@
   const overlayInner = document.getElementById('overlayInner');
   const overlayClose = document.getElementById('overlayClose');
 
-  function thumbFor(ep) {
+  // ---------- TMDB ----------
+  function readCache() {
+    try { return JSON.parse(localStorage.getItem(TMDB_CACHE_KEY) || '{}'); }
+    catch (_) { return {}; }
+  }
+  function writeCache(c) {
+    try { localStorage.setItem(TMDB_CACHE_KEY, JSON.stringify(c)); } catch (_) {}
+  }
+  async function fetchTmdb(item) {
+    if (!TMDB_API_KEY) return null;
+    const type = item.tmdbType || (item.type === 'movie' ? 'movie' : 'tv');
+    const cache = readCache();
+    const cacheKey = `${type}:${item.tmdbId || item.title}:${item.year || ''}`;
+    const hit = cache[cacheKey];
+    if (hit && Date.now() - hit.ts < TMDB_CACHE_TTL) return hit.data;
+
+    let data = null;
+    try {
+      if (item.tmdbId) {
+        const r = await fetch(
+          `https://api.themoviedb.org/3/${type}/${item.tmdbId}?api_key=${TMDB_API_KEY}&language=${TMDB_LANG}`
+        );
+        if (r.ok) data = await r.json();
+      } else {
+        const q = encodeURIComponent(item.title || item.series || '');
+        const yearParam = type === 'movie'
+          ? (item.year ? `&year=${item.year}` : '')
+          : (item.year ? `&first_air_date_year=${item.year}` : '');
+        const r = await fetch(
+          `https://api.themoviedb.org/3/search/${type}?api_key=${TMDB_API_KEY}&language=${TMDB_LANG}&query=${q}${yearParam}`
+        );
+        if (r.ok) {
+          const j = await r.json();
+          data = (j.results && j.results[0]) || null;
+        }
+      }
+    } catch (_) { data = null; }
+
+    cache[cacheKey] = { ts: Date.now(), data };
+    writeCache(cache);
+    return data;
+  }
+  function mergeTmdb(item, tmdb) {
+    if (!tmdb) {
+      return {
+        ...item,
+        tmdbFound: false,
+        tmdbTitle: '',
+        overview: '',
+        voteAverage: 0,
+        posterUrl: '',
+        backdropUrl: '',
+        releaseYear: ''
+      };
+    }
+    const title = tmdb.title || tmdb.name || item.title;
+    const date = tmdb.release_date || tmdb.first_air_date || '';
+    const releaseYear = date ? date.slice(0, 4) : (item.year ? String(item.year) : '');
+    return {
+      ...item,
+      tmdbFound: true,
+      tmdbTitle: title,
+      overview: tmdb.overview || '',
+      voteAverage: tmdb.vote_average || 0,
+      posterUrl: tmdb.poster_path ? `${TMDB_IMG}w500${tmdb.poster_path}` : '',
+      backdropUrl: tmdb.backdrop_path ? `${TMDB_IMG}w1280${tmdb.backdrop_path}` : '',
+      releaseYear
+    };
+  }
+
+  // ---------- Helpers ----------
+  function fallbackThumb(ep) {
+    if (ep.source === 'youtube' && ep.videoId) {
+      return `https://img.youtube.com/vi/${ep.videoId}/hqdefault.jpg`;
+    }
+    if (ep.source === 'drive' && ep.driveId) {
+      return `https://lh3.googleusercontent.com/d/${ep.driveId}=w1600`;
+    }
+    return '';
+  }
+  function wideThumb(ep) {
     if (ep.source === 'youtube' && ep.videoId) {
       return `https://img.youtube.com/vi/${ep.videoId}/maxresdefault.jpg`;
     }
@@ -420,44 +380,59 @@
     }
     return '';
   }
-  function fallbackThumb(ep) {
-    if (ep.source === 'youtube' && ep.videoId) {
-      return `https://img.youtube.com/vi/${ep.videoId}/hqdefault.jpg`;
-    }
-    return '';
+  function heroImage(ep) {
+    return ep.backdropUrl || wideThumb(ep) || '';
+  }
+  function cardImage(ep) {
+    if (ep.posterUrl) return { url: ep.posterUrl, cls: 'poster' };
+    const w = wideThumb(ep);
+    if (w) return { url: w, cls: 'wide' };
+    return { url: '', cls: 'wide' };
+  }
+  function displayTitle(ep) {
+    return ep.tmdbTitle || ep.title;
+  }
+  function cardTitle(ep) {
+    return ep.type === 'movie' ? displayTitle(ep) : (ep.series || ep.tmdbTitle || ep.title);
   }
   function subtitle(ep) {
-    if (ep.type === 'movie') return String(ep.year || '');
-    return `${ep.series} · T${ep.season} E${ep.episode}`;
+    if (ep.type === 'movie') return ep.releaseYear || String(ep.year || '');
+    const base = `${ep.series} · T${ep.season} E${ep.episode}`;
+    return ep.releaseYear ? `${base} · ${ep.releaseYear}` : base;
   }
-  function displayName(ep) {
-    return ep.type === 'movie' ? ep.title : ep.series;
-  }
-  function isFeatured(ep) {
-    return ep.featured === true;
+  function starIcon() {
+    return `<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>`;
   }
 
+  // ---------- Render ----------
   function renderHero() {
-    const featured = catalog.find(isFeatured) || catalog[0];
+    const featured = catalog.find((e) => e.featured === true) || catalog[0];
     if (!featured) {
       heroContent.innerHTML = '';
       heroBg.style.backgroundImage = '';
       return;
     }
-    const img = thumbFor(featured);
+    const img = heroImage(featured);
     heroBg.style.backgroundImage = img ? `url("${img}")` : 'none';
 
     const typeLabel = featured.type === 'movie' ? 'FILME' : 'SÉRIE';
-    const metaParts = [];
-    if (featured.type === 'movie') metaParts.push(featured.year);
-    else metaParts.push(`T${featured.season} E${featured.episode}`);
-    if (featured.source === 'youtube') metaParts.push('YouTube');
-    if (featured.source === 'drive') metaParts.push('Google Drive');
+    const meta = [];
+    if (featured.type === 'movie') meta.push(featured.releaseYear || featured.year);
+    else meta.push(`T${featured.season} E${featured.episode}`);
+    if (featured.source === 'youtube') meta.push('YouTube');
+    if (featured.source === 'drive') meta.push('Google Drive');
+    const scoreHtml = featured.voteAverage
+      ? `<span class="score">${starIcon()}${featured.voteAverage.toFixed(1)}</span>`
+      : '';
+    const overviewHtml = featured.overview
+      ? `<p class="hero-overview">${featured.overview}</p>`
+      : '';
 
     heroContent.innerHTML = `
       <div class="hero-badge">${typeLabel} · Destaque</div>
-      <h1 class="hero-title">${featured.title}</h1>
-      <div class="hero-meta">${metaParts.filter(Boolean).join(' · ')}</div>
+      <h1 class="hero-title">${displayTitle(featured)}</h1>
+      <div class="hero-meta">${meta.filter(Boolean).join(' · ')} ${scoreHtml}</div>
+      ${overviewHtml}
       <div class="hero-actions">
         <button class="btn btn-primary" id="heroPlay">
           <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
@@ -471,19 +446,21 @@
   }
 
   function cardHtml(ep) {
-    const img = thumbFor(ep);
-    const fb = fallbackThumb(ep);
+    const img = cardImage(ep);
     const typeBadge = ep.type === 'movie'
       ? '<span class="badge movie">Filme</span>'
       : '<span class="badge series">Série</span>';
     const srcBadge = ep.source === 'drive'
       ? '<span class="badge drive">Drive</span>'
       : (ep.source === 'youtube' ? '<span class="badge youtube">YT</span>' : '');
+    const imgHtml = img.url
+      ? `<img src="${img.url}" alt="${displayTitle(ep)}" loading="lazy"
+             onerror="this.src='${fallbackThumb(ep)}'; this.onerror=null;" />`
+      : '';
     return `
       <div class="card" data-id="${ep.id}">
-        <div class="card-thumb">
-          ${img ? `<img src="${img}" alt="${ep.title}" loading="lazy"
-                     onerror="this.src='${fb}'; this.onerror=null;" />` : ''}
+        <div class="card-thumb ${img.cls}">
+          ${imgHtml}
           <div class="card-play">
             <div class="card-play-circle">
               <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
@@ -491,36 +468,30 @@
           </div>
         </div>
         <div class="card-info">
-          <div class="card-name">${typeBadge}${srcBadge}${displayName(ep)}</div>
-          <div class="card-sub">${subtitle(ep)} — ${ep.title}</div>
+          <div class="card-name">${typeBadge}${srcBadge}${cardTitle(ep)}</div>
+          <div class="card-sub">${subtitle(ep)}</div>
         </div>
       </div>
     `;
   }
 
-  function renderRows(filterQuery) {
-    const q = (filterQuery || '').toLowerCase().trim();
+  function renderRows(query) {
+    const q = (query || '').toLowerCase().trim();
     const filtered = catalog.filter((ep) => {
       if (!q) return true;
-      const hay = `${ep.title} ${ep.series}`.toLowerCase();
+      const hay = `${ep.title || ''} ${ep.series || ''} ${ep.tmdbTitle || ''}`.toLowerCase();
       return hay.includes(q);
     });
-
     if (filtered.length === 0) {
       main.innerHTML = '<div class="empty">Nada encontrado.</div>';
       return;
     }
-
     const movies = filtered.filter((e) => e.type === 'movie');
     const series = filtered.filter((e) => e.type === 'series');
-
     const rows = [];
     if (movies.length) rows.push({ title: 'Filmes', items: movies });
     if (series.length) rows.push({ title: 'Séries', items: series });
-
-    if (rows.length === 0) {
-      rows.push({ title: 'Catálogo', items: filtered });
-    }
+    if (rows.length === 0) rows.push({ title: 'Catálogo', items: filtered });
 
     main.innerHTML = rows.map((row) => `
       <section class="row">
@@ -549,8 +520,8 @@
       const downloadLink = `https://drive.google.com/uc?export=download&id=${encodeURIComponent(ep.driveId)}`;
       overlayInner.innerHTML = `
         <div class="overlay-drive">
-          <h2>${ep.title}</h2>
-          <p>Arquivo grande no Google Drive não toca direto no navegador. Escolha abrir no Drive ou baixar para assistir local.</p>
+          <h2>${displayTitle(ep)}</h2>
+          <p>${ep.overview || 'Arquivo grande no Google Drive não toca direto no navegador. Escolha abrir no Drive ou baixar para assistir local.'}</p>
           <div class="actions">
             <a class="btn btn-primary" href="${viewLink}" target="_blank" rel="noopener">Abrir no Drive</a>
             <a class="btn btn-ghost" href="${downloadLink}" target="_blank" rel="noopener">Baixar arquivo</a>
@@ -558,12 +529,7 @@
         </div>
       `;
     } else {
-      overlayInner.innerHTML = `
-        <div class="overlay-drive">
-          <h2>${ep.title}</h2>
-          <p>Fonte não reconhecida.</p>
-        </div>
-      `;
+      overlayInner.innerHTML = `<div class="overlay-drive"><h2>${displayTitle(ep)}</h2><p>Fonte não reconhecida.</p></div>`;
     }
     overlay.classList.add('open');
   }
@@ -573,17 +539,10 @@
     overlayInner.innerHTML = '';
   }
   overlayClose.addEventListener('click', closeOverlay);
-  overlay.addEventListener('click', (e) => {
-    if (e.target === overlay) closeOverlay();
-  });
-  document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape') closeOverlay();
-  });
+  overlay.addEventListener('click', (e) => { if (e.target === overlay) closeOverlay(); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeOverlay(); });
 
-  searchEl.addEventListener('input', () => {
-    renderRows(searchEl.value);
-  });
-
+  searchEl.addEventListener('input', () => renderRows(searchEl.value));
   window.addEventListener('scroll', () => {
     if (window.scrollY > 40) nav.classList.add('scrolled');
     else nav.classList.remove('scrolled');
@@ -593,9 +552,16 @@
     try {
       const res = await fetch('catalog.json', { cache: 'no-store' });
       if (!res.ok) throw new Error('HTTP ' + res.status);
-      catalog = await res.json();
+      const raw = await res.json();
+
+      const enriched = await Promise.all(raw.map(async (item) => {
+        const tmdb = await fetchTmdb(item);
+        return mergeTmdb(item, tmdb);
+      }));
+
+      catalog = enriched;
     } catch (e) {
-      main.innerHTML = `<div class="empty">Falha ao ler catalog.json: ${e.message}</div>`;
+      main.innerHTML = `<div class="empty">Falha ao carregar: ${e.message}</div>`;
       return;
     }
     renderHero();
