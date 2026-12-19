@@ -2,8 +2,7 @@
   {
     "id": "mov-001",
     "type": "movie",
-    "source": "drive",
-    "title": "Resident Evil 2026",
+    "title": "Resident Evil (2026)",
     "series": "",
     "season": 0,
     "episode": 0,
@@ -15,13 +14,13 @@
   {
     "id": "ep-001",
     "type": "series",
-    "source": "youtube",
     "title": "Episódio 1",
     "series": "Minha Série",
     "season": 1,
     "episode": 1,
     "year": 2024,
     "videoId": "dQw4w9WgXcQ",
+    "driveId": "",
     "tmdbType": "tv"
   }
 ]
