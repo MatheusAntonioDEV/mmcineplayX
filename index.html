@@ -350,27 +350,60 @@
     flex: 1;
     overflow: hidden;
   }
-  .season-tabs {
+  .season-bar {
     display: flex;
-    gap: 6px;
-    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
     flex-shrink: 0;
+    flex-wrap: wrap;
   }
-  .season-tab {
-    background: rgba(255,255,255,0.08);
-    border: 1px solid var(--line);
-    color: var(--text-dim);
-    border-radius: 6px;
-    padding: 5px 12px;
+  .season-label {
     font-size: 12px;
     font-weight: 700;
+    color: var(--text-dim);
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+  }
+  .season-select-wrap {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+  }
+  .season-select {
+    appearance: none;
+    -webkit-appearance: none;
+    background: rgba(13,20,32,0.9);
+    border: 1px solid var(--line);
+    color: var(--text);
+    border-radius: 8px;
+    padding: 8px 34px 8px 12px;
+    font-size: 13px;
+    font-weight: 700;
+    font-family: inherit;
     cursor: pointer;
+    outline: none;
+    transition: border-color 0.2s ease, background 0.2s ease;
   }
-  .season-tab.active {
-    background: var(--cyan);
-    color: #070b12;
-    border-color: var(--cyan);
+  .season-select:hover { border-color: var(--cyan); background: #111a26; }
+  .season-select:focus { border-color: var(--cyan); }
+  .season-select-wrap::after {
+    content: "";
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    transform: translateY(-40%);
+    width: 0;
+    height: 0;
+    border-left: 5px solid transparent;
+    border-right: 5px solid transparent;
+    border-top: 6px solid var(--cyan);
+    pointer-events: none;
   }
+  .season-count {
+    font-size: 12px;
+    color: var(--text-dim);
+  }
+
   .episode-list {
     display: flex;
     flex-direction: column;
@@ -423,8 +456,10 @@
     text-decoration: none;
     display: inline-flex;
     align-items: center;
-    gap: 4px;
+    gap: 5px;
+    white-space: nowrap;
   }
+  .ep-btn svg { width: 12px; height: 12px; flex-shrink: 0; }
   .ep-btn.yt { border-color: rgba(239,68,68,0.45); color: #ff8080; }
   .ep-btn.yt:hover { background: rgba(239,68,68,0.2); }
   .ep-btn.dr { border-color: rgba(34,197,94,0.45); color: #66e088; }
@@ -1294,8 +1329,7 @@
     const seasonCount = g.seasons.length;
     const metaParts = [];
     if (g.year) metaParts.push(g.year);
-    if (seasonCount > 1) metaParts.push(`${seasonCount} temporadas`);
-    else metaParts.push(`T${g.seasons[0] || 1}`);
+    metaParts.push(`${seasonCount} temporada${seasonCount === 1 ? '' : 's'}`);
     metaParts.push(`${g.episodes.length} episódios`);
     const scoreHtml = g.voteAverage
       ? `<span class="score">${starIcon()}${g.voteAverage.toFixed(1)}</span>`
@@ -1304,21 +1338,36 @@
     const season = selectedSeason || g.seasons[0] || 1;
     const eps = g.episodes.filter(ep => (ep.season || 1) === season);
 
-    const seasonTabs = g.seasons.length > 1
-      ? `<div class="season-tabs">${g.seasons.map(s =>
-          `<button class="season-tab ${s === season ? 'active' : ''}" data-season="${s}">T${s}</button>`
-        ).join('')}</div>`
-      : '';
+    const seasonOptions = g.seasons.map(s =>
+      `<option value="${s}" ${s === season ? 'selected' : ''}>Temporada ${s}</option>`
+    ).join('');
+
+    const seasonBar = `
+      <div class="season-bar">
+        <span class="season-label">Temporada</span>
+        <span class="season-select-wrap">
+          <select class="season-select" id="seasonSelect" aria-label="Selecionar temporada">
+            ${seasonOptions}
+          </select>
+        </span>
+        <span class="season-count">${eps.length} episódio${eps.length === 1 ? '' : 's'}</span>
+      </div>
+    `;
 
     const epRows = eps.map(ep => {
       const acts = [];
+      const both = hasYoutube(ep) && hasDrive(ep);
+
       if (hasYoutube(ep)) {
-        acts.push(`<button class="ep-btn yt" data-ep-id="${ep.id}" data-ep-action="yt">YT</button>`);
+        const label = both ? 'Reproduzir via YouTube' : 'Reproduzir';
+        acts.push(`<button class="ep-btn yt" data-ep-id="${ep.id}" data-ep-action="yt">${playIcon()} ${label}</button>`);
       }
       if (hasDrive(ep)) {
-        acts.push(`<a class="ep-btn dr" href="${driveView(ep)}" target="_blank" rel="noopener">Drive</a>`);
-        acts.push(`<button class="ep-btn dl" data-ep-id="${ep.id}" data-ep-action="download">Baixar</button>`);
+        const label = both ? 'Reproduzir via Drive' : 'Reproduzir';
+        acts.push(`<a class="ep-btn dr" href="${driveView(ep)}" target="_blank" rel="noopener">${playIcon()} ${label}</a>`);
+        acts.push(`<button class="ep-btn dl" data-ep-id="${ep.id}" data-ep-action="download">${downloadIcon()} Baixar</button>`);
       }
+
       const epTitle = ep.title || `Episódio ${ep.episode}`;
       return `
         <div class="episode-row">
@@ -1343,7 +1392,7 @@
             <div class="cinema-meta">${metaParts.filter(Boolean).join(' · ')} ${scoreHtml}</div>
             ${g.overview ? `<p class="cinema-overview">${g.overview}</p>` : ''}
             <div class="series-episodes">
-              ${seasonTabs}
+              ${seasonBar}
               <div class="episode-list">${epRows}</div>
             </div>
           </div>
@@ -1381,33 +1430,32 @@
     const g = groups.find(x => x.key === groupKey);
     if (!g) return;
 
-    let season = selectedSeason || g.seasons[0] || 1;
+    const season = selectedSeason || g.seasons[0] || 1;
     overlayInner.innerHTML = buildSeriesPanel(g, season);
     overlay.classList.add('open');
 
-    const bind = () => {
-      overlayInner.querySelectorAll('[data-season]').forEach(btn => {
-        btn.addEventListener('click', () => {
-          const s = parseInt(btn.getAttribute('data-season'), 10);
-          openSeries(groupKey, s);
-        });
+    const select = document.getElementById('seasonSelect');
+    if (select) {
+      select.addEventListener('change', () => {
+        const s = parseInt(select.value, 10);
+        openSeries(groupKey, s);
       });
-      overlayInner.querySelectorAll('[data-ep-action="yt"]').forEach(btn => {
-        btn.addEventListener('click', () => {
-          const epId = btn.getAttribute('data-ep-id');
-          const ep = g.episodes.find(e => e.id === epId);
-          if (ep) openStream(ep, { returnToSeries: groupKey });
-        });
+    }
+
+    overlayInner.querySelectorAll('[data-ep-action="yt"]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const epId = btn.getAttribute('data-ep-id');
+        const ep = g.episodes.find(e => e.id === epId);
+        if (ep) openStream(ep, { returnToSeries: groupKey });
       });
-      overlayInner.querySelectorAll('[data-ep-action="download"]').forEach(btn => {
-        btn.addEventListener('click', () => {
-          const epId = btn.getAttribute('data-ep-id');
-          const ep = g.episodes.find(e => e.id === epId);
-          if (ep) requestDriveDownload(driveDownload(ep), driveDownloadLabel(ep));
-        });
+    });
+    overlayInner.querySelectorAll('[data-ep-action="download"]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const epId = btn.getAttribute('data-ep-id');
+        const ep = g.episodes.find(e => e.id === epId);
+        if (ep) requestDriveDownload(driveDownload(ep), driveDownloadLabel(ep));
       });
-    };
-    bind();
+    });
   }
 
   function closeOverlay() {
