@@ -258,6 +258,7 @@
     padding: 36px 40px;
     width: 100%; height: 100%;
     align-items: center;
+    overflow: hidden;
   }
   .cinema-poster {
     flex: 0 0 auto;
@@ -281,6 +282,8 @@
     flex-direction: column;
     justify-content: center;
     gap: 10px;
+    height: 100%;
+    overflow: hidden;
   }
   .cinema-badges { display: flex; gap: 6px; flex-wrap: wrap; }
   .cinema-title {
@@ -307,7 +310,7 @@
     line-height: 1.55;
     margin: 4px 0 6px;
     max-width: 560px;
-    display: -webkit-box; -webkit-line-clamp: 5; -webkit-box-orient: vertical;
+    display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical;
     overflow: hidden;
   }
   .cinema-actions {
@@ -336,6 +339,98 @@
     font-weight: 700; font-size: 13px; cursor: pointer;
     text-decoration: none;
   }
+
+  /* ---------- Painel de episódios da série ---------- */
+  .series-episodes {
+    margin-top: 6px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-height: 0;
+    flex: 1;
+    overflow: hidden;
+  }
+  .season-tabs {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    flex-shrink: 0;
+  }
+  .season-tab {
+    background: rgba(255,255,255,0.08);
+    border: 1px solid var(--line);
+    color: var(--text-dim);
+    border-radius: 6px;
+    padding: 5px 12px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .season-tab.active {
+    background: var(--cyan);
+    color: #070b12;
+    border-color: var(--cyan);
+  }
+  .episode-list {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    overflow-y: auto;
+    padding-right: 6px;
+    min-height: 0;
+  }
+  .episode-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: rgba(13,20,32,0.75);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 8px 10px;
+  }
+  .episode-num {
+    width: 34px;
+    flex-shrink: 0;
+    color: var(--cyan);
+    font-size: 12px;
+    font-weight: 800;
+  }
+  .episode-title {
+    flex: 1;
+    min-width: 0;
+    font-size: 13px;
+    color: var(--text);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .episode-actions {
+    display: flex;
+    gap: 6px;
+    flex-shrink: 0;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+  }
+  .ep-btn {
+    background: rgba(255,255,255,0.08);
+    color: var(--text);
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    padding: 5px 10px;
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+  }
+  .ep-btn.yt { border-color: rgba(239,68,68,0.45); color: #ff8080; }
+  .ep-btn.yt:hover { background: rgba(239,68,68,0.2); }
+  .ep-btn.dr { border-color: rgba(34,197,94,0.45); color: #66e088; }
+  .ep-btn.dr:hover { background: rgba(34,197,94,0.2); }
+  .ep-btn.dl { border-color: rgba(0,217,224,0.45); color: var(--cyan); }
+  .ep-btn.dl:hover { background: rgba(0,217,224,0.15); }
 
   /* ---------- Modal de aviso do Drive ---------- */
   .drive-modal {
@@ -420,7 +515,6 @@
     cursor: default;
   }
 
-  /* destaque no botão que deve ser clicado na tela real do Drive */
   .gdrive-mock .mock-highlight-wrap {
     position: relative;
     display: inline-block;
@@ -715,7 +809,9 @@
   async function fetchTmdb(item) {
     if (!TMDB_API_KEY) return null;
     const type = item.tmdbType || (item.type === 'movie' ? 'movie' : 'tv');
-    const rawTitle = item.title || item.series || '';
+    const rawTitle = (item.type === 'series' && item.series)
+      ? item.series
+      : (item.title || item.series || '');
     const clean = cleanTitle(rawTitle);
     const year = item.year || yearFromTitle(rawTitle) || '';
 
@@ -812,6 +908,7 @@
   }
   function displayTitle(ep) { return ep.tmdbTitle || ep.title; }
   function cardTitle(ep) {
+    if (ep.type === 'series' && ep.series) return ep.series;
     if (ep.tmdbFound && ep.tmdbTitle) return ep.tmdbTitle;
     return ep.type === 'movie' ? ep.title : (ep.series || ep.title);
   }
@@ -830,7 +927,47 @@
     return `<svg viewBox="0 0 24 24" fill="currentColor"><path d="M5 20h14v-2H5v2zM12 2v10.5l3.5-3.5 1.4 1.4L12 16.3 7.1 10.4l1.4-1.4L12 12.5V2z"/></svg>`;
   }
 
-  // ---------- Rótulos de botão ----------
+  // ---------- Agrupamento de séries ----------
+  function seriesKey(ep) {
+    if (ep.tmdbId) return `tv:${ep.tmdbId}`;
+    return `series:${ep.series || ep.title || ''}:${ep.year || ''}`;
+  }
+  function buildSeriesGroups() {
+    const map = new Map();
+    catalog.filter(ep => ep.type === 'series').forEach(ep => {
+      const key = seriesKey(ep);
+      if (!map.has(key)) {
+        map.set(key, {
+          key,
+          series: ep.series || ep.tmdbTitle || ep.title,
+          year: ep.releaseYear || ep.year || '',
+          tmdbId: ep.tmdbId || null,
+          tmdbTitle: ep.tmdbTitle || '',
+          overview: ep.overview || '',
+          voteAverage: ep.voteAverage || 0,
+          posterUrl: ep.posterUrl || '',
+          backdropUrl: ep.backdropUrl || '',
+          episodes: []
+        });
+      }
+      const g = map.get(key);
+      g.episodes.push(ep);
+      if (!g.posterUrl && ep.posterUrl) g.posterUrl = ep.posterUrl;
+      if (!g.backdropUrl && ep.backdropUrl) g.backdropUrl = ep.backdropUrl;
+      if (!g.overview && ep.overview) g.overview = ep.overview;
+      if (!g.voteAverage && ep.voteAverage) g.voteAverage = ep.voteAverage;
+      if (!g.tmdbTitle && ep.tmdbTitle) g.tmdbTitle = ep.tmdbTitle;
+      if (!g.year && (ep.releaseYear || ep.year)) g.year = ep.releaseYear || ep.year;
+    });
+    const groups = Array.from(map.values());
+    groups.forEach(g => {
+      g.episodes.sort((a, b) => (a.season || 1) - (b.season || 1) || (a.episode || 0) - (b.episode || 0));
+      g.seasons = Array.from(new Set(g.episodes.map(ep => ep.season || 1))).sort((a, b) => a - b);
+    });
+    return groups;
+  }
+
+  // ---------- Rótulos de botão (filme) ----------
   function playLabels(ep) {
     const n = sourceCount(ep);
     const labels = [];
@@ -854,17 +991,22 @@
   }
 
   // ---------- Render ----------
-  function heroActionButtons(ep) {
+  function heroActionButtons(featured) {
+    if (featured.type === 'series') {
+      return `<button class="btn btn-primary" data-action="open-series">
+        ${playIcon()} Ver episódios
+      </button>`;
+    }
     const parts = [];
-    const labels = playLabels(ep);
+    const labels = playLabels(featured);
     labels.forEach((b) => {
       const cls = b.primary ? 'btn-primary' : 'btn-ghost';
       parts.push(`<button class="btn ${cls}" data-action="play-${b.key}">${b.icon} ${b.text}</button>`);
     });
-    if (hasDrive(ep)) {
+    if (hasDrive(featured)) {
       parts.push(`<button class="btn btn-ghost" data-action="download-drive">${downloadIcon()} Baixar arquivo</button>`);
-    } else if (hasYoutube(ep)) {
-      parts.push(`<a class="btn btn-ghost" href="${youtubeWatch(ep)}" target="_blank" rel="noopener">${downloadIcon()} Abrir no YouTube</a>`);
+    } else if (hasYoutube(featured)) {
+      parts.push(`<a class="btn btn-ghost" href="${youtubeWatch(featured)}" target="_blank" rel="noopener">${downloadIcon()} Abrir no YouTube</a>`);
     }
     return parts.join('');
   }
@@ -876,37 +1018,61 @@
       heroBg.style.backgroundImage = '';
       return;
     }
-    const img = heroImage(featured);
+
+    let displayFeatured = featured;
+    if (featured.type === 'series') {
+      const groups = buildSeriesGroups();
+      const key = seriesKey(featured);
+      const g = groups.find(x => x.key === key);
+      if (g) {
+        displayFeatured = {
+          ...featured,
+          tmdbTitle: g.tmdbTitle || featured.tmdbTitle,
+          posterUrl: g.posterUrl || featured.posterUrl,
+          backdropUrl: g.backdropUrl || featured.backdropUrl,
+          overview: g.overview || featured.overview,
+          voteAverage: g.voteAverage || featured.voteAverage,
+          releaseYear: g.year || featured.releaseYear
+        };
+      }
+    }
+
+    const img = heroImage(displayFeatured);
     heroBg.style.backgroundImage = img ? `url("${img}")` : 'none';
 
-    const typeLabel = featured.type === 'movie' ? 'FILME' : 'SÉRIE';
+    const typeLabel = displayFeatured.type === 'movie' ? 'FILME' : 'SÉRIE';
     const meta = [];
-    if (featured.type === 'movie') meta.push(featured.releaseYear || featured.year);
-    else meta.push(`T${featured.season} E${featured.episode}`);
-    if (hasYoutube(featured)) meta.push('YouTube');
-    if (hasDrive(featured)) meta.push('Google Drive');
-    const scoreHtml = featured.voteAverage
-      ? `<span class="score">${starIcon()}${featured.voteAverage.toFixed(1)}</span>`
+    if (displayFeatured.type === 'movie') meta.push(displayFeatured.releaseYear || displayFeatured.year);
+    else if (displayFeatured.series) meta.push(displayFeatured.series);
+    if (hasYoutube(displayFeatured)) meta.push('YouTube');
+    if (hasDrive(displayFeatured)) meta.push('Google Drive');
+    const scoreHtml = displayFeatured.voteAverage
+      ? `<span class="score">${starIcon()}${displayFeatured.voteAverage.toFixed(1)}</span>`
       : '';
-    const overviewHtml = featured.overview
-      ? `<p class="hero-overview">${featured.overview}</p>`
+    const overviewHtml = displayFeatured.overview
+      ? `<p class="hero-overview">${displayFeatured.overview}</p>`
       : '';
+
+    const title = displayFeatured.type === 'series'
+      ? (displayFeatured.tmdbTitle || displayFeatured.series || displayFeatured.title)
+      : displayTitle(displayFeatured);
 
     heroContent.innerHTML = `
       <div class="hero-badge">${typeLabel} · Destaque</div>
-      <h1 class="hero-title">${displayTitle(featured)}</h1>
+      <h1 class="hero-title">${title}</h1>
       <div class="hero-meta">${meta.filter(Boolean).join(' · ')} ${scoreHtml}</div>
       ${overviewHtml}
-      <div class="hero-actions">${heroActionButtons(featured)}</div>
+      <div class="hero-actions">${heroActionButtons(displayFeatured)}</div>
     `;
 
     heroContent.querySelectorAll('[data-action]').forEach((btn) => {
       btn.addEventListener('click', () => {
         const act = btn.getAttribute('data-action');
-        if (act === 'play-youtube') openStream(featured);
-        if (act === 'play-drive') openCinema(featured);
+        if (act === 'open-series') openSeries(seriesKey(displayFeatured));
+        if (act === 'play-youtube') openStream(displayFeatured);
+        if (act === 'play-drive') openCinema(displayFeatured);
         if (act === 'download-drive') {
-          requestDriveDownload(driveDownload(featured), driveDownloadLabel(featured));
+          requestDriveDownload(driveDownload(displayFeatured), driveDownloadLabel(displayFeatured));
         }
       });
     });
@@ -946,34 +1112,79 @@
     `;
   }
 
+  function seriesCardHtml(g) {
+    const hasYt = g.episodes.some(hasYoutube);
+    const hasDr = g.episodes.some(hasDrive);
+    const posterUrl = g.posterUrl || fallbackThumb(g.episodes[0]) || '';
+    const title = g.tmdbTitle || g.series;
+    const seasonCount = g.seasons.length;
+    const subParts = [];
+    if (g.year) subParts.push(g.year);
+    if (seasonCount > 1) subParts.push(`${seasonCount} temporadas`);
+    else subParts.push(`T${g.seasons[0] || 1}`);
+    subParts.push(`${g.episodes.length} ep${g.episodes.length === 1 ? '' : 's'}`);
+
+    return `
+      <div class="card" data-series="${g.key}">
+        <div class="card-thumb poster">
+          ${posterUrl ? `<img src="${posterUrl}" alt="${title}" loading="lazy"
+             onerror="this.src='${fallbackThumb(g.episodes[0])}'; this.onerror=null;" />` : ''}
+          <div class="card-play">
+            <div class="card-play-circle">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+            </div>
+          </div>
+        </div>
+        <div class="card-info">
+          <div class="card-name">
+            <span class="badge series">Série</span>
+            ${hasYt ? '<span class="badge youtube">YouTube</span>' : ''}
+            ${hasDr ? '<span class="badge drive">Drive</span>' : ''}
+            ${title}
+          </div>
+          <div class="card-sub">${subParts.join(' · ')}</div>
+        </div>
+      </div>
+    `;
+  }
+
   function renderRows(query) {
     const q = (query || '').toLowerCase().trim();
-    const filtered = catalog.filter((ep) => {
+    const allSeriesGroups = buildSeriesGroups();
+
+    const movies = catalog.filter((ep) => ep.type === 'movie').filter((ep) => {
       if (!q) return true;
-      const hay = `${ep.title || ''} ${ep.series || ''} ${ep.tmdbTitle || ''}`.toLowerCase();
+      const hay = `${ep.title || ''} ${ep.tmdbTitle || ''}`.toLowerCase();
       return hay.includes(q);
     });
-    if (filtered.length === 0) {
+
+    const seriesGroups = allSeriesGroups.filter((g) => {
+      if (!q) return true;
+      const hay = `${g.series || ''} ${g.tmdbTitle || ''} ${g.episodes.map(e => e.title || '').join(' ')}`.toLowerCase();
+      return hay.includes(q);
+    });
+
+    if (movies.length === 0 && seriesGroups.length === 0) {
       main.innerHTML = '<div class="empty">Nada encontrado.</div>';
       return;
     }
-    const movies = filtered.filter((e) => e.type === 'movie');
-    const series = filtered.filter((e) => e.type === 'series');
+
     const rows = [];
-    if (movies.length) rows.push({ title: 'Filmes', items: movies });
-    if (series.length) rows.push({ title: 'Séries', items: series });
-    if (rows.length === 0) rows.push({ title: 'Catálogo', items: filtered });
+    if (movies.length) rows.push({ title: 'Filmes', kind: 'movies', items: movies });
+    if (seriesGroups.length) rows.push({ title: 'Séries', kind: 'series', items: seriesGroups });
 
     main.innerHTML = rows.map((row) => `
       <section class="row">
         <h2 class="row-title">${row.title}</h2>
         <div class="row-list">
-          ${row.items.map(cardHtml).join('')}
+          ${row.kind === 'movies'
+            ? row.items.map(cardHtml).join('')
+            : row.items.map(seriesCardHtml).join('')}
         </div>
       </section>
     `).join('');
 
-    main.querySelectorAll('.card').forEach((el) => {
+    main.querySelectorAll('.card[data-id]').forEach((el) => {
       el.addEventListener('click', () => {
         const id = el.getAttribute('data-id');
         const found = catalog.find((e) => e.id === id);
@@ -985,12 +1196,21 @@
         }
       });
     });
+
+    main.querySelectorAll('.card[data-series]').forEach((el) => {
+      el.addEventListener('click', () => {
+        const key = el.getAttribute('data-series');
+        openSeries(key);
+      });
+    });
   }
 
-  function buildStreamPanel(ep) {
+  function buildStreamPanel(ep, opts) {
     const embed = youtubeEmbed(ep);
     const extras = [];
-    extras.push(`<button id="overlayDownloadBtn">Baixar vídeo</button>`);
+    if (opts && opts.returnToSeries) {
+      extras.push(`<button id="overlayBackSeries">Voltar à série</button>`);
+    }
     if (hasDrive(ep)) {
       extras.push(`<button id="overlayDriveBtn">Reproduzir via Drive</button>`);
     }
@@ -1063,10 +1283,81 @@
     `;
   }
 
-  function openStream(ep) {
-    overlayInner.innerHTML = buildStreamPanel(ep);
-    const dl = document.getElementById('overlayDownloadBtn');
-    if (dl) dl.addEventListener('click', () => openCinema(ep));
+  function buildSeriesPanel(g, selectedSeason) {
+    const poster = g.posterUrl || fallbackThumb(g.episodes[0]) || '';
+    const backdrop = g.backdropUrl || wideThumb(g.episodes[0]) || '';
+    const badges = ['<span class="badge series">Série</span>'];
+    if (g.episodes.some(hasYoutube)) badges.push('<span class="badge youtube">YouTube</span>');
+    if (g.episodes.some(hasDrive)) badges.push('<span class="badge drive">Drive</span>');
+
+    const title = g.tmdbTitle || g.series;
+    const seasonCount = g.seasons.length;
+    const metaParts = [];
+    if (g.year) metaParts.push(g.year);
+    if (seasonCount > 1) metaParts.push(`${seasonCount} temporadas`);
+    else metaParts.push(`T${g.seasons[0] || 1}`);
+    metaParts.push(`${g.episodes.length} episódios`);
+    const scoreHtml = g.voteAverage
+      ? `<span class="score">${starIcon()}${g.voteAverage.toFixed(1)}</span>`
+      : '';
+
+    const season = selectedSeason || g.seasons[0] || 1;
+    const eps = g.episodes.filter(ep => (ep.season || 1) === season);
+
+    const seasonTabs = g.seasons.length > 1
+      ? `<div class="season-tabs">${g.seasons.map(s =>
+          `<button class="season-tab ${s === season ? 'active' : ''}" data-season="${s}">T${s}</button>`
+        ).join('')}</div>`
+      : '';
+
+    const epRows = eps.map(ep => {
+      const acts = [];
+      if (hasYoutube(ep)) {
+        acts.push(`<button class="ep-btn yt" data-ep-id="${ep.id}" data-ep-action="yt">YT</button>`);
+      }
+      if (hasDrive(ep)) {
+        acts.push(`<a class="ep-btn dr" href="${driveView(ep)}" target="_blank" rel="noopener">Drive</a>`);
+        acts.push(`<button class="ep-btn dl" data-ep-id="${ep.id}" data-ep-action="download">Baixar</button>`);
+      }
+      const epTitle = ep.title || `Episódio ${ep.episode}`;
+      return `
+        <div class="episode-row">
+          <span class="episode-num">E${String(ep.episode || 0).padStart(2, '0')}</span>
+          <span class="episode-title" title="${epTitle}">${epTitle}</span>
+          <div class="episode-actions">${acts.join('')}</div>
+        </div>
+      `;
+    }).join('');
+
+    return `
+      <div class="cinema-panel">
+        <div class="cinema-bg" style="${backdrop ? `background-image:url('${backdrop}')` : ''}"></div>
+        <div class="cinema-content">
+          <div class="cinema-poster">
+            ${poster ? `<img src="${poster}" alt="${title}"
+                         onerror="this.src='${fallbackThumb(g.episodes[0])}'; this.onerror=null;" />` : ''}
+          </div>
+          <div class="cinema-info">
+            <div class="cinema-badges">${badges.join('')}</div>
+            <h2 class="cinema-title">${title}</h2>
+            <div class="cinema-meta">${metaParts.filter(Boolean).join(' · ')} ${scoreHtml}</div>
+            ${g.overview ? `<p class="cinema-overview">${g.overview}</p>` : ''}
+            <div class="series-episodes">
+              ${seasonTabs}
+              <div class="episode-list">${epRows}</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    `;
+  }
+
+  function openStream(ep, opts) {
+    overlayInner.innerHTML = buildStreamPanel(ep, opts);
+    const back = document.getElementById('overlayBackSeries');
+    if (back && opts && opts.returnToSeries) {
+      back.addEventListener('click', () => openSeries(opts.returnToSeries));
+    }
     const drv = document.getElementById('overlayDriveBtn');
     if (drv) drv.addEventListener('click', () => window.open(driveView(ep), '_blank', 'noopener'));
     overlay.classList.add('open');
@@ -1083,6 +1374,40 @@
       });
     });
     overlay.classList.add('open');
+  }
+
+  function openSeries(groupKey, selectedSeason) {
+    const groups = buildSeriesGroups();
+    const g = groups.find(x => x.key === groupKey);
+    if (!g) return;
+
+    let season = selectedSeason || g.seasons[0] || 1;
+    overlayInner.innerHTML = buildSeriesPanel(g, season);
+    overlay.classList.add('open');
+
+    const bind = () => {
+      overlayInner.querySelectorAll('[data-season]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const s = parseInt(btn.getAttribute('data-season'), 10);
+          openSeries(groupKey, s);
+        });
+      });
+      overlayInner.querySelectorAll('[data-ep-action="yt"]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const epId = btn.getAttribute('data-ep-id');
+          const ep = g.episodes.find(e => e.id === epId);
+          if (ep) openStream(ep, { returnToSeries: groupKey });
+        });
+      });
+      overlayInner.querySelectorAll('[data-ep-action="download"]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const epId = btn.getAttribute('data-ep-id');
+          const ep = g.episodes.find(e => e.id === epId);
+          if (ep) requestDriveDownload(driveDownload(ep), driveDownloadLabel(ep));
+        });
+      });
+    };
+    bind();
   }
 
   function closeOverlay() {
