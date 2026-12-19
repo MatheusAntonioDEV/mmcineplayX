@@ -12,6 +12,23 @@
     "featured": true
   },
   {
+
+[
+  {
+    "id": "mov-001",
+    "type": "movie",
+    "title": "Cara-de-Barro",
+    "series": "",
+    "season": 0,
+    "episode": 0,
+    "year": 2026,
+    "driveId": "1QOugnSUiN-lNfhMSb18s1HjxHj42ia5_",
+    "tmdbType": "movie",
+    "featured": true
+  },
+    
+    
+    
     "id": "ep-001",
     "type": "series",
     "title": "Episódio 1",
