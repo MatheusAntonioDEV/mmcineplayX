@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>MMCinePlay</title>
+  <style>
+    :root { color-scheme: dark; }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: #0b0d10;
+      color: #e8eaf0;
+      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    }
+    header {
+      padding: 16px 20px;
+      border-bottom: 1px solid #1c2027;
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    h1 { font-size: 18px; margin: 0; font-weight: 700; }
+    input[type="search"] {
+      margin-left: auto;
+      background: #12151a;
+      border: 1px solid #1c2027;
+      color: #e8eaf0;
+      padding: 8px 12px;
+      border-radius: 8px;
+      min-width: 220px;
+      font-size: 14px;
+    }
+    main {
+      display: grid;
+      grid-template-columns: 1fr 360px;
+      gap: 16px;
+      padding: 16px;
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+    @media (max-width: 900px) {
+      main { grid-template-columns: 1fr; }
+    }
+    .player-wrap {
+      background: #000;
+      border-radius: 10px;
+      overflow: hidden;
+      aspect-ratio: 16 / 9;
+      width: 100%;
+    }
+    .player-wrap iframe,
+    .player-wrap video {
+      width: 100%;
+      height: 100%;
+      border: 0;
+      display: block;
+    }
+    .meta { margin-top: 12px; }
+    .meta .sub { color: #8a93a6; font-size: 12px; }
+    .meta .title { font-size: 20px; font-weight: 700; margin-top: 2px; }
+    .drive-box {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100%;
+      gap: 12px;
+      padding: 20px;
+      text-align: center;
+    }
+    .drive-box p { color: #8a93a6; font-size: 13px; margin: 0; max-width: 320px; }
+    .drive-box a {
+      display: inline-block;
+      padding: 10px 16px;
+      background: #2a3a5c;
+      color: #e8eaf0;
+      text-decoration: none;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 14px;
+    }
+    .list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      max-height: calc(100vh - 130px);
+      overflow-y: auto;
+    }
+    .item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px;
+      background: #12151a;
+      border-radius: 8px;
+      cursor: pointer;
+      border: 1px solid transparent;
+    }
+    .item:hover { background: #181c22; }
+    .item.selected { background: #1c2027; border-color: #2a313c; }
+    .badge {
+      font-size: 10px;
+      font-weight: 700;
+      padding: 2px 6px;
+      border-radius: 4px;
+      color: #e8eaf0;
+      flex-shrink: 0;
+    }
+    .badge.movie { background: #2a3a5c; }
+    .badge.series { background: #2a4a3c; }
+    .badge.drive { background: #5c3a2a; }
+    .item .info { min-width: 0; }
+    .item .info .name {
+      font-weight: 600;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .item .info .sub {
+      color: #8a93a6;
+      font-size: 12px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .empty {
+      color: #8a93a6;
+      text-align: center;
+      padding: 40px 12px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>MMCinePlay</h1>
+    <input id="search" type="search" placeholder="Buscar por título ou série..." />
+  </header>
+
+  <main>
+    <section>
+      <div id="playerWrap" class="player-wrap"></div>
+      <div id="meta" class="meta"></div>
+    </section>
+    <aside>
+      <div id="list" class="list"></div>
+    </aside>
+  </main>
+
+  <script>
+    let catalog = [];
+    let current = null;
+
+    const playerWrap = document.getElementById('playerWrap');
+    const metaEl = document.getElementById('meta');
+    const listEl = document.getElementById('list');
+    const searchEl = document.getElementById('search');
+
+    function subtitle(ep) {
+      if (ep.type === 'movie') return String(ep.year || '');
+      return `${ep.series} · T${ep.season} E${ep.episode}`;
+    }
+
+    function name(ep) {
+      return ep.type === 'movie' ? ep.title : ep.series;
+    }
+
+    function renderPlayer() {
+      if (!current) {
+        playerWrap.innerHTML = '<div class="drive-box"><p>Escolha um item na lista.</p></div>';
+        metaEl.innerHTML = '';
+        return;
+      }
+
+      if (current.source === 'youtube') {
+        const url = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(current.videoId)}?rel=0&modestbranding=1`;
+        playerWrap.innerHTML = `<iframe src="${url}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`;
+      } else if (current.source === 'drive') {
+        const link = `https://drive.google.com/file/d/${encodeURIComponent(current.driveId)}/view`;
+        const direct = `https://drive.google.com/uc?export=download&id=${encodeURIComponent(current.driveId)}`;
+        playerWrap.innerHTML = `
+          <div class="drive-box">
+            <p>Arquivo grande no Drive não toca direto no navegador. Abra no Drive para assistir ou baixe.</p>
+            <a href="${link}" target="_blank" rel="noopener">Abrir no Drive</a>
+            <a href="${direct}" target="_blank" rel="noopener" style="background:#2a4a3c">Baixar arquivo</a>
+          </div>
+        `;
+      } else {
+        playerWrap.innerHTML = '<div class="drive-box"><p>Fonte desconhecida.</p></div>';
+      }
+
+      metaEl.innerHTML = `
+        <div class="sub">${subtitle(current)}</div>
+        <div class="title">${current.title}</div>
+      `;
+    }
+
+    function renderList() {
+      const q = (searchEl.value || '').toLowerCase().trim();
+      const filtered = catalog.filter((ep) => {
+        if (!q) return true;
+        const hay = `${ep.title} ${ep.series}`.toLowerCase();
+        return hay.includes(q);
+      });
+
+      if (filtered.length === 0) {
+        listEl.innerHTML = '<div class="empty">Nada encontrado.</div>';
+        return;
+      }
+
+      listEl.innerHTML = filtered.map((ep) => {
+        const sel = current && current.id === ep.id ? ' selected' : '';
+        const typeBadge = ep.type === 'movie'
+          ? '<span class="badge movie">FILME</span>'
+          : '<span class="badge series">SÉRIE</span>';
+        const srcBadge = ep.source === 'drive'
+          ? '<span class="badge drive">DRIVE</span>'
+          : '';
+        return `
+          <div class="item${sel}" data-id="${ep.id}">
+            ${typeBadge}
+            ${srcBadge}
+            <div class="info">
+              <div class="name">${name(ep)}</div>
+              <div class="sub">${subtitle(ep)} — ${ep.title}</div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      listEl.querySelectorAll('.item').forEach((el) => {
+        el.addEventListener('click', () => {
+          const id = el.getAttribute('data-id');
+          const found = catalog.find((e) => e.id === id);
+          if (found) {
+            current = found;
+            renderPlayer();
+            renderList();
+          }
+        });
+      });
+    }
+
+    async function load() {
+      try {
+        const res = await fetch('catalog.json', { cache: 'no-store' });
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        catalog = await res.json();
+      } catch (e) {
+        listEl.innerHTML = `<div class="empty">Falha ao ler catalog.json: ${e.message}</div>`;
+        return;
+      }
+      if (catalog.length > 0) current = catalog[0];
+      renderPlayer();
+      renderList();
+    }
+
+    searchEl.addEventListener('input', renderList);
+    load();
+  </script>
+</body>
+</html>
