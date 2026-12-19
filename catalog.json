@@ -33,5 +33,57 @@
     "videoId": "dQw4w9WgXcQ",
     "driveId": "",
     "tmdbType": "tv"
+  },
+  {
+    "id": "ep-os-cavaleiros-do-zodiaco-s01-e001",
+    "type": "series",
+    "title": "Episódio 1",
+    "series": "Os Cavaleiros do Zodíaco",
+    "season": 1,
+    "episode": 1,
+    "year": 1986,
+    "tmdbType": "tv",
+    "videoId": "",
+    "driveId": "1PT3785i5kFIx78vMB3_OOMtRXsaG9SHn",
+    "tmdbId": 42444
+  },
+  {
+    "id": "ep-os-cavaleiros-do-zodiaco-s01-e002",
+    "type": "series",
+    "title": "Episódio 2",
+    "series": "Os Cavaleiros do Zodíaco",
+    "season": 1,
+    "episode": 2,
+    "year": 1986,
+    "tmdbType": "tv",
+    "videoId": "",
+    "driveId": "1ZIeXfQRRiF9BXNRwaXhKPAjx_wC7UGfi",
+    "tmdbId": 42444
+  },
+  {
+    "id": "ep-os-cavaleiros-do-zodiaco-s01-e003",
+    "type": "series",
+    "title": "Episódio 3",
+    "series": "Os Cavaleiros do Zodíaco",
+    "season": 1,
+    "episode": 3,
+    "year": 1986,
+    "tmdbType": "tv",
+    "videoId": "",
+    "driveId": "1wHTW5rcIlblNZNtlE8N8bvbcIxc5oo37",
+    "tmdbId": 42444
+  },
+  {
+    "id": "ep-os-cavaleiros-do-zodiaco-s01-e004",
+    "type": "series",
+    "title": "Episódio 4",
+    "series": "Os Cavaleiros do Zodíaco",
+    "season": 1,
+    "episode": 4,
+    "year": 1986,
+    "tmdbType": "tv",
+    "videoId": "",
+    "driveId": "1awjx0IOhefKrpUublMZRQoTz4fpavRDV",
+    "tmdbId": 42444
   }
 ]
