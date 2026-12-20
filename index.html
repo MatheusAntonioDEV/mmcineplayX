@@ -3,7 +3,9 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="theme-color" content="#070b12" />
 <title>MMCinePlay</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%2300d9e0'/%3E%3Cstop offset='1' stop-color='%23a855f7'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='14' fill='url(%23g)'/%3E%3Ctext x='32' y='44' font-family='system-ui,Arial,sans-serif' font-size='28' font-weight='900' fill='%23070b12' text-anchor='middle'%3EMM%3C/text%3E%3C/svg%3E" />
 <style>
   :root {
     --bg: #070b12;
@@ -30,23 +32,46 @@
   ::-webkit-scrollbar-thumb { background: #233043; border-radius: 4px; }
   ::-webkit-scrollbar-track { background: transparent; }
 
+  /* ---------- Animações ---------- */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(16px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+  }
+  @keyframes kenburns {
+    0%   { transform: scale(1.03); }
+    100% { transform: scale(1.13); }
+  }
+  @keyframes logoGlow {
+    0%, 100% { box-shadow: 0 0 0 rgba(0,217,224,0); }
+    50%      { box-shadow: 0 0 18px rgba(0,217,224,0.45); }
+  }
+  @keyframes spin {
+    to { transform: rotate(360deg); }
+  }
+
   nav {
     position: fixed; top: 0; left: 0; right: 0; z-index: 100;
     display: flex; align-items: center; gap: 16px;
     padding: 14px 28px;
     background: linear-gradient(to bottom, rgba(7,11,18,0.95), rgba(7,11,18,0.0));
-    transition: background 0.3s ease;
+    transition: background 0.3s ease, border-color 0.3s ease;
+    border-bottom: 1px solid transparent;
   }
   nav.scrolled {
     background: rgba(7,11,18,0.92);
     backdrop-filter: blur(12px);
-    border-bottom: 1px solid var(--line);
+    border-bottom-color: var(--line);
   }
   .logo { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 20px; letter-spacing: -0.5px; }
   .logo-mark {
     width: 32px; height: 32px; display: grid; place-items: center;
     background: linear-gradient(135deg, var(--cyan), var(--violet));
     border-radius: 8px; font-size: 14px; font-weight: 900; color: #070b12;
+    animation: logoGlow 5s ease-in-out infinite;
   }
   .logo-text {
     background: linear-gradient(90deg, #ffffff 0%, var(--cyan) 100%);
@@ -59,17 +84,20 @@
     border-radius: 8px;
     padding: 8px 14px 8px 36px;
     color: var(--text); font-size: 14px; width: 260px; outline: none;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease, width 0.25s ease;
     background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='%237a8799' viewBox='0 0 24 24'><path d='M15.5 14h-.79l-.28-.27A6.471 6.471 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z'/></svg>");
     background-repeat: no-repeat; background-position: 12px center;
   }
-  .search:focus { border-color: var(--cyan); }
+  .search:focus { border-color: var(--cyan); box-shadow: 0 0 0 3px rgba(0,217,224,0.15); }
 
   .hero { position: relative; height: 82vh; min-height: 520px; width: 100%; overflow: hidden; }
   .hero-bg {
     position: absolute; inset: 0;
     background-size: cover; background-position: center 30%;
     background-color: #0a1018;
-    transition: background-image 0.4s ease;
+    transition: background-image 0.5s ease;
+    animation: kenburns 22s ease-in-out infinite alternate;
+    will-change: transform;
   }
   .hero-bg::after {
     content: "";
@@ -83,6 +111,13 @@
     display: flex; flex-direction: column; justify-content: flex-end;
     padding: 0 28px 90px; max-width: 760px;
   }
+  .hero-content > * { animation: fadeUp 0.6s cubic-bezier(.2,.7,.2,1) backwards; }
+  .hero-content > *:nth-child(1) { animation-delay: 0.05s; }
+  .hero-content > *:nth-child(2) { animation-delay: 0.12s; }
+  .hero-content > *:nth-child(3) { animation-delay: 0.19s; }
+  .hero-content > *:nth-child(4) { animation-delay: 0.26s; }
+  .hero-content > *:nth-child(5) { animation-delay: 0.33s; }
+
   .hero-badge {
     display: inline-flex; align-items: center; gap: 6px;
     padding: 4px 10px;
@@ -113,15 +148,27 @@
   }
   .hero-actions { display: flex; gap: 10px; margin-top: 4px; flex-wrap: wrap; }
   .btn {
+    position: relative;
+    overflow: hidden;
     display: inline-flex; align-items: center; gap: 8px;
     padding: 12px 22px; border-radius: 6px;
     font-weight: 700; font-size: 15px; border: none;
-    cursor: pointer; transition: transform 0.15s ease, background 0.2s ease;
+    cursor: pointer; transition: transform 0.15s ease, background 0.2s ease, box-shadow 0.2s ease;
     text-decoration: none;
   }
   .btn:hover { transform: translateY(-1px); }
   .btn-primary { background: var(--cyan); color: #070b12; }
-  .btn-primary:hover { background: #22eef5; }
+  .btn-primary:hover { background: #22eef5; box-shadow: 0 6px 24px rgba(0,217,224,0.35); }
+  .btn-primary::after {
+    content: "";
+    position: absolute; top: 0; left: -130%;
+    width: 55%; height: 100%;
+    background: linear-gradient(100deg, transparent, rgba(255,255,255,0.55), transparent);
+    transform: skewX(-20deg);
+    transition: left 0.55s ease;
+    pointer-events: none;
+  }
+  .btn-primary:hover::after { left: 140%; }
   .btn-ghost {
     background: rgba(255,255,255,0.14);
     color: var(--text);
@@ -131,10 +178,11 @@
   .btn svg { width: 18px; height: 18px; }
 
   main { padding-bottom: 60px; margin-top: -60px; position: relative; z-index: 3; }
-  .row { margin-bottom: 34px; }
+  .row { margin-bottom: 34px; animation: fadeIn 0.5s ease backwards; }
   .row-title {
     font-size: 18px; font-weight: 700; margin: 0 0 12px;
     padding: 0 28px; color: var(--text);
+    animation: fadeUp 0.5s cubic-bezier(.2,.7,.2,1) backwards;
   }
   .row-list {
     display: flex; gap: 14px;
@@ -151,6 +199,7 @@
     position: relative; cursor: pointer;
     transition: transform 0.25s ease;
     border-radius: 8px;
+    animation: fadeUp 0.5s cubic-bezier(.2,.7,.2,1) backwards;
   }
   .card:hover { transform: scale(1.06); z-index: 5; }
   .card-thumb {
@@ -158,6 +207,7 @@
     border-radius: 8px; overflow: hidden;
     background: var(--bg-card);
     border: 1px solid var(--line);
+    transition: border-color 0.25s ease, box-shadow 0.25s ease;
   }
   .card-thumb.poster { aspect-ratio: 2 / 3; }
   .card-thumb.wide { aspect-ratio: 16 / 9; }
@@ -167,9 +217,9 @@
   }
   .card-thumb img {
     width: 100%; height: 100%; object-fit: cover;
-    display: block; transition: filter 0.25s ease;
+    display: block; transition: filter 0.25s ease, transform 0.4s ease;
   }
-  .card:hover .card-thumb img { filter: brightness(0.55); }
+  .card:hover .card-thumb img { filter: brightness(0.55); transform: scale(1.04); }
   .card-play {
     position: absolute; inset: 0;
     display: grid; place-items: center;
@@ -181,7 +231,9 @@
     background: var(--cyan); color: #070b12;
     display: grid; place-items: center;
     box-shadow: 0 4px 20px rgba(0,217,224,0.5);
+    transition: transform 0.2s ease;
   }
+  .card:hover .card-play-circle { transform: scale(1.08); }
   .card-play-circle svg { width: 22px; height: 22px; margin-left: 2px; }
   .card-info { padding: 8px 2px 0; }
   .card-name {
@@ -207,27 +259,34 @@
   .overlay {
     position: fixed; inset: 0;
     background: rgba(0,0,0,0.94);
-    z-index: 1000; display: none;
+    z-index: 1000;
+    display: flex;
     align-items: center; justify-content: center; padding: 40px;
+    opacity: 0; visibility: hidden; pointer-events: none;
+    transition: opacity 0.28s ease, visibility 0.28s ease;
   }
-  .overlay.open { display: flex; }
+  .overlay.open { opacity: 1; visibility: visible; pointer-events: auto; }
   .overlay-close {
     position: absolute; top: 20px; right: 24px;
     width: 40px; height: 40px; border-radius: 50%;
     background: rgba(255,255,255,0.1); border: none;
     color: var(--text); font-size: 22px; cursor: pointer;
     display: grid; place-items: center;
-    transition: background 0.2s ease;
+    transition: background 0.2s ease, transform 0.2s ease;
     z-index: 5;
   }
-  .overlay-close:hover { background: rgba(255,255,255,0.2); }
+  .overlay-close:hover { background: rgba(255,255,255,0.2); transform: rotate(90deg); }
   .overlay-inner {
     width: 100%; max-width: 1100px;
     aspect-ratio: 16 / 9;
     background: #000; border-radius: 14px; overflow: hidden;
     box-shadow: 0 20px 80px rgba(0,0,0,0.8);
     position: relative;
+    transform: scale(0.94);
+    opacity: 0;
+    transition: transform 0.32s cubic-bezier(.2,.8,.2,1), opacity 0.28s ease;
   }
+  .overlay.open .overlay-inner { transform: scale(1); opacity: 1; }
   .overlay-inner iframe { width: 100%; height: 100%; border: 0; display: block; }
 
   .cinema-panel {
@@ -244,6 +303,7 @@
     filter: blur(28px) brightness(0.35) saturate(1.1);
     transform: scale(1.1);
     z-index: 0;
+    animation: fadeIn 0.6s ease backwards;
   }
   .cinema-bg::after {
     content: "";
@@ -259,6 +319,7 @@
     width: 100%; height: 100%;
     align-items: center;
     overflow: hidden;
+    animation: fadeUp 0.45s cubic-bezier(.2,.7,.2,1) backwards;
   }
   .cinema-poster {
     flex: 0 0 auto;
@@ -332,13 +393,16 @@
     display: flex; gap: 10px; align-items: center;
     font-size: 13px; color: var(--text-dim);
     z-index: 2;
+    animation: fadeUp 0.4s cubic-bezier(.2,.7,.2,1) 0.15s backwards;
   }
   .stream-note button, .stream-note a {
     background: var(--cyan); color: #070b12; border: none;
     border-radius: 6px; padding: 6px 12px;
     font-weight: 700; font-size: 13px; cursor: pointer;
     text-decoration: none;
+    transition: background 0.2s ease, transform 0.15s ease;
   }
+  .stream-note button:hover, .stream-note a:hover { background: #22eef5; transform: translateY(-1px); }
 
   /* ---------- Painel de episódios da série ---------- */
   .series-episodes {
@@ -382,10 +446,10 @@
     font-family: inherit;
     cursor: pointer;
     outline: none;
-    transition: border-color 0.2s ease, background 0.2s ease;
+    transition: border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
   }
   .season-select:hover { border-color: var(--cyan); background: #111a26; }
-  .season-select:focus { border-color: var(--cyan); }
+  .season-select:focus { border-color: var(--cyan); box-shadow: 0 0 0 3px rgba(0,217,224,0.15); }
   .season-select-wrap::after {
     content: "";
     position: absolute;
@@ -420,7 +484,10 @@
     border: 1px solid var(--line);
     border-radius: 8px;
     padding: 8px 10px;
+    transition: border-color 0.2s ease, background 0.2s ease;
+    animation: fadeUp 0.4s cubic-bezier(.2,.7,.2,1) backwards;
   }
+  .episode-row:hover { border-color: #263449; background: rgba(17,26,38,0.9); }
   .episode-num {
     width: 34px;
     flex-shrink: 0;
@@ -458,7 +525,9 @@
     align-items: center;
     gap: 5px;
     white-space: nowrap;
+    transition: background 0.2s ease, transform 0.15s ease;
   }
+  .ep-btn:hover { transform: translateY(-1px); }
   .ep-btn svg { width: 12px; height: 12px; flex-shrink: 0; }
   .ep-btn.yt { border-color: rgba(239,68,68,0.45); color: #ff8080; }
   .ep-btn.yt:hover { background: rgba(239,68,68,0.2); }
@@ -473,12 +542,14 @@
     background: rgba(0,0,0,0.82);
     backdrop-filter: blur(6px);
     z-index: 2000;
-    display: none;
+    display: flex;
     align-items: center;
     justify-content: center;
     padding: 20px;
+    opacity: 0; visibility: hidden; pointer-events: none;
+    transition: opacity 0.25s ease, visibility 0.25s ease;
   }
-  .drive-modal.open { display: flex; }
+  .drive-modal.open { opacity: 1; visibility: visible; pointer-events: auto; }
   .drive-modal-card {
     width: 100%;
     max-width: 640px;
@@ -490,7 +561,10 @@
     display: flex;
     flex-direction: column;
     gap: 16px;
+    transform: scale(0.95);
+    transition: transform 0.28s cubic-bezier(.2,.8,.2,1);
   }
+  .drive-modal.open .drive-modal-card { transform: scale(1); }
   .drive-modal-head {
     display: flex;
     align-items: center;
@@ -622,6 +696,22 @@
     font-size: 14px;
   }
 
+  .empty {
+    text-align: center;
+    color: var(--text-dim);
+    padding: 80px 20px;
+    font-size: 14px;
+    animation: fadeIn 0.4s ease;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.001ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.001ms !important;
+    }
+  }
+
   @media (max-width: 720px) {
     nav { padding: 12px 16px; }
     .search { width: 160px; }
@@ -729,6 +819,7 @@
   const mockFileName = document.getElementById('mockFileName');
 
   let pendingDriveUrl = null;
+  let overlayClearTimer = null;
 
   function hasDriveAck() {
     try { return localStorage.getItem(DRIVE_ACK_KEY) === '1'; }
@@ -1120,7 +1211,7 @@
     return b.join('');
   }
 
-  function cardHtml(ep) {
+  function cardHtml(ep, idx) {
     const img = cardImage(ep);
     const typeBadge = ep.type === 'movie'
       ? '<span class="badge movie">Filme</span>'
@@ -1129,8 +1220,9 @@
       ? `<img src="${img.url}" alt="${displayTitle(ep)}" loading="lazy"
              onerror="this.src='${fallbackThumb(ep)}'; this.onerror=null;" />`
       : '';
+    const delay = Math.min((idx || 0) * 45, 360);
     return `
-      <div class="card" data-id="${ep.id}">
+      <div class="card" data-id="${ep.id}" style="animation-delay:${delay}ms">
         <div class="card-thumb ${img.cls}">
           ${imgHtml}
           <div class="card-play">
@@ -1147,7 +1239,7 @@
     `;
   }
 
-  function seriesCardHtml(g) {
+  function seriesCardHtml(g, idx) {
     const hasYt = g.episodes.some(hasYoutube);
     const hasDr = g.episodes.some(hasDrive);
     const posterUrl = g.posterUrl || fallbackThumb(g.episodes[0]) || '';
@@ -1158,9 +1250,10 @@
     if (seasonCount > 1) subParts.push(`${seasonCount} temporadas`);
     else subParts.push(`T${g.seasons[0] || 1}`);
     subParts.push(`${g.episodes.length} ep${g.episodes.length === 1 ? '' : 's'}`);
+    const delay = Math.min((idx || 0) * 45, 360);
 
     return `
-      <div class="card" data-series="${g.key}">
+      <div class="card" data-series="${g.key}" style="animation-delay:${delay}ms">
         <div class="card-thumb poster">
           ${posterUrl ? `<img src="${posterUrl}" alt="${title}" loading="lazy"
              onerror="this.src='${fallbackThumb(g.episodes[0])}'; this.onerror=null;" />` : ''}
@@ -1208,13 +1301,13 @@
     if (movies.length) rows.push({ title: 'Filmes', kind: 'movies', items: movies });
     if (seriesGroups.length) rows.push({ title: 'Séries', kind: 'series', items: seriesGroups });
 
-    main.innerHTML = rows.map((row) => `
-      <section class="row">
+    main.innerHTML = rows.map((row, rowIdx) => `
+      <section class="row" style="animation-delay:${rowIdx * 90}ms">
         <h2 class="row-title">${row.title}</h2>
         <div class="row-list">
           ${row.kind === 'movies'
-            ? row.items.map(cardHtml).join('')
-            : row.items.map(seriesCardHtml).join('')}
+            ? row.items.map((ep, i) => cardHtml(ep, i)).join('')
+            : row.items.map((g, i) => seriesCardHtml(g, i)).join('')}
         </div>
       </section>
     `).join('');
@@ -1354,7 +1447,7 @@
       </div>
     `;
 
-    const epRows = eps.map(ep => {
+    const epRows = eps.map((ep, i) => {
       const acts = [];
       const both = hasYoutube(ep) && hasDrive(ep);
 
@@ -1369,8 +1462,9 @@
       }
 
       const epTitle = ep.title || `Episódio ${ep.episode}`;
+      const delay = Math.min(i * 22, 300);
       return `
-        <div class="episode-row">
+        <div class="episode-row" style="animation-delay:${delay}ms">
           <span class="episode-num">E${String(ep.episode || 0).padStart(2, '0')}</span>
           <span class="episode-title" title="${epTitle}">${epTitle}</span>
           <div class="episode-actions">${acts.join('')}</div>
@@ -1401,6 +1495,14 @@
     `;
   }
 
+  function prepareOverlayOpen() {
+    if (overlayClearTimer) {
+      clearTimeout(overlayClearTimer);
+      overlayClearTimer = null;
+    }
+    overlay.classList.add('open');
+  }
+
   function openStream(ep, opts) {
     overlayInner.innerHTML = buildStreamPanel(ep, opts);
     const back = document.getElementById('overlayBackSeries');
@@ -1409,7 +1511,7 @@
     }
     const drv = document.getElementById('overlayDriveBtn');
     if (drv) drv.addEventListener('click', () => window.open(driveView(ep), '_blank', 'noopener'));
-    overlay.classList.add('open');
+    prepareOverlayOpen();
   }
 
   function openCinema(ep) {
@@ -1422,7 +1524,7 @@
         requestDriveDownload(driveDownload(ep), driveDownloadLabel(ep));
       });
     });
-    overlay.classList.add('open');
+    prepareOverlayOpen();
   }
 
   function openSeries(groupKey, selectedSeason) {
@@ -1432,7 +1534,6 @@
 
     const season = selectedSeason || g.seasons[0] || 1;
     overlayInner.innerHTML = buildSeriesPanel(g, season);
-    overlay.classList.add('open');
 
     const select = document.getElementById('seasonSelect');
     if (select) {
@@ -1456,11 +1557,16 @@
         if (ep) requestDriveDownload(driveDownload(ep), driveDownloadLabel(ep));
       });
     });
+    prepareOverlayOpen();
   }
 
   function closeOverlay() {
     overlay.classList.remove('open');
-    overlayInner.innerHTML = '';
+    if (overlayClearTimer) clearTimeout(overlayClearTimer);
+    overlayClearTimer = setTimeout(() => {
+      if (!overlay.classList.contains('open')) overlayInner.innerHTML = '';
+      overlayClearTimer = null;
+    }, 320);
   }
   overlayClose.addEventListener('click', closeOverlay);
   overlay.addEventListener('click', (e) => { if (e.target === overlay) closeOverlay(); });
