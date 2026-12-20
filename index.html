@@ -370,7 +370,24 @@
     transition: transform 0.32s cubic-bezier(.2,.8,.2,1), opacity 0.28s ease;
   }
   .overlay.open .overlay-inner { transform: scale(1); opacity: 1; }
-  .overlay-inner iframe { width: 100%; height: 100%; border: 0; display: block; }
+  .overlay-inner iframe,
+  .overlay-inner video {
+    width: 100%; height: 100%; border: 0; display: block; background: #000;
+  }
+
+  .stream-loading {
+    position: absolute; inset: 0;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    gap: 12px; color: var(--text-dim); font-size: 13px;
+    background: radial-gradient(circle at 50% 45%, #101a28 0%, #070b12 75%);
+  }
+  .stream-spinner {
+    width: 34px; height: 34px; border-radius: 50%;
+    border: 3px solid rgba(0,217,224,0.2);
+    border-top-color: var(--cyan);
+    animation: streamSpin 0.8s linear infinite;
+  }
+  @keyframes streamSpin { to { transform: rotate(360deg); } }
 
   .cinema-panel {
     position: relative;
@@ -473,7 +490,7 @@
     border: 1px solid var(--line);
     border-radius: 8px;
     padding: 10px 14px;
-    display: flex; gap: 10px; align-items: center;
+    display: flex; gap: 10px; align-items: center; flex-wrap: wrap;
     font-size: 13px; color: var(--text-dim);
     z-index: 2;
     animation: fadeUp 0.4s cubic-bezier(.2,.7,.2,1) 0.15s backwards;
@@ -486,6 +503,10 @@
     transition: background 0.2s ease, transform 0.15s ease;
   }
   .stream-note button:hover, .stream-note a:hover { background: #22eef5; transform: translateY(-1px); }
+  .stream-note button.secondary {
+    background: rgba(255,255,255,0.12); color: var(--text);
+  }
+  .stream-note button.secondary:hover { background: rgba(255,255,255,0.22); }
 
   /* ---------- Painel de episódios da série ---------- */
   .series-episodes {
@@ -908,6 +929,23 @@
   const TMDB_CACHE_TTL = 7 * 24 * 60 * 60 * 1000;
   const DRIVE_ACK_KEY = 'mmcineplay_drive_dl_ack_v1';
 
+  // Instâncias públicas dos proxies sem anúncio (Piped e Invidious).
+  // Se alguma cair, a lista tenta a próxima em cascata.
+  const PIPED_INSTANCES = [
+    'https://pipedapi.kavin.rocks',
+    'https://pipedapi.adminforge.de',
+    'https://pipedapi.reallyaweso.me',
+    'https://pipedapi.drgns.space',
+    'https://api.piped.yt',
+    'https://pipedapi.leptons.xyz'
+  ];
+  const INVIDIOUS_INSTANCES = [
+    'https://inv.nadeko.net',
+    'https://invidious.nerdvpn.de',
+    'https://yewtu.be',
+    'https://invidious.privacyredirect.com'
+  ];
+
   let catalog = [];
   const nav = document.getElementById('nav');
   const heroBg = document.getElementById('heroBg');
@@ -926,6 +964,7 @@
 
   let pendingDriveUrl = null;
   let overlayClearTimer = null;
+  let activeDirectVideo = null;
 
   function hasDriveAck() {
     try { return localStorage.getItem(DRIVE_ACK_KEY) === '1'; }
@@ -997,6 +1036,57 @@
   function driveDownloadLabel(ep) {
     const base = ep.title || ep.series || 'arquivo';
     return `${base}.mp4`;
+  }
+
+  // ---------- Resolver stream sem anúncio ----------
+  async function fetchJsonTimeout(url, ms = 5000) {
+    const ctrl = new AbortController();
+    const timer = setTimeout(() => ctrl.abort(), ms);
+    try {
+      const r = await fetch(url, { signal: ctrl.signal, headers: { 'Accept': 'application/json' } });
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      return await r.json();
+    } finally {
+      clearTimeout(timer);
+    }
+  }
+
+  async function resolvePiped(videoId) {
+    for (const base of PIPED_INSTANCES) {
+      try {
+        const data = await fetchJsonTimeout(`${base}/streams/${encodeURIComponent(videoId)}`, 5000);
+        if (!data || !data.videoStreams) continue;
+        const streams = data.videoStreams.filter(s => s.url && s.mimeType && s.mimeType.indexOf('video/') === 0);
+        let pick = streams.find(s => s.videoOnly === false && s.mimeType.indexOf('mp4') !== -1);
+        if (!pick) pick = streams.find(s => s.videoOnly === false);
+        if (!pick) pick = streams.find(s => s.audio === true) || streams[0];
+        if (pick && pick.url) {
+          return { url: pick.url, mime: pick.mimeType || 'video/mp4', source: 'piped', instance: base };
+        }
+      } catch (_) {}
+    }
+    return null;
+  }
+
+  async function resolveInvidious(videoId) {
+    for (const base of INVIDIOUS_INSTANCES) {
+      try {
+        const data = await fetchJsonTimeout(`${base}/api/v1/videos/${encodeURIComponent(videoId)}?fields=formatStreams`, 5000);
+        if (!data || !data.formatStreams) continue;
+        const streams = data.formatStreams.filter(s => s.url);
+        const pick = streams.find(s => (s.container || '').toLowerCase() === 'mp4') || streams[0];
+        if (pick && pick.url) {
+          return { url: pick.url, mime: pick.type || 'video/mp4', source: 'invidious', instance: base };
+        }
+      } catch (_) {}
+    }
+    return null;
+  }
+
+  async function resolveDirectStream(videoId) {
+    let hit = await resolvePiped(videoId);
+    if (hit) return hit;
+    return await resolveInvidious(videoId);
   }
 
   // ---------- Título limpo ----------
@@ -1450,22 +1540,88 @@
     });
   }
 
+  // ---------- Player sem anúncio (Piped/Invidious → fallback YouTube) ----------
+  function stopActiveVideo() {
+    if (activeDirectVideo) {
+      try {
+        activeDirectVideo.pause();
+        activeDirectVideo.removeAttribute('src');
+        activeDirectVideo.load();
+      } catch (_) {}
+      activeDirectVideo = null;
+    }
+  }
+
   function buildStreamPanel(ep, opts) {
-    const embed = youtubeEmbed(ep);
     const extras = [];
     if (opts && opts.returnToSeries) {
-      extras.push(`<button id="overlayBackSeries">Voltar à série</button>`);
+      extras.push(`<button id="overlayBackSeries" class="secondary">Voltar à série</button>`);
     }
     if (hasDrive(ep)) {
-      extras.push(`<button id="overlayDriveBtn">Reproduzir via Drive</button>`);
+      extras.push(`<button id="overlayDriveBtn" class="secondary">Reproduzir via Drive</button>`);
     }
     return `
-      <iframe src="${embed}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+      <div id="streamHost" class="stream-loading">
+        <div class="stream-spinner"></div>
+        <span>Buscando player sem anúncios...</span>
+      </div>
       <div class="stream-note">
-        <span>Tocando no YouTube</span>
+        <span id="streamLabel">Carregando...</span>
+        <button id="forceYoutubeBtn" class="secondary">YouTube oficial</button>
         ${extras.join('')}
       </div>
     `;
+  }
+
+  function renderDirectVideo(host, stream, ep, opts) {
+    stopActiveVideo();
+    host.className = '';
+    host.innerHTML = '';
+    const v = document.createElement('video');
+    v.controls = true;
+    v.autoplay = true;
+    v.playsInline = true;
+    v.preload = 'metadata';
+    v.src = stream.url;
+    v.addEventListener('error', () => {
+      renderYoutubeFallback(ep, opts, 'stream direto falhou — usando YouTube');
+    });
+    host.appendChild(v);
+    activeDirectVideo = v;
+    const label = document.getElementById('streamLabel');
+    if (label) label.textContent = `Sem anúncios (${stream.source})`;
+  }
+
+  function renderYoutubeFallback(ep, opts, reason) {
+    stopActiveVideo();
+    const host = document.getElementById('streamHost');
+    if (!host) return;
+    host.className = '';
+    host.innerHTML = '';
+    const iframe = document.createElement('iframe');
+    iframe.src = youtubeEmbed(ep);
+    iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
+    iframe.allowFullscreen = true;
+    host.appendChild(iframe);
+    const label = document.getElementById('streamLabel');
+    if (label) label.textContent = reason || 'Tocando no YouTube (com anúncios)';
+  }
+
+  async function initStream(ep, opts) {
+    const host = document.getElementById('streamHost');
+    if (!host) return;
+
+    const label = document.getElementById('streamLabel');
+    if (label) label.textContent = 'Buscando player sem anúncios...';
+
+    const stream = await resolveDirectStream(ep.videoId);
+    if (!document.getElementById('streamHost')) return;
+
+    if (stream) {
+      renderDirectVideo(host, stream, ep, opts);
+    } else {
+      renderYoutubeFallback(ep, opts, 'Proxies offline — usando YouTube');
+    }
   }
 
   function buildCinemaPanel(ep) {
@@ -1621,6 +1777,7 @@
   }
 
   function openStream(ep, opts) {
+    stopActiveVideo();
     overlayInner.innerHTML = buildStreamPanel(ep, opts);
     const back = document.getElementById('overlayBackSeries');
     if (back && opts && opts.returnToSeries) {
@@ -1628,10 +1785,14 @@
     }
     const drv = document.getElementById('overlayDriveBtn');
     if (drv) drv.addEventListener('click', () => window.open(driveView(ep), '_blank', 'noopener'));
+    const forceYt = document.getElementById('forceYoutubeBtn');
+    if (forceYt) forceYt.addEventListener('click', () => renderYoutubeFallback(ep, opts, 'Tocando no YouTube (com anúncios)'));
     prepareOverlayOpen();
+    initStream(ep, opts);
   }
 
   function openCinema(ep) {
+    stopActiveVideo();
     overlayInner.innerHTML = buildCinemaPanel(ep);
     overlayInner.querySelectorAll('[data-action="play-youtube"]').forEach((btn) => {
       btn.addEventListener('click', () => openStream(ep));
@@ -1645,6 +1806,7 @@
   }
 
   function openSeries(groupKey, selectedSeason) {
+    stopActiveVideo();
     const groups = buildSeriesGroups();
     const g = groups.find(x => x.key === groupKey);
     if (!g) return;
@@ -1678,6 +1840,7 @@
   }
 
   function closeOverlay() {
+    stopActiveVideo();
     overlay.classList.remove('open');
     if (overlayClearTimer) clearTimeout(overlayClearTimer);
     overlayClearTimer = setTimeout(() => {
