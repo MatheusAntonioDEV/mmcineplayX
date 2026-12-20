@@ -224,8 +224,8 @@
     transition: transform 0.32s cubic-bezier(.2,.8,.2,1), opacity 0.28s ease;
   }
   .overlay.open .overlay-inner { transform: scale(1); opacity: 1; }
-  .overlay-inner iframe,
-  .overlay-inner video { width: 100%; height: 100%; border: 0; display: block; background: #000; }
+  .overlay-inner > iframe,
+  .overlay-inner > video { width: 100%; height: 100%; border: 0; display: block; background: #000; }
 
   .stream-loading {
     position: absolute; inset: 0; display: flex; flex-direction: column;
@@ -592,6 +592,38 @@
       .trim();
   }
 
+  function escHtml(s) {
+    return String(s || '').replace(/[&<>"']/g, c => ({
+      '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+    }[c]));
+  }
+
+  function extractIframeSrc(s) {
+    const m = String(s || '').match(/src\s*=\s*["']([^"']+)["']/i);
+    return m ? m[1].replace(/&amp;/g, '&').replace(/&quot;/g, '"') : '';
+  }
+
+  function normalizeCatalogItem(ep) {
+    const fixed = { ...ep };
+
+    if (typeof fixed.title === 'string' && /<iframe/i.test(fixed.title)) {
+      const src = extractIframeSrc(fixed.title);
+      if (src && !fixed.odyseeUrl) fixed.odyseeUrl = src;
+      fixed.title = `Episódio ${fixed.episode || ''}`.trim();
+    }
+
+    if (typeof fixed.odyseeUrl === 'string' && /<iframe/i.test(fixed.odyseeUrl)) {
+      const src = extractIframeSrc(fixed.odyseeUrl);
+      if (src) fixed.odyseeUrl = src;
+    }
+
+    if (typeof fixed.title === 'string') fixed.title = fixed.title.replace(/<[^>]+>/g, '').trim();
+    if (typeof fixed.series === 'string') fixed.series = fixed.series.replace(/<[^>]+>/g, '').trim();
+    if (typeof fixed.overview === 'string') fixed.overview = fixed.overview.replace(/<[^>]+>/g, '').trim();
+
+    return fixed;
+  }
+
   // ---------- Fontes ----------
   function hasYoutube(ep) { return !!(ep.videoId && ep.videoId.length > 5); }
   function hasDrive(ep) { return !!(ep.driveId && ep.driveId.length > 5); }
@@ -644,7 +676,6 @@
     if (!u) return '';
     if (isOdyseeDirectUrl(u)) return u;
     if (/^https?:\/\/(?:www\.)?odysee\.com\/\$\/embed\//i.test(u)) return u;
-    // página normal: odysee.com/@canal/slug:hash ou /slug:hash
     const m = u.match(/odysee\.com\/(@[^/?#]+\/[^/?#]+)/i) || u.match(/odysee\.com\/([^/?#]+:[^/?#]+)/i);
     if (m) return `https://odysee.com/$/embed/${m[1]}`;
     return '';
@@ -709,9 +740,7 @@
         let pick = streams.find(s => s.videoOnly === false && s.mimeType.indexOf('mp4') !== -1);
         if (!pick) pick = streams.find(s => s.videoOnly === false);
         if (!pick) pick = streams.find(s => s.audio === true) || streams[0];
-        if (pick && pick.url) {
-          return { url: pick.url, mime: pick.mimeType || 'video/mp4', source: 'piped', instance: base };
-        }
+        if (pick && pick.url) return { url: pick.url, mime: pick.mimeType || 'video/mp4', source: 'piped', instance: base };
       } catch (_) {}
     }
     return null;
@@ -724,16 +753,14 @@
         if (!data || !data.formatStreams) continue;
         const streams = data.formatStreams.filter(s => s.url);
         const pick = streams.find(s => (s.container || '').toLowerCase() === 'mp4') || streams[0];
-        if (pick && pick.url) {
-          return { url: pick.url, mime: pick.type || 'video/mp4', source: 'invidious', instance: base };
-        }
+        if (pick && pick.url) return { url: pick.url, mime: pick.type || 'video/mp4', source: 'invidious', instance: base };
       } catch (_) {}
     }
     return null;
   }
 
   async function resolveDirectStream(videoId) {
-    let hit = await resolvePiped(videoId);
+    const hit = await resolvePiped(videoId);
     if (hit) return hit;
     return await resolveInvidious(videoId);
   }
@@ -857,16 +884,16 @@
     if (w) return { url: w, cls: 'wide' };
     return { url: '', cls: 'wide' };
   }
-  function displayTitle(ep) { return ep.tmdbTitle || ep.title; }
+  function displayTitle(ep) { return escHtml(ep.tmdbTitle || ep.title || ''); }
   function cardTitle(ep) {
-    if (ep.type === 'series' && ep.series) return ep.series;
-    if (ep.tmdbFound && ep.tmdbTitle) return ep.tmdbTitle;
-    return ep.type === 'movie' ? ep.title : (ep.series || ep.title);
+    if (ep.type === 'series' && ep.series) return escHtml(ep.series);
+    if (ep.tmdbFound && ep.tmdbTitle) return escHtml(ep.tmdbTitle);
+    return escHtml(ep.type === 'movie' ? ep.title : (ep.series || ep.title));
   }
   function subtitle(ep) {
-    if (ep.type === 'movie') return ep.releaseYear || String(ep.year || '');
+    if (ep.type === 'movie') return escHtml(ep.releaseYear || String(ep.year || ''));
     const base = `T${ep.season} E${ep.episode}`;
-    return ep.releaseYear ? `${base} · ${ep.releaseYear}` : base;
+    return escHtml(ep.releaseYear ? `${base} · ${ep.releaseYear}` : base);
   }
   function starIcon() {
     return `<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>`;
@@ -922,15 +949,9 @@
   function playLabels(ep) {
     const n = sourceCount(ep);
     const labels = [];
-    if (hasYoutube(ep)) {
-      labels.push({ key: 'youtube', text: n > 1 ? 'Reproduzir via YouTube' : 'Reproduzir', primary: true, icon: playIcon() });
-    }
-    if (hasDrive(ep)) {
-      labels.push({ key: 'drive', text: n > 1 ? 'Reproduzir via Drive' : 'Reproduzir', primary: !hasYoutube(ep) && !hasOdysee(ep), icon: playIcon() });
-    }
-    if (hasOdysee(ep)) {
-      labels.push({ key: 'odysee', text: n > 1 ? 'Reproduzir via Odysee' : 'Reproduzir', primary: !hasYoutube(ep) && !hasDrive(ep), icon: playIcon() });
-    }
+    if (hasYoutube(ep)) labels.push({ key: 'youtube', text: n > 1 ? 'Reproduzir via YouTube' : 'Reproduzir', primary: true, icon: playIcon() });
+    if (hasDrive(ep)) labels.push({ key: 'drive', text: n > 1 ? 'Reproduzir via Drive' : 'Reproduzir', primary: !hasYoutube(ep) && !hasOdysee(ep), icon: playIcon() });
+    if (hasOdysee(ep)) labels.push({ key: 'odysee', text: n > 1 ? 'Reproduzir via Odysee' : 'Reproduzir', primary: !hasYoutube(ep) && !hasDrive(ep), icon: playIcon() });
     return labels;
   }
 
@@ -990,16 +1011,16 @@
     if (hasDrive(displayFeatured)) meta.push('Google Drive');
     if (hasOdysee(displayFeatured)) meta.push('Odysee');
     const scoreHtml = displayFeatured.voteAverage ? `<span class="score">${starIcon()}${displayFeatured.voteAverage.toFixed(1)}</span>` : '';
-    const overviewHtml = displayFeatured.overview ? `<p class="hero-overview">${displayFeatured.overview}</p>` : '';
+    const overviewHtml = displayFeatured.overview ? `<p class="hero-overview">${escHtml(displayFeatured.overview)}</p>` : '';
 
     const title = displayFeatured.type === 'series'
-      ? (displayFeatured.tmdbTitle || displayFeatured.series || displayFeatured.title)
+      ? escHtml(displayFeatured.tmdbTitle || displayFeatured.series || displayFeatured.title)
       : displayTitle(displayFeatured);
 
     heroContent.innerHTML = `
       <div class="hero-badge">${typeLabel} · Destaque</div>
       <h1 class="hero-title">${title}</h1>
-      <div class="hero-meta">${meta.filter(Boolean).join(' · ')} ${scoreHtml}</div>
+      <div class="hero-meta">${escHtml(meta.filter(Boolean).join(' · '))} ${scoreHtml}</div>
       ${overviewHtml}
       <div class="hero-actions">${heroActionButtons(displayFeatured)}</div>
     `;
@@ -1063,7 +1084,7 @@
     return `
       <div class="card" data-series="${g.key}" style="animation-delay:${delay}ms">
         <div class="card-thumb poster">
-          ${posterUrl ? `<img src="${posterUrl}" alt="${title}" loading="lazy" onerror="this.src='${fallbackThumb(g.episodes[0])}'; this.onerror=null;" />` : ''}
+          ${posterUrl ? `<img src="${posterUrl}" alt="${escHtml(title)}" loading="lazy" onerror="this.src='${fallbackThumb(g.episodes[0])}'; this.onerror=null;" />` : ''}
           <div class="card-play"><div class="card-play-circle"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></div></div>
         </div>
         <div class="card-info">
@@ -1072,9 +1093,9 @@
             ${hasYt ? '<span class="badge youtube">YouTube</span>' : ''}
             ${hasDr ? '<span class="badge drive">Drive</span>' : ''}
             ${hasOd ? '<span class="badge odysee">Odysee</span>' : ''}
-            ${title}
+            ${escHtml(title)}
           </div>
-          <div class="card-sub">${subParts.join(' · ')}</div>
+          <div class="card-sub">${escHtml(subParts.join(' · '))}</div>
         </div>
       </div>
     `;
@@ -1098,7 +1119,7 @@
     });
 
     if (movies.length === 0 && seriesGroups.length === 0) {
-      main.innerHTML = `<div class="empty">Nada encontrado para "${String(query || '').replace(/</g, '&lt;')}".</div>`;
+      main.innerHTML = `<div class="empty">Nada encontrado para "${escHtml(query || '')}".</div>`;
       return;
     }
 
@@ -1122,11 +1143,8 @@
         const id = el.getAttribute('data-id');
         const found = catalog.find((e) => e.id === id);
         if (!found) return;
-        if (hasYoutube(found) && !hasDrive(found) && !hasOdysee(found)) {
-          openStream(found);
-        } else {
-          openCinema(found);
-        }
+        if (hasYoutube(found) && !hasDrive(found) && !hasOdysee(found)) openStream(found);
+        else openCinema(found);
       });
     });
 
@@ -1240,7 +1258,6 @@
     if (hasYoutube(ep)) extras.push(`<button id="overlayYoutubeBtn" class="secondary">Reproduzir via YouTube</button>`);
     if (hasDrive(ep)) extras.push(`<button id="overlayDriveBtn" class="secondary">Reproduzir via Drive</button>`);
 
-    // Link curto ody.sh ou página sem embed válido: Odysee bloqueia iframe; abre em nova aba.
     if (!direct && (short || !embed)) {
       window.open(raw || page, '_blank', 'noopener');
       overlayInner.innerHTML = `
@@ -1340,8 +1357,8 @@
           <div class="cinema-info">
             <div class="cinema-badges">${badges.join('')}</div>
             <h2 class="cinema-title">${displayTitle(ep)}</h2>
-            <div class="cinema-meta">${meta.filter(Boolean).join(' · ')} ${scoreHtml}</div>
-            <p class="cinema-overview">${overview}</p>
+            <div class="cinema-meta">${escHtml(meta.filter(Boolean).join(' · '))} ${scoreHtml}</div>
+            <p class="cinema-overview">${escHtml(overview)}</p>
             <div class="cinema-actions">${actions.join('')}</div>
             ${note ? `<div class="cinema-note">${note}</div>` : ''}
           </div>
@@ -1397,7 +1414,8 @@
           acts.push(`<button class="ep-btn dl" data-ep-id="${ep.id}" data-ep-action="odysee-dl">${downloadIcon()} Baixar</button>`);
         }
       }
-      const epTitle = ep.title || `Episódio ${ep.episode}`;
+      const epTitleRaw = ep.title || `Episódio ${ep.episode}`;
+      const epTitle = escHtml(epTitleRaw);
       const delay = Math.min(i * 22, 300);
       return `
         <div class="episode-row" style="animation-delay:${delay}ms">
@@ -1413,13 +1431,13 @@
         <div class="cinema-bg" style="${backdrop ? `background-image:url('${backdrop}')` : ''}"></div>
         <div class="cinema-content">
           <div class="cinema-poster">
-            ${poster ? `<img src="${poster}" alt="${title}" onerror="this.src='${fallbackThumb(g.episodes[0])}'; this.onerror=null;" />` : ''}
+            ${poster ? `<img src="${poster}" alt="${escHtml(title)}" onerror="this.src='${fallbackThumb(g.episodes[0])}'; this.onerror=null;" />` : ''}
           </div>
           <div class="cinema-info">
             <div class="cinema-badges">${badges.join('')}</div>
-            <h2 class="cinema-title">${title}</h2>
-            <div class="cinema-meta">${metaParts.filter(Boolean).join(' · ')} ${scoreHtml}</div>
-            ${g.overview ? `<p class="cinema-overview">${g.overview}</p>` : ''}
+            <h2 class="cinema-title">${escHtml(title)}</h2>
+            <div class="cinema-meta">${escHtml(metaParts.filter(Boolean).join(' · '))} ${scoreHtml}</div>
+            ${g.overview ? `<p class="cinema-overview">${escHtml(g.overview)}</p>` : ''}
             <div class="series-episodes">
               ${seasonBar}
               <div class="episode-list">${epRows}</div>
@@ -1504,7 +1522,6 @@
     }
   });
 
-  // ---------- Busca ----------
   const onSearch = () => renderRows(searchEl.value);
   searchEl.addEventListener('input', onSearch);
   searchEl.addEventListener('search', onSearch);
@@ -1522,10 +1539,11 @@
       const res = await fetch('catalog.json', { cache: 'no-store' });
       if (!res.ok) throw new Error('HTTP ' + res.status);
       const raw = await res.json();
-      const enriched = await Promise.all(raw.map(async (item) => mergeTmdb(item, await fetchTmdb(item))));
+      const limpos = raw.map(normalizeCatalogItem);
+      const enriched = await Promise.all(limpos.map(async (item) => mergeTmdb(item, await fetchTmdb(item))));
       catalog = enriched;
     } catch (e) {
-      main.innerHTML = `<div class="empty">Falha ao carregar: ${e.message}</div>`;
+      main.innerHTML = `<div class="empty">Falha ao carregar: ${escHtml(e.message)}</div>`;
       return;
     }
     renderHero();
