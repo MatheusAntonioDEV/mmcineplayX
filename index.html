@@ -831,7 +831,7 @@
     <div class="logo-mark">MM</div>
     <div class="logo-text">CinePlay</div>
   </div>
-  <input id="search" class="search" type="search" placeholder="Buscar títulos..." />
+  <input id="search" class="search" type="search" placeholder="Buscar títulos..." autocomplete="off" />
 </nav>
 
 <section class="hero" id="hero">
@@ -960,6 +960,16 @@
       driveModal.classList.remove('open');
     }
   });
+
+  // ---------- Busca normalizada ----------
+  function normText(s) {
+    return String(s || '')
+      .normalize('NFD')
+      .replace(/[\u0300-\u036f]/g, '')
+      .toLowerCase()
+      .replace(/\s+/g, ' ')
+      .trim();
+  }
 
   // ---------- Fontes ----------
   function hasYoutube(ep) { return !!(ep.videoId && ep.videoId.length > 5); }
@@ -1377,23 +1387,24 @@
   }
 
   function renderRows(query) {
-    const q = (query || '').toLowerCase().trim();
+    const q = normText(query);
     const allSeriesGroups = buildSeriesGroups();
 
     const movies = catalog.filter((ep) => ep.type === 'movie').filter((ep) => {
       if (!q) return true;
-      const hay = `${ep.title || ''} ${ep.tmdbTitle || ''}`.toLowerCase();
+      const hay = normText(`${ep.title || ''} ${ep.tmdbTitle || ''} ${ep.year || ''}`);
       return hay.includes(q);
     });
 
     const seriesGroups = allSeriesGroups.filter((g) => {
       if (!q) return true;
-      const hay = `${g.series || ''} ${g.tmdbTitle || ''} ${g.episodes.map(e => e.title || '').join(' ')}`.toLowerCase();
+      const epTitles = g.episodes.map(e => e.title || '').join(' ');
+      const hay = normText(`${g.series || ''} ${g.tmdbTitle || ''} ${g.year || ''} ${epTitles}`);
       return hay.includes(q);
     });
 
     if (movies.length === 0 && seriesGroups.length === 0) {
-      main.innerHTML = '<div class="empty">Nada encontrado.</div>';
+      main.innerHTML = `<div class="empty">Nada encontrado para "${String(query || '').replace(/</g, '&lt;')}".</div>`;
       return;
     }
 
@@ -1675,13 +1686,27 @@
       if (driveModal.classList.contains('open')) {
         pendingDriveUrl = null;
         driveModal.classList.remove('open');
+      } else if (document.activeElement === searchEl && searchEl.value) {
+        searchEl.value = '';
+        renderRows('');
       } else {
         closeOverlay();
       }
     }
   });
 
-  searchEl.addEventListener('input', () => renderRows(searchEl.value));
+  // ---------- Busca ----------
+  const onSearch = () => renderRows(searchEl.value);
+  searchEl.addEventListener('input', onSearch);
+  searchEl.addEventListener('search', onSearch);
+  searchEl.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && searchEl.value) {
+      e.preventDefault();
+      searchEl.value = '';
+      renderRows('');
+    }
+  });
+
   window.addEventListener('scroll', () => {
     if (window.scrollY > 40) nav.classList.add('scrolled');
     else nav.classList.remove('scrolled');
@@ -1704,7 +1729,7 @@
       return;
     }
     renderHero();
-    renderRows('');
+    renderRows(searchEl.value || '');
   }
 
   load();
