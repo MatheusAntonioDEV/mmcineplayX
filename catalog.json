@@ -2230,7 +2230,7 @@
     "tmdbType": "tv",
     "videoId": "",
     "driveId": "",
-    "odyseeUrl": "https://odysee.com/@arch001:d/T1E01:b",
+    "odyseeUrl": "https://ody.sh/If7sZiH4l3",
     "tmdbId": 4686
   },
   {
@@ -2244,7 +2244,7 @@
     "tmdbType": "tv",
     "videoId": "",
     "driveId": "",
-    "odyseeUrl": "https://odysee.com/@arch001:d/Ben-10---S01E02--Dublado-:7",
+    "odyseeUrl": "https://ody.sh/r3lYcsX2yO",
     "tmdbId": 4686
   },
   {
@@ -2258,7 +2258,49 @@
     "tmdbType": "tv",
     "videoId": "",
     "driveId": "",
-    "odyseeUrl": "https://odysee.com/@arch001:d/Ben-10---S01E03--Dublado-:b",
+    "odyseeUrl": "https://ody.sh/n7261oATLu",
+    "tmdbId": 4686
+  },
+  {
+    "id": "ep-ben-10-s01-e004",
+    "type": "series",
+    "title": "Episódio 4",
+    "series": "Ben 10",
+    "season": 1,
+    "episode": 4,
+    "year": 2005,
+    "tmdbType": "tv",
+    "videoId": "",
+    "driveId": "",
+    "odyseeUrl": "https://ody.sh/n7261oATLu",
+    "tmdbId": 4686
+  },
+  {
+    "id": "ep-ben-10-s01-e005",
+    "type": "series",
+    "title": "Episódio 5",
+    "series": "Ben 10",
+    "season": 1,
+    "episode": 5,
+    "year": 2005,
+    "tmdbType": "tv",
+    "videoId": "",
+    "driveId": "",
+    "odyseeUrl": "https://ody.sh/uNUpvfeL1a",
+    "tmdbId": 4686
+  },
+  {
+    "id": "ep-ben-10-s01-e006",
+    "type": "series",
+    "title": "Episódio 6",
+    "series": "Ben 10",
+    "season": 1,
+    "episode": 6,
+    "year": 2005,
+    "tmdbType": "tv",
+    "videoId": "",
+    "driveId": "",
+    "odyseeUrl": "https://ody.sh/uNUpvfeL1a",
     "tmdbId": 4686
   }
 ]
