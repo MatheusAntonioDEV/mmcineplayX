@@ -2386,5 +2386,19 @@
     "driveId": "",
     "odyseeUrl": "https://odysee.com/@arch001:d/T1E12:3",
     "tmdbId": 4686
+  },
+  {
+    "id": "ep-pousando-no-amor-s01-e001",
+    "type": "series",
+    "title": "Episódio 1",
+    "series": "Pousando no Amor",
+    "season": 1,
+    "episode": 1,
+    "year": 2019,
+    "tmdbType": "tv",
+    "videoId": "",
+    "driveId": "",
+    "odyseeUrl": "https://odysee.com/@sirgressmiam:6/T1E01P:c",
+    "tmdbId": 94796
   }
 ]
