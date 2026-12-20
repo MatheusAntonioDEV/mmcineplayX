@@ -338,6 +338,7 @@
   .badge.series { background: rgba(168,85,247,0.15); color: var(--violet); border: 1px solid rgba(168,85,247,0.35); }
   .badge.drive { background: rgba(34,197,94,0.15); color: var(--green); border: 1px solid rgba(34,197,94,0.35); }
   .badge.youtube { background: rgba(239,68,68,0.15); color: var(--red); border: 1px solid rgba(239,68,68,0.35); }
+  .badge.odysee { background: rgba(245,158,11,0.15); color: #fbbf24; border: 1px solid rgba(245,158,11,0.4); }
 
   .overlay {
     position: fixed; inset: 0;
@@ -637,6 +638,8 @@
   .ep-btn.yt:hover { background: rgba(239,68,68,0.2); }
   .ep-btn.dr { border-color: rgba(34,197,94,0.45); color: #66e088; }
   .ep-btn.dr:hover { background: rgba(34,197,94,0.2); }
+  .ep-btn.od { border-color: rgba(245,158,11,0.55); color: #fbbf24; }
+  .ep-btn.od:hover { background: rgba(245,158,11,0.2); }
   .ep-btn.dl { border-color: rgba(0,217,224,0.45); color: var(--cyan); }
   .ep-btn.dl:hover { background: rgba(0,217,224,0.15); }
 
@@ -930,7 +933,6 @@
   const DRIVE_ACK_KEY = 'mmcineplay_drive_dl_ack_v1';
 
   // Instâncias públicas dos proxies sem anúncio (Piped e Invidious).
-  // Se alguma cair, a lista tenta a próxima em cascata.
   const PIPED_INSTANCES = [
     'https://pipedapi.kavin.rocks',
     'https://pipedapi.adminforge.de',
@@ -1019,7 +1021,10 @@
   // ---------- Fontes ----------
   function hasYoutube(ep) { return !!(ep.videoId && ep.videoId.length > 5); }
   function hasDrive(ep) { return !!(ep.driveId && ep.driveId.length > 5); }
-  function sourceCount(ep) { return (hasYoutube(ep) ? 1 : 0) + (hasDrive(ep) ? 1 : 0); }
+  function hasOdysee(ep) { return !!(ep.odyseeUrl && ep.odyseeUrl.length > 5); }
+  function sourceCount(ep) {
+    return (hasYoutube(ep) ? 1 : 0) + (hasDrive(ep) ? 1 : 0) + (hasOdysee(ep) ? 1 : 0);
+  }
 
   function youtubeEmbed(ep) {
     return `https://www.youtube-nocookie.com/embed/${encodeURIComponent(ep.videoId)}?autoplay=1&rel=0&modestbranding=1`;
@@ -1036,6 +1041,21 @@
   function driveDownloadLabel(ep) {
     const base = ep.title || ep.series || 'arquivo';
     return `${base}.mp4`;
+  }
+
+  // ---------- Odysee ----------
+  function odyseeEmbedUrl(ep) {
+    const raw = String(ep.odyseeUrl || '').trim();
+    if (!raw) return '';
+    if (/^https?:\/\/player\.odycdn\.com\//i.test(raw)) return raw;
+    if (/^https?:\/\/(?:www\.)?odysee\.com\/\$\/embed\//i.test(raw)) return raw;
+    const m = raw.match(/odysee\.com\/(?:@[^/]+\/)?([^/?#]+)(?:[?#].*)?$/i);
+    if (m) return `https://odysee.com/$/embed/${m[1]}`;
+    return raw;
+  }
+  function odyseeIsDirectMp4(ep) {
+    const raw = String(ep.odyseeUrl || '');
+    return /^https?:\/\/player\.odycdn\.com\//i.test(raw) && /\.mp4(\?|$)/i.test(raw);
   }
 
   // ---------- Resolver stream sem anúncio ----------
@@ -1315,7 +1335,15 @@
       labels.push({
         key: 'drive',
         text: n > 1 ? 'Reproduzir via Drive' : 'Reproduzir',
-        primary: !hasYoutube(ep),
+        primary: !hasYoutube(ep) && !hasOdysee(ep),
+        icon: playIcon()
+      });
+    }
+    if (hasOdysee(ep)) {
+      labels.push({
+        key: 'odysee',
+        text: n > 1 ? 'Reproduzir via Odysee' : 'Reproduzir',
+        primary: !hasYoutube(ep) && !hasDrive(ep),
         icon: playIcon()
       });
     }
@@ -1378,6 +1406,7 @@
     else if (displayFeatured.series) meta.push(displayFeatured.series);
     if (hasYoutube(displayFeatured)) meta.push('YouTube');
     if (hasDrive(displayFeatured)) meta.push('Google Drive');
+    if (hasOdysee(displayFeatured)) meta.push('Odysee');
     const scoreHtml = displayFeatured.voteAverage
       ? `<span class="score">${starIcon()}${displayFeatured.voteAverage.toFixed(1)}</span>`
       : '';
@@ -1403,6 +1432,7 @@
         if (act === 'open-series') openSeries(seriesKey(displayFeatured));
         if (act === 'play-youtube') openStream(displayFeatured);
         if (act === 'play-drive') openCinema(displayFeatured);
+        if (act === 'play-odysee') openOdysee(displayFeatured);
         if (act === 'download-drive') {
           requestDriveDownload(driveDownload(displayFeatured), driveDownloadLabel(displayFeatured));
         }
@@ -1414,6 +1444,7 @@
     const b = [];
     if (hasYoutube(ep)) b.push('<span class="badge youtube">YouTube</span>');
     if (hasDrive(ep)) b.push('<span class="badge drive">Drive</span>');
+    if (hasOdysee(ep)) b.push('<span class="badge odysee">Odysee</span>');
     return b.join('');
   }
 
@@ -1448,6 +1479,7 @@
   function seriesCardHtml(g, idx) {
     const hasYt = g.episodes.some(hasYoutube);
     const hasDr = g.episodes.some(hasDrive);
+    const hasOd = g.episodes.some(hasOdysee);
     const posterUrl = g.posterUrl || fallbackThumb(g.episodes[0]) || '';
     const title = g.tmdbTitle || g.series;
     const seasonCount = g.seasons.length;
@@ -1474,6 +1506,7 @@
             <span class="badge series">Série</span>
             ${hasYt ? '<span class="badge youtube">YouTube</span>' : ''}
             ${hasDr ? '<span class="badge drive">Drive</span>' : ''}
+            ${hasOd ? '<span class="badge odysee">Odysee</span>' : ''}
             ${title}
           </div>
           <div class="card-sub">${subParts.join(' · ')}</div>
@@ -1524,7 +1557,7 @@
         const id = el.getAttribute('data-id');
         const found = catalog.find((e) => e.id === id);
         if (!found) return;
-        if (hasYoutube(found) && !hasDrive(found)) {
+        if (hasYoutube(found) && !hasDrive(found) && !hasOdysee(found)) {
           openStream(found);
         } else {
           openCinema(found);
@@ -1559,6 +1592,9 @@
     }
     if (hasDrive(ep)) {
       extras.push(`<button id="overlayDriveBtn" class="secondary">Reproduzir via Drive</button>`);
+    }
+    if (hasOdysee(ep)) {
+      extras.push(`<button id="overlayOdyseeBtn" class="secondary">Reproduzir via Odysee</button>`);
     }
     return `
       <div id="streamHost" class="stream-loading">
@@ -1624,6 +1660,66 @@
     }
   }
 
+  // ---------- Player do Odysee ----------
+  function openOdysee(ep, opts) {
+    stopActiveVideo();
+    const isDirect = odyseeIsDirectMp4(ep);
+    const url = isDirect ? ep.odyseeUrl : odyseeEmbedUrl(ep);
+    const extras = [];
+    if (opts && opts.returnToSeries) {
+      extras.push(`<button id="overlayBackSeries" class="secondary">Voltar à série</button>`);
+    }
+    if (hasYoutube(ep)) {
+      extras.push(`<button id="overlayYoutubeBtn" class="secondary">Reproduzir via YouTube</button>`);
+    }
+    if (hasDrive(ep)) {
+      extras.push(`<button id="overlayDriveBtn" class="secondary">Reproduzir via Drive</button>`);
+    }
+
+    overlayInner.innerHTML = `
+      <div id="odyseeHost" style="width:100%;height:100%;background:#000;position:relative;"></div>
+      <div class="stream-note">
+        <span>${isDirect ? 'Tocando via Odysee (direto)' : 'Tocando via Odysee'}</span>
+        ${extras.join('')}
+      </div>
+    `;
+
+    const host = document.getElementById('odyseeHost');
+    if (isDirect) {
+      const v = document.createElement('video');
+      v.controls = true;
+      v.autoplay = true;
+      v.playsInline = true;
+      v.src = url;
+      v.style.width = '100%';
+      v.style.height = '100%';
+      v.style.display = 'block';
+      host.appendChild(v);
+      activeDirectVideo = v;
+    } else {
+      const iframe = document.createElement('iframe');
+      iframe.src = url;
+      iframe.allow = 'autoplay; fullscreen; encrypted-media; picture-in-picture';
+      iframe.allowFullscreen = true;
+      iframe.style.width = '100%';
+      iframe.style.height = '100%';
+      iframe.style.border = '0';
+      iframe.style.display = 'block';
+      host.appendChild(iframe);
+    }
+
+    const back = document.getElementById('overlayBackSeries');
+    if (back && opts && opts.returnToSeries) {
+      back.addEventListener('click', () => openSeries(opts.returnToSeries));
+    }
+    const ytBtn = document.getElementById('overlayYoutubeBtn');
+    if (ytBtn) ytBtn.addEventListener('click', () => openStream(ep, opts));
+    const drv = document.getElementById('overlayDriveBtn');
+    if (drv) drv.addEventListener('click', () => window.open(driveView(ep), '_blank', 'noopener'));
+
+    prepareOverlayOpen();
+  }
+
   function buildCinemaPanel(ep) {
     const poster = ep.posterUrl || wideThumb(ep) || '';
     const backdrop = ep.backdropUrl || wideThumb(ep) || '';
@@ -1633,6 +1729,7 @@
       : '<span class="badge series">Série</span>');
     if (hasYoutube(ep)) badges.push('<span class="badge youtube">YouTube</span>');
     if (hasDrive(ep)) badges.push('<span class="badge drive">Drive</span>');
+    if (hasOdysee(ep)) badges.push('<span class="badge odysee">Odysee</span>');
 
     const meta = [];
     if (ep.type === 'movie') meta.push(ep.releaseYear || ep.year);
@@ -1649,8 +1746,10 @@
       const cls = b.primary ? 'btn-primary' : 'btn-ghost';
       if (b.key === 'youtube') {
         actions.push(`<button class="btn ${cls}" data-action="play-youtube">${b.icon} ${b.text}</button>`);
-      } else {
+      } else if (b.key === 'drive') {
         actions.push(`<a class="btn ${cls}" href="${driveView(ep)}" target="_blank" rel="noopener">${b.icon} ${b.text}</a>`);
+      } else if (b.key === 'odysee') {
+        actions.push(`<button class="btn ${cls}" data-action="play-odysee">${b.icon} ${b.text}</button>`);
       }
     });
     if (hasDrive(ep)) {
@@ -1690,6 +1789,7 @@
     const badges = ['<span class="badge series">Série</span>'];
     if (g.episodes.some(hasYoutube)) badges.push('<span class="badge youtube">YouTube</span>');
     if (g.episodes.some(hasDrive)) badges.push('<span class="badge drive">Drive</span>');
+    if (g.episodes.some(hasOdysee)) badges.push('<span class="badge odysee">Odysee</span>');
 
     const title = g.tmdbTitle || g.series;
     const seasonCount = g.seasons.length;
@@ -1722,16 +1822,20 @@
 
     const epRows = eps.map((ep, i) => {
       const acts = [];
-      const both = hasYoutube(ep) && hasDrive(ep);
+      const total = sourceCount(ep);
 
       if (hasYoutube(ep)) {
-        const label = both ? 'Reproduzir via YouTube' : 'Reproduzir';
+        const label = total > 1 ? 'Reproduzir via YouTube' : 'Reproduzir';
         acts.push(`<button class="ep-btn yt" data-ep-id="${ep.id}" data-ep-action="yt">${playIcon()} ${label}</button>`);
       }
       if (hasDrive(ep)) {
-        const label = both ? 'Reproduzir via Drive' : 'Reproduzir';
+        const label = total > 1 ? 'Reproduzir via Drive' : 'Reproduzir';
         acts.push(`<a class="ep-btn dr" href="${driveView(ep)}" target="_blank" rel="noopener">${playIcon()} ${label}</a>`);
         acts.push(`<button class="ep-btn dl" data-ep-id="${ep.id}" data-ep-action="download">${downloadIcon()} Baixar</button>`);
+      }
+      if (hasOdysee(ep)) {
+        const label = total > 1 ? 'Reproduzir via Odysee' : 'Reproduzir';
+        acts.push(`<button class="ep-btn od" data-ep-id="${ep.id}" data-ep-action="odysee">${playIcon()} ${label}</button>`);
       }
 
       const epTitle = ep.title || `Episódio ${ep.episode}`;
@@ -1785,6 +1889,8 @@
     }
     const drv = document.getElementById('overlayDriveBtn');
     if (drv) drv.addEventListener('click', () => window.open(driveView(ep), '_blank', 'noopener'));
+    const ody = document.getElementById('overlayOdyseeBtn');
+    if (ody) ody.addEventListener('click', () => openOdysee(ep, opts));
     const forceYt = document.getElementById('forceYoutubeBtn');
     if (forceYt) forceYt.addEventListener('click', () => renderYoutubeFallback(ep, opts, 'Tocando no YouTube (com anúncios)'));
     prepareOverlayOpen();
@@ -1796,6 +1902,9 @@
     overlayInner.innerHTML = buildCinemaPanel(ep);
     overlayInner.querySelectorAll('[data-action="play-youtube"]').forEach((btn) => {
       btn.addEventListener('click', () => openStream(ep));
+    });
+    overlayInner.querySelectorAll('[data-action="play-odysee"]').forEach((btn) => {
+      btn.addEventListener('click', () => openOdysee(ep));
     });
     overlayInner.querySelectorAll('[data-action="download-drive"]').forEach((btn) => {
       btn.addEventListener('click', () => {
@@ -1834,6 +1943,13 @@
         const epId = btn.getAttribute('data-ep-id');
         const ep = g.episodes.find(e => e.id === epId);
         if (ep) requestDriveDownload(driveDownload(ep), driveDownloadLabel(ep));
+      });
+    });
+    overlayInner.querySelectorAll('[data-ep-action="odysee"]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const epId = btn.getAttribute('data-ep-id');
+        const ep = g.episodes.find(e => e.id === epId);
+        if (ep) openOdysee(ep, { returnToSeries: groupKey });
       });
     });
     prepareOverlayOpen();
