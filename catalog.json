@@ -359,26 +359,6 @@
     "releaseYear": "2024"
   },
   {
-    "id": "mov-tmdb-1400940",
-    "type": "movie",
-    "title": "Cara-de-Barro",
-    "series": "",
-    "season": 0,
-    "episode": 0,
-    "year": 2026,
-    "videoId": "",
-    "driveId": "",
-    "odyseeUrl": "",
-    "tmdbId": 1400940,
-    "tmdbType": "movie",
-    "tmdbTitle": "Cara-de-Barro",
-    "overview": "A queda de uma estrela de Hollywood em ascensão que se torna um homem monstruoso movido pela vingança, explorando a perda da identidade e da humanidade, o amor corrosivo e o lado sombrio da ambição científica.",
-    "voteAverage": 7.736,
-    "posterUrl": "https://image.tmdb.org/t/p/w500/dqvHs2YXks989ScXvsngbqAeBHX.jpg",
-    "backdropUrl": "https://image.tmdb.org/t/p/w1280/egKlexikp6Gty2xgd7TacPnS3oF.jpg",
-    "releaseYear": "2026"
-  },
-  {
     "id": "mov-tmdb-1515392",
     "type": "movie",
     "title": "Dia Ruim",
@@ -596,26 +576,6 @@
     "voteAverage": 6.8,
     "posterUrl": "https://image.tmdb.org/t/p/w500/yxN4HqPSZxXcThktZNHd7zdInuM.jpg",
     "backdropUrl": "https://image.tmdb.org/t/p/w1280/5WKLqciaXe14emAGZR8WESRQIr7.jpg",
-    "releaseYear": "2026"
-  },
-  {
-    "id": "mov-tmdb-1423191",
-    "type": "movie",
-    "title": "Resident Evil",
-    "series": "",
-    "season": 0,
-    "episode": 0,
-    "year": 2026,
-    "videoId": "",
-    "driveId": "",
-    "odyseeUrl": "",
-    "tmdbId": 1423191,
-    "tmdbType": "movie",
-    "tmdbTitle": "Resident Evil",
-    "overview": "Bryan, um tranquilo entregador de órgãos, é enviado para uma entrega noturna no Hospital Geral de Raccoon City. No caminho por uma estrada montanhosa coberta de neve, ele acidentalmente atropela uma mulher desconhecida. Ela sobrevive, mas algo está muito errado. Ao tentar ajudar, Bryan se depara com um surto em larga escala envolvendo mutações horríveis com tentáculos e monstruosidades bioengenheiradas.",
-    "voteAverage": 7.512,
-    "posterUrl": "https://image.tmdb.org/t/p/w500/AvyELIxZaRnctGLp1rOqbNbXxP8.jpg",
-    "backdropUrl": "https://image.tmdb.org/t/p/w1280/3icyRAqgakNcQn6aDVz9libFmBA.jpg",
     "releaseYear": "2026"
   },
   {
