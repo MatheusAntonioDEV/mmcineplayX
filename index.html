@@ -627,6 +627,34 @@
     return fixed;
   }
 
+  // ---------- Deduplicação na carga ----------
+  function canonicalItemKey(ep) {
+    if (!ep) return '';
+    if (ep.type === 'movie') {
+      if (ep.tmdbId) return `movie:tmdb:${ep.tmdbId}`;
+      return `movie:${normText(ep.title)}:${ep.year || ''}`;
+    }
+    const seriesPart = ep.tmdbId ? `tmdb:${ep.tmdbId}` : normText(ep.series || ep.title);
+    return `series:${seriesPart}:s${ep.season || 1}:e${ep.episode || 0}`;
+  }
+  function mergeCatalogItem(base, incoming) {
+    const out = { ...base };
+    ['tmdbId','tmdbType','tmdbTitle','overview','voteAverage','posterUrl','backdropUrl','releaseYear','videoId','driveId','odyseeUrl','title','series','year','season','episode'].forEach(k => {
+      if (!out[k] && incoming[k]) out[k] = incoming[k];
+    });
+    return out;
+  }
+  function dedupeCatalogItems(list) {
+    const map = new Map();
+    list.forEach(ep => {
+      const key = canonicalItemKey(ep);
+      if (!key) return;
+      if (!map.has(key)) map.set(key, { ...ep });
+      else map.set(key, mergeCatalogItem(map.get(key), ep));
+    });
+    return Array.from(map.values());
+  }
+
   // ---------- Fontes ----------
   function hasYoutube(ep) { return !!(ep.videoId && ep.videoId.length > 5); }
   function hasDrive(ep) { return !!(ep.driveId && ep.driveId.length > 5); }
@@ -949,7 +977,13 @@
     const groups = Array.from(map.values());
     groups.forEach(g => {
       g.episodes.sort((a, b) => (a.season || 1) - (b.season || 1) || (a.episode || 0) - (b.episode || 0));
-      g.seasons = Array.from(new Set(g.episodes.map(ep => ep.season || 1))).sort((a, b) => a - b);
+      const numbered = g.episodes.filter(ep => (ep.episode || 0) > 0);
+      g.seasons = numbered.length
+        ? Array.from(new Set(numbered.map(ep => ep.season || 1))).sort((a, b) => a - b)
+        : [1];
+      g.numberedCount = numbered.length;
+      g.hasAnySource = g.episodes.some(e => sourceCount(e) > 0);
+      g.lone = g.episodes.find(ep => (ep.episode || 0) === 0) || null;
     });
     return groups;
   }
@@ -1085,15 +1119,16 @@
     const hasYt = g.episodes.some(hasYoutube);
     const hasDr = g.episodes.some(hasDrive);
     const hasOd = g.episodes.some(hasOdysee);
-    const hasAny = g.episodes.some(e => sourceCount(e) > 0);
+    const hasAny = g.hasAnySource;
     const posterUrl = g.posterUrl || fallbackThumb(g.episodes[0]) || '';
     const title = g.tmdbTitle || g.series;
     const seasonCount = g.seasons.length;
+    const numberedCount = g.numberedCount || 0;
     const subParts = [];
     if (g.year) subParts.push(g.year);
     if (seasonCount > 1) subParts.push(`${seasonCount} temporadas`);
     else subParts.push(`T${g.seasons[0] || 1}`);
-    subParts.push(`${g.episodes.length} ep${g.episodes.length === 1 ? '' : 's'}`);
+    subParts.push(numberedCount ? `${numberedCount} ep${numberedCount === 1 ? '' : 's'}` : 'sem episódios');
     const delay = Math.min((idx || 0) * 45, 360);
     return `
       <div class="card ${hasAny ? '' : 'unavailable'}" data-series="${g.key}" style="animation-delay:${delay}ms">
@@ -1379,18 +1414,19 @@
     if (g.episodes.some(hasYoutube)) badges.push('<span class="badge youtube">YouTube</span>');
     if (g.episodes.some(hasDrive)) badges.push('<span class="badge drive">Drive</span>');
     if (g.episodes.some(hasOdysee)) badges.push('<span class="badge odysee">Odysee</span>');
-    if (g.episodes.length === 0 || !g.episodes.some(e => sourceCount(e) > 0)) badges.push('<span class="badge unavailable">Indisponível</span>');
+    if (!g.hasAnySource) badges.push('<span class="badge unavailable">Indisponível</span>');
 
     const title = g.tmdbTitle || g.series;
     const seasonCount = g.seasons.length;
+    const numbered = g.episodes.filter(ep => (ep.episode || 0) > 0);
     const metaParts = [];
     if (g.year) metaParts.push(g.year);
     metaParts.push(`${seasonCount} temporada${seasonCount === 1 ? '' : 's'}`);
-    metaParts.push(`${g.episodes.length} episódios`);
+    metaParts.push(numbered.length ? `${numbered.length} episódios` : 'sem episódios');
     const scoreHtml = g.voteAverage ? `<span class="score">${starIcon()}${g.voteAverage.toFixed(1)}</span>` : '';
 
     const season = selectedSeason || g.seasons[0] || 1;
-    const eps = g.episodes.filter(ep => (ep.season || 1) === season);
+    const eps = numbered.filter(ep => (ep.season || 1) === season);
 
     const seasonOptions = g.seasons.map(s => `<option value="${s}" ${s === season ? 'selected' : ''}>Temporada ${s}</option>`).join('');
     const seasonBar = g.seasons.length > 0 ? `
@@ -1436,9 +1472,20 @@
       `;
     }).join('');
 
-    const emptyMsg = eps.length === 0
-      ? '<div class="stream-loading" style="position:relative;width:100%;height:100%;border:1px solid var(--line);border-radius:10px;"><span>Nenhum episódio cadastrado ainda.</span></div>'
-      : '';
+    const lone = g.episodes.find(ep => (ep.episode || 0) === 0);
+    let emptyMsg = '';
+    if (eps.length === 0) {
+      if (lone && sourceCount(lone) > 0) {
+        const acts = [];
+        const total = sourceCount(lone);
+        if (hasYoutube(lone)) acts.push(`<button class="ep-btn yt" data-lone-action="yt">${playIcon()} ${total > 1 ? 'Reproduzir via YouTube' : 'Reproduzir'}</button>`);
+        if (hasDrive(lone)) acts.push(`<a class="ep-btn dr" href="${driveView(lone)}" target="_blank" rel="noopener">${playIcon()} ${total > 1 ? 'Reproduzir via Drive' : 'Reproduzir'}</a>`);
+        if (hasOdysee(lone)) acts.push(`<button class="ep-btn od" data-lone-action="odysee">${playIcon()} ${total > 1 ? 'Reproduzir via Odysee' : 'Reproduzir'}</button>`);
+        emptyMsg = `<div class="episode-row"><span class="episode-num">—</span><span class="episode-title">Arquivo único da série</span><div class="episode-actions">${acts.join('')}</div></div>`;
+      } else {
+        emptyMsg = '<div class="stream-loading" style="position:relative;width:100%;height:100%;border:1px solid var(--line);border-radius:10px;"><span>Nenhum episódio cadastrado ainda.</span></div>';
+      }
+    }
 
     return `
       <div class="cinema-panel">
@@ -1514,6 +1561,15 @@
         if (ep) forceDownload(extractOdyseeRaw(ep), odyseeDownloadLabel(ep));
       });
     });
+
+    const lone = g.episodes.find(e => (e.episode || 0) === 0);
+    overlayInner.querySelectorAll('[data-lone-action="yt"]').forEach(btn => {
+      btn.addEventListener('click', () => { if (lone) openStream(lone, { returnToSeries: groupKey }); });
+    });
+    overlayInner.querySelectorAll('[data-lone-action="odysee"]').forEach(btn => {
+      btn.addEventListener('click', () => { if (lone) openOdysee(lone, { returnToSeries: groupKey }); });
+    });
+
     prepareOverlayOpen();
   }
 
@@ -1553,7 +1609,7 @@
       const res = await fetch('catalog.json', { cache: 'no-store' });
       if (!res.ok) throw new Error('HTTP ' + res.status);
       const raw = await res.json();
-      const limpos = raw.map(normalizeCatalogItem);
+      const limpos = dedupeCatalogItems(raw.map(normalizeCatalogItem));
       const enriched = await Promise.all(limpos.map(async (item) => mergeTmdb(item, await fetchTmdb(item))));
       catalog = enriched;
     } catch (e) {
