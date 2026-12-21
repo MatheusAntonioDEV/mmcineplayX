@@ -1510,4 +1510,67 @@
     });
     overlayInner.querySelectorAll('[data-ep-action="odysee-dl"]').forEach(btn => {
       btn.addEventListener('click', () => {
-        const ep = g.episodes.find(e =>
+        const ep = g.episodes.find(e => e.id === btn.getAttribute('data-ep-id'));
+        if (ep) forceDownload(extractOdyseeRaw(ep), odyseeDownloadLabel(ep));
+      });
+    });
+    prepareOverlayOpen();
+  }
+
+  function closeOverlay() {
+    stopActiveVideo();
+    overlay.classList.remove('open');
+    if (overlayClearTimer) clearTimeout(overlayClearTimer);
+    overlayClearTimer = setTimeout(() => {
+      if (!overlay.classList.contains('open')) overlayInner.innerHTML = '';
+      overlayClearTimer = null;
+    }, 320);
+  }
+  overlayClose.addEventListener('click', closeOverlay);
+  overlay.addEventListener('click', (e) => { if (e.target === overlay) closeOverlay(); });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+      if (driveModal.classList.contains('open')) { pendingDriveUrl = null; driveModal.classList.remove('open'); }
+      else if (document.activeElement === searchEl && searchEl.value) { searchEl.value = ''; renderRows(''); }
+      else closeOverlay();
+    }
+  });
+
+  const onSearch = () => renderRows(searchEl.value);
+  searchEl.addEventListener('input', onSearch);
+  searchEl.addEventListener('search', onSearch);
+  searchEl.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && searchEl.value) { e.preventDefault(); searchEl.value = ''; renderRows(''); }
+  });
+
+  window.addEventListener('scroll', () => {
+    if (window.scrollY > 40) nav.classList.add('scrolled');
+    else nav.classList.remove('scrolled');
+  });
+
+  async function load() {
+    try {
+      const res = await fetch('catalog.json', { cache: 'no-store' });
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      const raw = await res.json();
+      const limpos = raw.map(normalizeCatalogItem);
+      const enriched = await Promise.all(limpos.map(async (item) => mergeTmdb(item, await fetchTmdb(item))));
+      catalog = enriched;
+    } catch (e) {
+      main.innerHTML = `<div class="empty">Falha ao carregar: ${escHtml(e.message)}</div>`;
+      return;
+    }
+    renderHero();
+    renderRows(searchEl.value || '');
+  }
+
+  load();
+
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('sw.js').catch(() => {});
+    });
+  }
+</script>
+</body>
+</html>
