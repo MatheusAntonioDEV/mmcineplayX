@@ -3290,5 +3290,79 @@
     "videoId": "",
     "driveId": "",
     "odyseeUrl": "https://odysee.com/@sirgressmiam:6/CLU1999:0"
+  },
+  {
+    "id": "mov-tmdb-315635",
+    "type": "movie",
+    "title": "homem aranha de volta ao lar",
+    "series": "",
+    "season": 0,
+    "episode": 0,
+    "year": 2017,
+    "tmdbType": "movie",
+    "videoId": "",
+    "driveId": "",
+    "odyseeUrl": "https://odysee.com/@sirgressmiam:6/HADVLR2017:a",
+    "tmdbId": 315635,
+    "tmdbTitle": "Homem-Aranha: De Volta ao Lar",
+    "overview": "Depois de atuar ao lado dos Vingadores, chegou a hora de Peter Parker voltar para casa e para a sua vida, já não mais tão normal.",
+    "voteAverage": 7.332,
+    "posterUrl": "https://image.tmdb.org/t/p/w500/1nkwRL17cAGO8A1yu3miRBdvOsl.jpg",
+    "backdropUrl": "https://image.tmdb.org/t/p/w1280/fn4n6uOYcB6Uh89nbNPoU2w80RV.jpg",
+    "releaseYear": "2017",
+    "genres": [
+      "Ação",
+      "Aventura",
+      "Ficção científica"
+    ]
+  },
+  {
+    "id": "mov-tmdb-634649",
+    "type": "movie",
+    "title": "homem aranha sem volta",
+    "series": "",
+    "season": 0,
+    "episode": 0,
+    "year": 2021,
+    "tmdbType": "movie",
+    "videoId": "",
+    "driveId": "",
+    "odyseeUrl": "https://odysee.com/@sirgressmiam:6/HASVPCS2021:8",
+    "tmdbId": 634649,
+    "tmdbTitle": "Homem-Aranha: Sem Volta Para Casa",
+    "overview": "Peter Parker é desmascarado e não consegue mais separar sua vida normal dos grandes riscos de ser um super-herói. Quando ele pede ajuda ao Doutor Estranho, os riscos se tornam ainda mais perigosos, e o forçam a descobrir o que realmente significa ser o Homem-Aranha...",
+    "voteAverage": 7.942,
+    "posterUrl": "https://image.tmdb.org/t/p/w500/fVzXp3NwovUlLe7fvoRynCmBPNc.jpg",
+    "backdropUrl": "https://image.tmdb.org/t/p/w1280/iQFcwSGbZXMkeyKrxbPnwnRo5fl.jpg",
+    "releaseYear": "2021",
+    "genres": [
+      "Ação",
+      "Aventura",
+      "Ficção científica"
+    ]
+  },
+  {
+    "id": "mov-tmdb-557",
+    "type": "movie",
+    "title": "homem aranha",
+    "series": "",
+    "season": 0,
+    "episode": 0,
+    "year": 2002,
+    "tmdbType": "movie",
+    "videoId": "",
+    "driveId": "",
+    "odyseeUrl": "https://odysee.com/@sirgressmiam:6/HA2002:f",
+    "tmdbId": 557,
+    "tmdbTitle": "Homem-Aranha",
+    "overview": "Peter Parker é um jovem estudioso que vive com seus tios, Ben e May, desde que seus pais faleceram. Peter tem dificuldade em se relacionar com seus colegas, por ser tímido e por eles o considerarem um nerd. Até que, em uma demonstração científica, um acidente inesperado faz com que uma aranha modificada geneticamente pique Peter. A partir de então seu corpo é quimicamente alterado pela picada da aranha.",
+    "voteAverage": 7.365,
+    "posterUrl": "https://image.tmdb.org/t/p/w500/RbZQL5hXmydecu82UHw9ZGyytB.jpg",
+    "backdropUrl": "https://image.tmdb.org/t/p/w1280/jHxCeXnSchAuwHnmVatTgqMYdX8.jpg",
+    "releaseYear": "2002",
+    "genres": [
+      "Ação",
+      "Ficção científica"
+    ]
   }
 ]
