@@ -3389,5 +3389,30 @@
       "Aventura",
       "Ficção científica"
     ]
+  },
+  {
+    "id": "mov-tmdb-558",
+    "type": "movie",
+    "title": "homem aranha 2",
+    "series": "",
+    "season": 0,
+    "episode": 0,
+    "year": 2004,
+    "tmdbType": "movie",
+    "videoId": "",
+    "driveId": "",
+    "odyseeUrl": "",
+    "tmdbId": 558,
+    "tmdbTitle": "Homem-Aranha 2",
+    "overview": "Dois anos se passaram desde que o tranquilo Peter Parker separou-se do grande amor de sua vida, Mary Jane Watson, e decidiu assumir o compromisso e a responsabilidade de seguir sendo o Homem-Aranha. Peter enfrenta novos desafios enquanto aprende a lidar com \"seu dom e sua maldição\", tentando desesperadamente harmonizar suas duas identidades: A do super-herói aracnídeo, o Homem-Aranha, e a do estudante universitário.",
+    "voteAverage": 7.344,
+    "posterUrl": "https://image.tmdb.org/t/p/w500/xB05Gyeo2w4RBwt7nZlPkjZzt9X.jpg",
+    "backdropUrl": "https://image.tmdb.org/t/p/w1280/6al048Lat3eLVQOuKtc9h6Tu94d.jpg",
+    "releaseYear": "2004",
+    "genres": [
+      "Ação",
+      "Aventura",
+      "Ficção científica"
+    ]
   }
 ]
