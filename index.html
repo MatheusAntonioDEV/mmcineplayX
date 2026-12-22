@@ -34,6 +34,12 @@
     font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
     overflow-x: hidden;
   }
+  body::before {
+    content: "";
+    position: fixed; inset: 0; z-index: 0; pointer-events: none;
+    opacity: 0.04;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
   ::-webkit-scrollbar { width: 8px; height: 8px; }
   ::-webkit-scrollbar-thumb { background: #233043; border-radius: 4px; }
   ::-webkit-scrollbar-track { background: transparent; }
@@ -69,6 +75,7 @@
   @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
   @keyframes kenburns { 0% { transform: scale(1.03); } 100% { transform: scale(1.13); } }
   @keyframes logoGlow { 0%,100% { box-shadow: 0 0 0 rgba(0,217,224,0); } 50% { box-shadow: 0 0 18px rgba(0,217,224,0.45); } }
+  @keyframes skShimmer { 0% { background-position: 200% 0; } 100% { background-position: -200% 0; } }
 
   nav {
     position: fixed; top: 0; left: 0; right: 0; z-index: 100;
@@ -97,6 +104,7 @@
   .search:focus { border-color: var(--cyan); box-shadow: 0 0 0 3px rgba(0,217,224,0.15); }
 
   .hero { position: relative; height: 82vh; min-height: 520px; width: 100%; overflow: hidden; }
+  .hero-bg-wrap { position: absolute; inset: -90px 0; will-change: transform; }
   .hero-bg {
     position: absolute; inset: 0; background-size: cover; background-position: center 30%;
     background-color: #0a1018;
@@ -104,8 +112,8 @@
     animation: kenburns 22s ease-in-out infinite alternate; will-change: transform;
   }
   #heroBgB { opacity: 0; }
-  .hero-bg::after {
-    content: ""; position: absolute; inset: 0;
+  .hero-shade {
+    position: absolute; inset: 0; z-index: 1; pointer-events: none;
     background:
       linear-gradient(to top, var(--bg) 0%, rgba(7,11,18,0.4) 45%, rgba(7,11,18,0.1) 100%),
       linear-gradient(to right, rgba(7,11,18,0.95) 0%, rgba(7,11,18,0.6) 40%, transparent 70%);
@@ -215,6 +223,15 @@
   .row-list { display: flex; gap: 14px; padding: 0 28px 22px; overflow-x: auto; scroll-snap-type: x proximity; scrollbar-width: none; }
   .row-list::-webkit-scrollbar { display: none; }
 
+  .sk {
+    background: linear-gradient(90deg, #0f1620 25%, #182334 50%, #0f1620 75%);
+    background-size: 200% 100%;
+    animation: skShimmer 1.3s linear infinite;
+    border-radius: 8px;
+  }
+  .sk-title { width: 160px; height: 20px; margin: 0 0 12px; }
+  .sk-card { flex: 0 0 auto; width: 200px; aspect-ratio: 2 / 3; }
+
   .card {
     flex: 0 0 auto; width: 200px; scroll-snap-align: start; position: relative; cursor: pointer;
     transition: transform 0.25s ease; border-radius: 8px;
@@ -230,6 +247,8 @@
   .card-thumb.poster { aspect-ratio: 2 / 3; }
   .card-thumb.wide { aspect-ratio: 16 / 9; }
   .card:hover .card-thumb { border-color: var(--cyan); box-shadow: 0 8px 32px rgba(0,217,224,0.18); }
+  .card.kind-movie:not(.unavailable):hover .card-thumb { border-color: var(--amber); box-shadow: 0 8px 32px rgba(245,158,11,0.2); }
+  .card.kind-series:not(.unavailable):hover .card-thumb { border-color: var(--violet); box-shadow: 0 8px 32px rgba(168,85,247,0.22); }
   .card.unavailable .card-thumb { opacity: 0.72; }
   .card.unavailable:hover .card-thumb { border-color: var(--line); box-shadow: none; }
   .card-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; transition: filter 0.25s ease, transform 0.4s ease; }
@@ -271,9 +290,10 @@
     position: fixed; inset: 0; background: rgba(0,0,0,0.94);
     z-index: 1000; display: flex; align-items: center; justify-content: center; padding: 40px;
     opacity: 0; visibility: hidden; pointer-events: none;
-    transition: opacity 0.28s ease, visibility 0.28s ease;
+    backdrop-filter: blur(0px); -webkit-backdrop-filter: blur(0px);
+    transition: opacity 0.28s ease, visibility 0.28s ease, backdrop-filter 0.28s ease, -webkit-backdrop-filter 0.28s ease;
   }
-  .overlay.open { opacity: 1; visibility: visible; pointer-events: auto; }
+  .overlay.open { opacity: 1; visibility: visible; pointer-events: auto; backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
   .overlay-close {
     position: absolute; top: 20px; right: 24px;
     width: 40px; height: 40px; border-radius: 50%;
@@ -361,6 +381,15 @@
   .stream-note button.secondary { background: rgba(255,255,255,0.12); color: var(--text); }
   .stream-note button.secondary:hover { background: rgba(255,255,255,0.22); }
 
+  .next-ep {
+    width: 100%; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center;
+    gap: 12px; padding: 24px; text-align: center;
+    background: radial-gradient(circle at 50% 40%, #101a28 0%, #070b12 75%);
+  }
+  .next-ep-kicker { font-size: 11px; font-weight: 800; letter-spacing: 2px; text-transform: uppercase; color: var(--cyan); }
+  .next-ep-title { font-size: 20px; font-weight: 800; color: #ffffff; max-width: 560px; }
+  .next-ep-actions { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; margin-top: 4px; }
+
   .series-episodes { margin-top: 6px; display: flex; flex-direction: column; gap: 8px; min-height: 0; flex: 1; overflow: hidden; }
   .season-bar { display: flex; align-items: center; gap: 10px; flex-shrink: 0; flex-wrap: wrap; }
   .season-label { font-size: 12px; font-weight: 700; color: var(--text-dim); text-transform: uppercase; letter-spacing: 0.6px; }
@@ -391,8 +420,15 @@
   }
   .episode-row:hover { border-color: #263449; background: rgba(17,26,38,0.9); }
   .episode-num { width: 34px; flex-shrink: 0; color: var(--cyan); font-size: 12px; font-weight: 800; }
+  .ep-thumb {
+    width: 64px; height: 36px; flex-shrink: 0; border-radius: 5px; overflow: hidden;
+    background: #0d1420; border: 1px solid var(--line);
+  }
+  .ep-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .ep-check { color: var(--green); font-weight: 900; font-size: 12px; margin-right: 2px; flex-shrink: 0; }
+  .episode-row.watched .episode-title { color: var(--text-dim); }
   .episode-title { flex: 1; min-width: 0; font-size: 13px; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .episode-actions { display: flex; gap: 6px; flex-shrink: 0; flex-wrap: wrap; justify-content: flex-end; }
+  .episode-actions { display: flex; gap: 6px; flex-shrink: 0; flex-wrap: wrap; justify-content: flex-end; align-items: center; }
   .ep-btn {
     background: rgba(255,255,255,0.08); color: var(--text);
     border: 1px solid var(--line); border-radius: 6px;
@@ -495,6 +531,7 @@
     .drive-modal-card { padding: 18px; }
     .grid-head { padding: 0 16px 14px; }
     .grid-list { padding: 0 16px 30px; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 18px 10px; }
+    .ep-thumb { display: none; }
   }
 </style>
 </head>
@@ -518,8 +555,11 @@
 </nav>
 
 <section class="hero" id="hero">
-  <div class="hero-bg" id="heroBgA"></div>
-  <div class="hero-bg" id="heroBgB"></div>
+  <div class="hero-bg-wrap" id="heroBgWrap">
+    <div class="hero-bg" id="heroBgA"></div>
+    <div class="hero-bg" id="heroBgB"></div>
+  </div>
+  <div class="hero-shade"></div>
   <div class="hero-content" id="heroContent"></div>
   <div class="hero-progress" id="heroProgress"><span id="heroProgressBar"></span></div>
   <div class="hero-dots" id="heroDots"></div>
@@ -590,6 +630,9 @@
   const TMDB_CACHE_TTL = 7 * 24 * 60 * 60 * 1000;
   const DRIVE_ACK_KEY = 'mmcineplay_drive_dl_ack_v1';
   const HERO_LAST_KEY = 'mmcineplay_hero_last_v1';
+  const RECENT_KEY = 'mmcineplay_recent_v1';
+  const WATCHED_KEY = 'mmcineplay_watched_v1';
+  const CATALOG_CACHE_KEY = 'mmcineplay_catalog_cache_v1';
 
   const PIPED_INSTANCES = [
     'https://pipedapi.kavin.rocks',
@@ -613,6 +656,7 @@
   const ui = { mode: 'home', query: '', genre: '', grid: null };
   let heroCurrent = null;
   let homeSections = [];
+  let parallaxQueued = false;
   const heroState = {
     cands: [], idx: 0, duration: HERO_DURATION, remaining: HERO_DURATION,
     timer: null, hover: false, bgFront: 0, reduce: false
@@ -620,6 +664,7 @@
 
   const nav = document.getElementById('nav');
   const hero = document.getElementById('hero');
+  const heroBgWrap = document.getElementById('heroBgWrap');
   const heroBgA = document.getElementById('heroBgA');
   const heroBgB = document.getElementById('heroBgB');
   const heroContent = document.getElementById('heroContent');
@@ -681,6 +726,50 @@
       driveModal.classList.remove('open');
     }
   });
+
+  // ---------- Recents / watched ----------
+  function entryKey(e) {
+    if (!e) return '';
+    if (e.kind === 'movie') return 'm:' + e.id;
+    return 's:' + e.key;
+  }
+  function readRecent() {
+    try {
+      const j = JSON.parse(localStorage.getItem(RECENT_KEY) || '[]');
+      return Array.isArray(j) ? j : [];
+    } catch (_) { return []; }
+  }
+  function writeRecent(list) {
+    try { localStorage.setItem(RECENT_KEY, JSON.stringify(list.slice(0, 24))); } catch (_) {}
+  }
+  function recordRecent(entry) {
+    try {
+      const list = readRecent();
+      const k = entryKey(entry);
+      const next = list.filter(x => entryKey(x) !== k);
+      next.unshift({ ...entry, ts: Date.now() });
+      writeRecent(next);
+    } catch (_) {}
+  }
+  function readWatched() {
+    try { return JSON.parse(localStorage.getItem(WATCHED_KEY) || '{}') || {}; }
+    catch (_) { return {}; }
+  }
+  function writeWatched(o) {
+    try { localStorage.setItem(WATCHED_KEY, JSON.stringify(o)); } catch (_) {}
+  }
+  function markWatched(groupKey, ep) {
+    try {
+      const w = readWatched();
+      w[`${groupKey}|s${ep.season || 1}e${ep.episode || 0}`] = Date.now();
+      const keys = Object.keys(w);
+      if (keys.length > 400) {
+        keys.sort((a, b) => w[a] - w[b]);
+        keys.slice(0, keys.length - 300).forEach(k => delete w[k]);
+      }
+      writeWatched(w);
+    } catch (_) {}
+  }
 
   // ---------- Busca normalizada ----------
   function normText(s) {
@@ -1029,6 +1118,7 @@
     const releaseYear = date ? date.slice(0, 4) : (item.releaseYear || (item.year ? String(item.year) : ''));
     return {
       ...item,
+      tmdbId: item.tmdbId || tmdb.id || undefined,
       genres: baseGenres.length ? baseGenres : tmdbGenres,
       tmdbFound: true,
       tmdbTitle: title,
@@ -1038,6 +1128,53 @@
       backdropUrl: item.backdropUrl || (tmdb.backdrop_path ? `${TMDB_IMG}w1280${tmdb.backdrop_path}` : ''),
       releaseYear
     };
+  }
+
+  // Trailer (YouTube) via /videos, com cache próprio
+  async function fetchTrailerKey(type, id) {
+    if (!id || !TMDB_API_KEY) return '';
+    const cache = readCache();
+    const ck = `trailer:${type}:${id}`;
+    const hit = cache[ck];
+    if (hit && Date.now() - hit.ts < TMDB_CACHE_TTL) return hit.data || '';
+    let vids = [];
+    try {
+      let r = await fetch(`https://api.themoviedb.org/3/${type}/${id}/videos?api_key=${TMDB_API_KEY}&language=${TMDB_LANG}&include_video_language=pt,en,null`);
+      if (!r.ok) r = await fetch(`https://api.themoviedb.org/3/${type}/${id}/videos?api_key=${TMDB_API_KEY}&language=${TMDB_LANG}`);
+      if (r.ok) {
+        const j = await r.json();
+        vids = (j.results || []).filter(v => v.site === 'YouTube' && v.key);
+      }
+    } catch (_) { vids = []; }
+    const best = vids.find(v => v.type === 'Trailer' && v.iso_639_1 === 'pt')
+      || vids.find(v => v.type === 'Trailer')
+      || vids.find(v => v.type === 'Teaser')
+      || vids[0];
+    const key = best ? best.key : '';
+    cache[ck] = { ts: Date.now(), data: key };
+    writeCache(cache);
+    return key;
+  }
+
+  // Stills da temporada (thumbnails dos episódios)
+  async function fetchSeasonStills(tvId, season) {
+    if (!tvId) return null;
+    const cache = readCache();
+    const ck = `season:${tvId}:${season}`;
+    const hit = cache[ck];
+    if (hit && Date.now() - hit.ts < TMDB_CACHE_TTL) return hit.data || null;
+    try {
+      const r = await fetch(`https://api.themoviedb.org/3/tv/${tvId}/season/${season}?api_key=${TMDB_API_KEY}&language=${TMDB_LANG}`);
+      if (!r.ok) return null;
+      const j = await r.json();
+      const map = {};
+      (j.episodes || []).forEach(e => {
+        if (e.still_path) map[e.episode_number] = `${TMDB_IMG}w300${e.still_path}`;
+      });
+      cache[ck] = { ts: Date.now(), data: map };
+      writeCache(cache);
+      return map;
+    } catch (_) { return null; }
   }
 
   // Fila com concorrência limitada (evita rajada no TMDB)
@@ -1172,6 +1309,45 @@
     return units;
   }
 
+  function buildRecentUnits() {
+    const recents = readRecent();
+    if (!recents.length) return [];
+    const groups = buildSeriesGroups();
+    const units = [];
+    const seen = new Set();
+    for (const r of recents) {
+      if (units.length >= 10) break;
+      if (r.kind === 'movie') {
+        if (seen.has('m' + r.id)) continue;
+        const m = catalog.find(e => e.id === r.id && e.type === 'movie');
+        if (!m) continue;
+        seen.add('m' + r.id);
+        units.push({
+          kind: 'movie', id: m.id, item: m, title: m.tmdbTitle || m.title || '',
+          year: parseInt(m.releaseYear || m.year, 10) || 0,
+          score: Number(m.voteAverage) || 0,
+          genres: Array.isArray(m.genres) ? m.genres : [],
+          hasSource: sourceCount(m) > 0
+        });
+      } else {
+        if (seen.has('s' + r.key)) continue;
+        const g = groups.find(x => x.key === r.key);
+        if (!g) continue;
+        seen.add('s' + r.key);
+        units.push({
+          kind: 'seriesRecent', group: g,
+          season: r.season || 1, episode: r.episode || 0,
+          title: g.tmdbTitle || g.series || '',
+          year: parseInt(g.year, 10) || 0,
+          score: Number(g.voteAverage) || 0,
+          genres: Array.isArray(g.genres) ? g.genres : [],
+          hasSource: g.hasAnySource
+        });
+      }
+    }
+    return units;
+  }
+
   function sortUnits(list, cmp) {
     return list.slice().sort((a, b) => (Number(b.hasSource) - Number(a.hasSource)) || cmp(a, b));
   }
@@ -1197,6 +1373,7 @@
 
   function unitCardHtml(u, idx) {
     if (u.kind === 'movie') return cardHtml(u.item, idx);
+    if (u.kind === 'seriesRecent') return recentSeriesCardHtml(u, idx);
     return seriesCardHtml(u.group, idx);
   }
 
@@ -1236,7 +1413,7 @@
     const preview = section.units.slice(0, PREVIEW);
     const more = section.units.length > preview.length;
     return `
-      <section class="row" style="animation-delay:${Math.min(rowIdx * 60, 300)}ms">
+      <section class="row" ${section.recent ? 'data-row="recent"' : ''} style="animation-delay:${Math.min(rowIdx * 60, 300)}ms">
         <div class="row-head">
           <h2 class="row-title">${escHtml(section.title)}</h2>
           ${more ? `<button class="row-more" data-sec="${rowIdx}">Ver tudo (${section.units.length})</button>` : ''}
@@ -1252,6 +1429,7 @@
 
   function initRows() {
     main.querySelectorAll('.row-wrap').forEach(wrap => {
+      if (wrap.__update) { wrap.__update(); return; }
       const list = wrap.querySelector('.row-list');
       if (!list) return;
       const update = () => {
@@ -1282,6 +1460,13 @@
     });
     root.querySelectorAll('.card[data-series]').forEach((el) => {
       el.addEventListener('click', () => openSeries(el.getAttribute('data-series')));
+    });
+    root.querySelectorAll('.card[data-recent-series]').forEach((el) => {
+      el.addEventListener('click', () => {
+        const key = el.getAttribute('data-recent-series');
+        const season = parseInt(el.getAttribute('data-recent-season'), 10) || undefined;
+        openSeries(key, season);
+      });
     });
   }
 
@@ -1315,8 +1500,41 @@
     }
 
     const sections = buildHomeSections(units);
+    const recentUnits = buildRecentUnits();
+    if (recentUnits.length) sections.unshift({ title: 'Vistos recentemente', units: recentUnits, recent: true });
     if (!sections.length) { main.innerHTML = '<div class="empty">Catálogo vazio.</div>'; return; }
     renderSections(sections);
+  }
+
+  function refreshRecentRow() {
+    if (!catalog.length) return;
+    if (ui.mode !== 'home' || ui.query || ui.genre) return;
+    const recentUnits = buildRecentUnits();
+    const existing = main.querySelector('.row[data-row="recent"]');
+    if (existing) {
+      if (!recentUnits.length) return;
+      const list = existing.querySelector('.row-list');
+      if (list) {
+        list.innerHTML = recentUnits.map((u, i) => unitCardHtml(u, i)).join('');
+        bindCards(list);
+      }
+      const wrap = existing.querySelector('.row-wrap');
+      if (wrap && wrap.__update) wrap.__update();
+      return;
+    }
+    if (!recentUnits.length) return;
+    const section = { title: 'Vistos recentemente', units: recentUnits, recent: true };
+    homeSections.unshift(section);
+    main.querySelectorAll('.row-more').forEach(btn => {
+      const v = parseInt(btn.getAttribute('data-sec'), 10);
+      if (!isNaN(v)) btn.setAttribute('data-sec', String(v + 1));
+    });
+    const tmp = document.createElement('div');
+    tmp.innerHTML = rowHtml(section, 0);
+    const node = tmp.firstElementChild;
+    main.insertBefore(node, main.firstChild);
+    bindCards(node);
+    initRows();
   }
 
   function renderChips() {
@@ -1578,10 +1796,8 @@
       }
     }
 
-    // shuffle ponderado pra todo mundo (featured só ganha peso, não fica fixo no topo)
     let ordered = heroWeightedShuffle(cands);
 
-    // evita começar pela mesma sugestão da visita anterior
     try {
       const last = localStorage.getItem(HERO_LAST_KEY);
       if (last && ordered.length > 1 && candKey(ordered[0]) === last) {
@@ -1645,7 +1861,7 @@
       : '';
     const delay = Math.min((idx || 0) * 45, 360);
     return `
-      <div class="card ${isUnavailable ? 'unavailable' : ''}" data-id="${ep.id}" style="animation-delay:${delay}ms">
+      <div class="card kind-movie ${isUnavailable ? 'unavailable' : ''}" data-id="${ep.id}" style="animation-delay:${delay}ms">
         <div class="card-thumb ${img.cls}">
           ${imgHtml}
           <div class="card-play"><div class="card-play-circle"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></div></div>
@@ -1674,7 +1890,7 @@
     subParts.push(numberedCount ? `${numberedCount} ep${numberedCount === 1 ? '' : 's'}` : 'sem episódios');
     const delay = Math.min((idx || 0) * 45, 360);
     return `
-      <div class="card ${hasAny ? '' : 'unavailable'}" data-series="${g.key}" style="animation-delay:${delay}ms">
+      <div class="card kind-series ${hasAny ? '' : 'unavailable'}" data-series="${g.key}" style="animation-delay:${delay}ms">
         <div class="card-thumb poster">
           ${posterUrl ? `<img src="${posterUrl}" alt="${escHtml(title)}" loading="lazy" onerror="this.src='${fallbackThumb(g.episodes[0])}'; this.onerror=null;" />` : ''}
           <div class="card-play"><div class="card-play-circle"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></div></div>
@@ -1689,6 +1905,28 @@
             ${escHtml(title)}
           </div>
           <div class="card-sub">${escHtml(subParts.join(' · '))}</div>
+        </div>
+      </div>
+    `;
+  }
+
+  function recentSeriesCardHtml(u, idx) {
+    const g = u.group;
+    const posterUrl = g.posterUrl || fallbackThumb(g.episodes[0]) || '';
+    const title = g.tmdbTitle || g.series;
+    const ep = g.episodes.find(e => (e.season || 1) === u.season && (e.episode || 0) === u.episode);
+    const subBase = `T${u.season} E${String(u.episode || 0).padStart(2, '0')}`;
+    const sub = ep && ep.title ? `${subBase} · ${ep.title}` : subBase;
+    const delay = Math.min((idx || 0) * 45, 360);
+    return `
+      <div class="card kind-series" data-recent-series="${escHtml(g.key)}" data-recent-season="${u.season}" style="animation-delay:${delay}ms">
+        <div class="card-thumb poster">
+          ${posterUrl ? `<img src="${posterUrl}" alt="${escHtml(title)}" loading="lazy" onerror="this.src='${fallbackThumb(g.episodes[0])}'; this.onerror=null;" />` : ''}
+          <div class="card-play"><div class="card-play-circle"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></div></div>
+        </div>
+        <div class="card-info">
+          <div class="card-name"><span class="badge series">Série</span>${escHtml(title)}</div>
+          <div class="card-sub">${escHtml(sub)}</div>
         </div>
       </div>
     `;
@@ -1717,6 +1955,44 @@
     `;
   }
 
+  function findNextEpisode(groupKey, ep) {
+    const g = buildSeriesGroups().find(x => x.key === groupKey);
+    if (!g) return null;
+    const numbered = g.episodes.filter(e => (e.episode || 0) > 0);
+    const idx = numbered.findIndex(e => e.id === ep.id);
+    if (idx === -1) return null;
+    return numbered[idx + 1] || null;
+  }
+
+  function showNextEpisode(host, groupKey, ep) {
+    const next = findNextEpisode(groupKey, ep);
+    if (!next) {
+      host.className = 'stream-loading';
+      host.innerHTML = `
+        <span>Você concluiu o que está disponível desta série.</span>
+        <button class="btn btn-primary" id="backToSeriesBtn">Voltar à série</button>
+      `;
+      const b = document.getElementById('backToSeriesBtn');
+      if (b) b.addEventListener('click', () => openSeries(groupKey, ep.season));
+      return;
+    }
+    host.className = '';
+    host.innerHTML = `
+      <div class="next-ep">
+        <div class="next-ep-kicker">A seguir</div>
+        <div class="next-ep-title">T${next.season} E${String(next.episode || 0).padStart(2, '0')} — ${escHtml(next.title || '')}</div>
+        <div class="next-ep-actions">
+          <button class="btn btn-primary" id="nextEpPlay">${playIcon()} Reproduzir próximo</button>
+          <button class="btn btn-ghost" id="nextEpBack">Voltar à série</button>
+        </div>
+      </div>
+    `;
+    const play = document.getElementById('nextEpPlay');
+    if (play) play.addEventListener('click', () => openStream(next, { returnToSeries: groupKey }));
+    const back = document.getElementById('nextEpBack');
+    if (back) back.addEventListener('click', () => openSeries(groupKey, next.season));
+  }
+
   function renderDirectVideo(host, stream, ep, opts) {
     stopActiveVideo();
     host.className = '';
@@ -1725,6 +2001,12 @@
     v.controls = true; v.autoplay = true; v.playsInline = true; v.preload = 'metadata';
     v.src = stream.url;
     v.addEventListener('error', () => renderYoutubeFallback(ep, opts, 'stream direto falhou — usando YouTube'));
+    v.addEventListener('ended', () => {
+      if (ep.type === 'series' && opts && opts.returnToSeries) {
+        markWatched(opts.returnToSeries, ep);
+        showNextEpisode(host, opts.returnToSeries, ep);
+      }
+    });
     host.appendChild(v);
     activeDirectVideo = v;
     const label = document.getElementById('streamLabel');
@@ -1759,6 +2041,13 @@
 
   function openStream(ep, opts) {
     stopActiveVideo();
+    if (ep.type === 'movie') {
+      recordRecent({ kind: 'movie', id: ep.id });
+    } else {
+      const gk = seriesKey(ep);
+      recordRecent({ kind: 'series', key: gk, season: ep.season || 1, episode: ep.episode || 0 });
+      markWatched(gk, ep);
+    }
     overlayInner.innerHTML = buildStreamPanel(ep, opts);
     const back = document.getElementById('overlayBackSeries');
     if (back && opts && opts.returnToSeries) back.addEventListener('click', () => openSeries(opts.returnToSeries));
@@ -1772,9 +2061,31 @@
     initStream(ep, opts);
   }
 
+  // ---------- Trailer ----------
+  function openTrailer(trailerKey, title, backFn) {
+    stopActiveVideo();
+    overlayInner.innerHTML = `
+      <iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(trailerKey)}?autoplay=1&rel=0&modestbranding=1" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+      <div class="stream-note">
+        <span>Trailer — ${escHtml(title)}</span>
+        <button id="trailerBack" class="secondary">Voltar</button>
+      </div>
+    `;
+    const back = document.getElementById('trailerBack');
+    if (back) back.addEventListener('click', backFn);
+    prepareOverlayOpen();
+  }
+
   // ---------- Player do Odysee ----------
   function openOdysee(ep, opts) {
     stopActiveVideo();
+    if (ep.type === 'movie') {
+      recordRecent({ kind: 'movie', id: ep.id });
+    } else {
+      const gk = seriesKey(ep);
+      recordRecent({ kind: 'series', key: gk, season: ep.season || 1, episode: ep.episode || 0 });
+      markWatched(gk, ep);
+    }
 
     const raw = extractOdyseeRaw(ep);
     const direct = isOdyseeDirectUrl(raw);
@@ -1811,6 +2122,12 @@
         const v = document.createElement('video');
         v.controls = true; v.autoplay = true; v.playsInline = true;
         v.src = raw; v.style.width = '100%'; v.style.height = '100%'; v.style.display = 'block';
+        v.addEventListener('ended', () => {
+          if (ep.type === 'series' && opts && opts.returnToSeries) {
+            markWatched(opts.returnToSeries, ep);
+            showNextEpisode(host, opts.returnToSeries, ep);
+          }
+        });
         host.appendChild(v);
         activeDirectVideo = v;
       } else {
@@ -1875,6 +2192,8 @@
     if (hasDrive(ep)) actions.push(`<button class="btn btn-ghost" data-action="download-drive">${downloadIcon()} Baixar arquivo</button>`);
     else if (hasYoutube(ep)) actions.push(`<a class="btn btn-ghost" href="${youtubeWatch(ep)}" target="_blank" rel="noopener">${downloadIcon()} Abrir no YouTube</a>`);
 
+    actions.push(`<button class="btn btn-ghost" id="trailerBtn" style="display:none">${playIcon()} Trailer</button>`);
+
     const note = sourceCount(ep) === 0
       ? '<div class="cinema-note warn">Conteúdo ainda não disponível.</div>'
       : (hasDrive(ep) ? `<div class="cinema-note">A reprodução via Drive abre em uma nova aba.</div>` : '');
@@ -1920,6 +2239,7 @@
 
     const season = selectedSeason || g.seasons[0] || 1;
     const eps = numbered.filter(ep => (ep.season || 1) === season);
+    const watchedMap = readWatched();
 
     const seasonOptions = g.seasons.map(s => `<option value="${s}" ${s === season ? 'selected' : ''}>Temporada ${s}</option>`).join('');
     const seasonBar = g.seasons.length > 0 ? `
@@ -1933,6 +2253,9 @@
     const epRows = eps.map((ep, i) => {
       const acts = [];
       const total = sourceCount(ep);
+      const wkey = `${g.key}|s${season}e${ep.episode || 0}`;
+      const isWatched = !!watchedMap[wkey];
+      if (isWatched) acts.push('<span class="ep-check" title="Assistido">✓</span>');
       if (total === 0) {
         acts.push('<span class="badge unavailable">Indisponível</span>');
       } else {
@@ -1942,7 +2265,7 @@
         }
         if (hasDrive(ep)) {
           const label = total > 1 ? 'Reproduzir via Drive' : 'Reproduzir';
-          acts.push(`<a class="ep-btn dr" href="${driveView(ep)}" target="_blank" rel="noopener">${playIcon()} ${label}</a>`);
+          acts.push(`<a class="ep-btn dr" href="${driveView(ep)}" target="_blank" rel="noopener" data-ep-id="${ep.id}" data-ep-action="drive">${playIcon()} ${label}</a>`);
           acts.push(`<button class="ep-btn dl" data-ep-id="${ep.id}" data-ep-action="download">${downloadIcon()} Baixar</button>`);
         }
         if (hasOdysee(ep)) {
@@ -1957,8 +2280,9 @@
       const epTitle = escHtml(epTitleRaw);
       const delay = Math.min(i * 22, 300);
       return `
-        <div class="episode-row" style="animation-delay:${delay}ms">
+        <div class="episode-row ${isWatched ? 'watched' : ''}" style="animation-delay:${delay}ms">
           <span class="episode-num">E${String(ep.episode || 0).padStart(2, '0')}</span>
+          <div class="ep-thumb" data-ep-num="${ep.episode || 0}"></div>
           <span class="episode-title" title="${epTitle}">${epTitle}</span>
           <div class="episode-actions">${acts.join('')}</div>
         </div>
@@ -1981,7 +2305,7 @@
     }
 
     return `
-      <div class="cinema-panel">
+      <div class="cinema-panel" data-gkey="${escHtml(g.key)}" data-season="${season}">
         <div class="cinema-bg" style="${backdrop ? `background-image:url('${backdrop}')` : ''}"></div>
         <div class="cinema-content">
           <div class="cinema-poster">
@@ -1992,6 +2316,9 @@
             <h2 class="cinema-title">${escHtml(title)}</h2>
             <div class="cinema-meta">${escHtml(metaParts.filter(Boolean).join(' · '))} ${scoreHtml}</div>
             ${g.overview ? `<p class="cinema-overview">${escHtml(g.overview)}</p>` : ''}
+            <div class="cinema-actions">
+              <button class="btn btn-ghost" id="trailerBtn" style="display:none;padding:8px 14px;font-size:13px;">${playIcon()} Trailer</button>
+            </div>
             <div class="series-episodes">
               ${seasonBar}
               <div class="episode-list">${epRows || emptyMsg}</div>
@@ -2002,6 +2329,21 @@
     `;
   }
 
+  async function applySeasonStills(g, season) {
+    if (!g.tmdbId) return;
+    const map = await fetchSeasonStills(g.tmdbId, season);
+    if (!map) return;
+    const panel = overlayInner.querySelector('.cinema-panel');
+    if (!panel || panel.getAttribute('data-gkey') !== g.key || panel.getAttribute('data-season') !== String(season)) return;
+    overlayInner.querySelectorAll('.ep-thumb[data-ep-num]').forEach(el => {
+      const n = parseInt(el.getAttribute('data-ep-num'), 10);
+      const url = map[n];
+      if (url && !el.querySelector('img')) {
+        el.innerHTML = `<img src="${url}" alt="" loading="lazy" />`;
+      }
+    });
+  }
+
   function prepareOverlayOpen() {
     if (overlayClearTimer) { clearTimeout(overlayClearTimer); overlayClearTimer = null; }
     overlay.classList.add('open');
@@ -2009,12 +2351,23 @@
 
   function openCinema(ep) {
     stopActiveVideo();
+    if (ep.type === 'movie') recordRecent({ kind: 'movie', id: ep.id });
     overlayInner.innerHTML = buildCinemaPanel(ep);
     overlayInner.querySelectorAll('[data-action="play-youtube"]').forEach((btn) => btn.addEventListener('click', () => openStream(ep)));
     overlayInner.querySelectorAll('[data-action="play-odysee"]').forEach((btn) => btn.addEventListener('click', () => openOdysee(ep)));
     overlayInner.querySelectorAll('[data-action="download-drive"]').forEach((btn) => btn.addEventListener('click', () => requestDriveDownload(driveDownload(ep), driveDownloadLabel(ep))));
     overlayInner.querySelectorAll('[data-action="download-odysee"]').forEach((btn) => btn.addEventListener('click', () => forceDownload(extractOdyseeRaw(ep), odyseeDownloadLabel(ep))));
     overlayInner.querySelectorAll('[data-action="open-odysee"]').forEach((btn) => btn.addEventListener('click', () => window.open(extractOdyseeRaw(ep), '_blank', 'noopener')));
+
+    const trailerBtn = document.getElementById('trailerBtn');
+    if (trailerBtn && ep.tmdbId) {
+      fetchTrailerKey('movie', ep.tmdbId).then(k => {
+        if (!k || !document.contains(trailerBtn)) return;
+        trailerBtn.style.display = '';
+        trailerBtn.onclick = () => openTrailer(k, ep.tmdbTitle || ep.title || '', () => openCinema(ep));
+      });
+    }
+
     prepareOverlayOpen();
   }
 
@@ -2034,6 +2387,15 @@
       btn.addEventListener('click', () => {
         const ep = g.episodes.find(e => e.id === btn.getAttribute('data-ep-id'));
         if (ep) openStream(ep, { returnToSeries: groupKey });
+      });
+    });
+    overlayInner.querySelectorAll('[data-ep-action="drive"]').forEach(a => {
+      a.addEventListener('click', () => {
+        const ep = g.episodes.find(e => e.id === a.getAttribute('data-ep-id'));
+        if (ep) {
+          recordRecent({ kind: 'series', key: groupKey, season: ep.season || 1, episode: ep.episode || 0 });
+          markWatched(groupKey, ep);
+        }
       });
     });
     overlayInner.querySelectorAll('[data-ep-action="download"]').forEach(btn => {
@@ -2063,6 +2425,16 @@
       btn.addEventListener('click', () => { if (lone) openOdysee(lone, { returnToSeries: groupKey }); });
     });
 
+    const trailerBtn = document.getElementById('trailerBtn');
+    if (trailerBtn && g.tmdbId) {
+      fetchTrailerKey('tv', g.tmdbId).then(k => {
+        if (!k || !document.contains(trailerBtn)) return;
+        trailerBtn.style.display = '';
+        trailerBtn.onclick = () => openTrailer(k, g.tmdbTitle || g.series || '', () => openSeries(groupKey, season));
+      });
+    }
+
+    applySeasonStills(g, season);
     prepareOverlayOpen();
   }
 
@@ -2074,6 +2446,7 @@
       if (!overlay.classList.contains('open')) overlayInner.innerHTML = '';
       overlayClearTimer = null;
     }, 320);
+    refreshRecentRow();
   }
   overlayClose.addEventListener('click', closeOverlay);
   overlay.addEventListener('click', (e) => { if (e.target === overlay) closeOverlay(); });
@@ -2099,27 +2472,73 @@
   window.addEventListener('scroll', () => {
     if (window.scrollY > 40) nav.classList.add('scrolled');
     else nav.classList.remove('scrolled');
+    if (heroBgWrap && !heroState.reduce && !parallaxQueued) {
+      parallaxQueued = true;
+      requestAnimationFrame(() => {
+        parallaxQueued = false;
+        const y = Math.min(window.scrollY, 800) * 0.12;
+        heroBgWrap.style.transform = `translate3d(0, ${y.toFixed(1)}px, 0)`;
+      });
+    }
   });
 
   window.addEventListener('resize', () => {
     document.querySelectorAll('.row-wrap').forEach(w => { if (w.__update) w.__update(); });
   });
 
+  // ---------- Cache do catálogo + skeleton ----------
+  function readCatalogCache() {
+    try {
+      const raw = localStorage.getItem(CATALOG_CACHE_KEY);
+      if (!raw) return null;
+      const j = JSON.parse(raw);
+      if (j && Array.isArray(j.data) && j.data.length) return j.data;
+    } catch (_) {}
+    return null;
+  }
+  function writeCatalogCache(list) {
+    try { localStorage.setItem(CATALOG_CACHE_KEY, JSON.stringify({ ts: Date.now(), data: list })); } catch (_) {}
+  }
+
+  function renderSkeleton() {
+    const row = `
+      <section class="row">
+        <div class="row-head"><div class="sk sk-title"></div></div>
+        <div class="row-list">${Array.from({ length: 8 }).map(() => '<div class="sk sk-card"></div>').join('')}</div>
+      </section>`;
+    main.innerHTML = row + row + row;
+  }
+
+  function applyCatalog(list) {
+    catalog = list;
+    initHero();
+    renderChips();
+    renderCurrent();
+  }
+
   async function load() {
+    const cached = readCatalogCache();
+    let cachedSig = '';
+    if (cached) {
+      cachedSig = JSON.stringify(cached);
+      applyCatalog(cached);
+    } else {
+      renderSkeleton();
+    }
     try {
       const res = await fetch('catalog.json', { cache: 'no-store' });
       if (!res.ok) throw new Error('HTTP ' + res.status);
       const raw = await res.json();
       const limpos = dedupeCatalogItems(raw.map(normalizeCatalogItem));
       const enriched = await mapLimit(limpos, 6, async (item) => mergeTmdb(item, await fetchTmdb(item)));
-      catalog = enriched;
+      const freshSig = JSON.stringify(enriched);
+      writeCatalogCache(enriched);
+      if (!cached || freshSig !== cachedSig) {
+        applyCatalog(enriched);
+      }
     } catch (e) {
-      main.innerHTML = `<div class="empty">Falha ao carregar: ${escHtml(e.message)}</div>`;
-      return;
+      if (!cached) main.innerHTML = `<div class="empty">Falha ao carregar: ${escHtml(e.message)}</div>`;
     }
-    initHero();
-    renderChips();
-    renderCurrent();
   }
 
   load();
