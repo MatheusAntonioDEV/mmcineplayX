@@ -2185,7 +2185,7 @@
     labels.forEach((b) => {
       const cls = b.primary ? 'btn-primary' : 'btn-ghost';
       if (b.key === 'youtube') actions.push(`<button class="btn ${cls}" data-action="play-youtube">${b.icon} ${b.text}</button>`);
-      else if (b.key === 'drive') actions.push(`<a class="btn ${cls}" href="${driveView(ep)}" target="_blank" rel="noopener">${b.icon} ${b.text}</a>`);
+      else if (b.key === 'drive') actions.push(`<a class="btn ${cls}" href="${driveView(ep)}" target="_blank" rel="noopener" data-action="play-drive">${b.icon} ${b.text}</a>`);
       else if (b.key === 'odysee') actions.push(`<button class="btn ${cls}" data-action="play-odysee">${b.icon} ${b.text}</button>`);
     });
 
@@ -2360,10 +2360,12 @@
 
   function openCinema(ep) {
     stopActiveVideo();
-    if (ep.type === 'movie') recordRecent({ kind: 'movie', id: ep.id });
     overlayInner.innerHTML = buildCinemaPanel(ep);
     overlayInner.querySelectorAll('[data-action="play-youtube"]').forEach((btn) => btn.addEventListener('click', () => openStream(ep)));
     overlayInner.querySelectorAll('[data-action="play-odysee"]').forEach((btn) => btn.addEventListener('click', () => openOdysee(ep)));
+    overlayInner.querySelectorAll('[data-action="play-drive"]').forEach((a) => a.addEventListener('click', () => {
+      recordRecent({ kind: 'movie', id: ep.id });
+    }));
     overlayInner.querySelectorAll('[data-action="download-drive"]').forEach((btn) => btn.addEventListener('click', () => requestDriveDownload(driveDownload(ep), driveDownloadLabel(ep))));
     overlayInner.querySelectorAll('[data-action="download-odysee"]').forEach((btn) => btn.addEventListener('click', () => forceDownload(extractOdyseeRaw(ep), odyseeDownloadLabel(ep))));
     overlayInner.querySelectorAll('[data-action="open-odysee"]').forEach((btn) => btn.addEventListener('click', () => window.open(extractOdyseeRaw(ep), '_blank', 'noopener')));
