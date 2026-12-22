@@ -419,26 +419,6 @@
     "releaseYear": "2014"
   },
   {
-    "id": "mov-tmdb-1389765",
-    "type": "movie",
-    "title": "Batman: A Queda do Morcego - Parte 2",
-    "series": "",
-    "season": 0,
-    "episode": 0,
-    "year": 2026,
-    "videoId": "",
-    "driveId": "",
-    "odyseeUrl": "",
-    "tmdbId": 1389765,
-    "tmdbType": "movie",
-    "tmdbTitle": "Batman: A Queda do Morcego - Parte 2",
-    "overview": "O Asilo Arkham foi destruído e seus internos estão soltos em Gotham. Batman corre para capturar seus maiores inimigos, mas é levado ao limite físico e mental em um confronto final contra uma nova ameaça: Bane.",
-    "voteAverage": 7.947,
-    "posterUrl": "https://image.tmdb.org/t/p/w500/XMh9LF4wouL01MKF1LMgqLAkwG.jpg",
-    "backdropUrl": "https://image.tmdb.org/t/p/w1280/3yyo3GsKNYKoQ0MHYZGjsLTZyur.jpg",
-    "releaseYear": "2026"
-  },
-  {
     "id": "mov-tmdb-1301248",
     "type": "movie",
     "title": "Confusão em Família 2",
@@ -3178,5 +3158,19 @@
     "driveId": "",
     "odyseeUrl": "https://odysee.com/@sirgressmiam:6/T1E07FMA7:4",
     "tmdbId": 37863
+  },
+  {
+    "id": "mov-batman-a-queda-do-morcego-parte-1-mxy1zokd",
+    "type": "movie",
+    "title": "Batman a queda do morcego parte 1",
+    "series": "",
+    "season": 0,
+    "episode": 0,
+    "year": 2026,
+    "tmdbType": "movie",
+    "videoId": "",
+    "driveId": "",
+    "odyseeUrl": "https://odysee.com/@sirgressmiam:6/BAQDMPT12026",
+    "tmdbId": 1560520
   }
 ]
