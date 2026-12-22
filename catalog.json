@@ -639,26 +639,6 @@
     "releaseYear": "2026"
   },
   {
-    "id": "mov-tmdb-1562642",
-    "type": "movie",
-    "title": "O Anjo da Liberdade",
-    "series": "",
-    "season": 0,
-    "episode": 0,
-    "year": 2026,
-    "videoId": "",
-    "driveId": "",
-    "odyseeUrl": "",
-    "tmdbId": 1562642,
-    "tmdbType": "movie",
-    "tmdbTitle": "O Anjo da Liberdade",
-    "overview": "Henry \"Fitz\" Fitzgerald é um solitário de passado misterioso que vive tranquilo em sua cidade natal. Quando uma poderosa corporação estrangeira chega para tomar as terras da comunidade e lucrar alto, Fitz revela ser ex-soldado das Forças Especiais e desenvolvedor de armas. Ele se torna o que seus inimigos jamais previram: um exército de um homem só, impossível de derrotar.",
-    "voteAverage": 8.354,
-    "posterUrl": "https://image.tmdb.org/t/p/w500/wQHq1gOipeDJ6GJTB3dQWVJMICN.jpg",
-    "backdropUrl": "https://image.tmdb.org/t/p/w1280/3yBbNsYEvhpC5IFTOie4muljvsI.jpg",
-    "releaseYear": "2026"
-  },
-  {
     "id": "ep-os-cavaleiros-do-zodiaco-s01-e001",
     "type": "series",
     "title": "Episódio 1",
