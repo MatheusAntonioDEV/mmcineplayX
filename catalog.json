@@ -123,8 +123,12 @@
     "year": 2004,
     "tmdbType": "movie",
     "videoId": "",
-    "driveId": "1EqEakmwQoQkeEM3G2HgYzTimPdZT2QpA",
-    "tmdbId": 673
+    "driveId": "1R08BCEC2WUsPb18Y-r8IJRx9EWLECHx4",
+    "tmdbId": 673,
+    "genres": [
+      "Aventura",
+      "Fantasia"
+    ]
   },
   {
     "id": "mov-harry-potter-e-os-talismas-da-morte-parte-1-mxv6xp4k",
