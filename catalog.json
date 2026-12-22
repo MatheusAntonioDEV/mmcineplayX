@@ -459,26 +459,6 @@
     "releaseYear": "2023"
   },
   {
-    "id": "mov-tmdb-1381273",
-    "type": "movie",
-    "title": "Tigre de Papel",
-    "series": "",
-    "season": 0,
-    "episode": 0,
-    "year": 2026,
-    "videoId": "",
-    "driveId": "",
-    "odyseeUrl": "",
-    "tmdbId": 1381273,
-    "tmdbType": "movie",
-    "tmdbTitle": "Tigre de Papel",
-    "overview": "Tigre de Papel acompanha a história de dois irmãos em busca do sonho americano. Enquanto o engenheiro Irwin Pearl construiu uma família com Hester, Gary seguiu carreira na polícia. Quando Gary apresenta ao irmão uma oportunidade de negócio boa demais para ser verdade, os dois se envolvem com o perigoso mundo da máfia russa, e os laços familiares começam a se romper, com consequências que mudam suas vidas para sempre.",
-    "voteAverage": 7.1,
-    "posterUrl": "https://image.tmdb.org/t/p/w500/f6S1rwC1oGl2vlw15wiEC0V2Z6V.jpg",
-    "backdropUrl": "https://image.tmdb.org/t/p/w1280/7QshsnWS3NIZp60qMgcYm1C6dxm.jpg",
-    "releaseYear": "2026"
-  },
-  {
     "id": "mov-tmdb-24428",
     "type": "movie",
     "title": "Os Vingadores: The Avengers",
