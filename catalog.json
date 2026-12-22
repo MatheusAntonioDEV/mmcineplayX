@@ -319,26 +319,6 @@
     "releaseYear": "1990"
   },
   {
-    "id": "mov-tmdb-656908",
-    "type": "movie",
-    "title": "Ramayana: O Nascimento de uma Lenda",
-    "series": "",
-    "season": 0,
-    "episode": 0,
-    "year": 2026,
-    "videoId": "",
-    "driveId": "",
-    "odyseeUrl": "",
-    "tmdbId": 656908,
-    "tmdbType": "movie",
-    "tmdbTitle": "Ramayana: O Nascimento de uma Lenda",
-    "overview": "Rama é um príncipe cujo destino é marcado pelo sacrifício, enquanto Ravana é um rei imortal movido pela vingança. Uma profecia une os destinos dos dois.",
-    "voteAverage": 7.3,
-    "posterUrl": "https://image.tmdb.org/t/p/w500/lV7b3n4tqwlKGUsl72r3fI7COH1.jpg",
-    "backdropUrl": "https://image.tmdb.org/t/p/w1280/prbMZ3DPf8taS6JYQd6igPnm2mA.jpg",
-    "releaseYear": "2026"
-  },
-  {
     "id": "mov-tmdb-438631",
     "type": "movie",
     "title": "Duna",
