@@ -99,9 +99,11 @@
   .hero { position: relative; height: 82vh; min-height: 520px; width: 100%; overflow: hidden; }
   .hero-bg {
     position: absolute; inset: 0; background-size: cover; background-position: center 30%;
-    background-color: #0a1018; transition: background-image 0.5s ease;
+    background-color: #0a1018;
+    transition: opacity 0.9s ease;
     animation: kenburns 22s ease-in-out infinite alternate; will-change: transform;
   }
+  #heroBgB { opacity: 0; }
   .hero-bg::after {
     content: ""; position: absolute; inset: 0;
     background:
@@ -156,9 +158,60 @@
   .btn-ghost:hover { background: rgba(255,255,255,0.22); }
   .btn svg { width: 18px; height: 18px; }
 
-  main { padding-bottom: 60px; margin-top: -60px; position: relative; z-index: 3; }
+  .hero-progress {
+    position: absolute; left: 28px; right: 150px; bottom: 58px; height: 3px;
+    border-radius: 99px; background: rgba(255,255,255,0.10); z-index: 4; overflow: hidden;
+  }
+  .hero-progress span { display: block; height: 100%; width: 0%; background: linear-gradient(90deg, var(--cyan), var(--violet)); border-radius: 99px; transition: width 0.1s linear; }
+  .hero-dots { position: absolute; right: 28px; bottom: 50px; display: flex; gap: 6px; z-index: 4; }
+  .hero-dot { width: 8px; height: 8px; border-radius: 50%; border: none; background: rgba(255,255,255,0.28); cursor: pointer; padding: 0; transition: background 0.2s ease, transform 0.2s ease; }
+  .hero-dot.active { background: var(--cyan); transform: scale(1.3); }
+  .hero-dot:hover { background: rgba(255,255,255,0.65); }
+
+  .content { margin-top: -40px; position: relative; z-index: 3; padding-bottom: 60px; }
+
+  .chips { display: flex; gap: 8px; overflow-x: auto; padding: 10px 28px 16px; scrollbar-width: none; scroll-margin-top: 80px; }
+  .chips::-webkit-scrollbar { display: none; }
+  .chip {
+    flex: 0 0 auto; background: rgba(17,26,38,0.9); border: 1px solid var(--line);
+    color: var(--text-dim); border-radius: 999px; padding: 7px 14px;
+    font-size: 12px; font-weight: 700; cursor: pointer; white-space: nowrap;
+    transition: color 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+  }
+  .chip:hover { color: var(--text); border-color: #2a3a52; }
+  .chip.active { background: rgba(0,217,224,0.14); color: var(--cyan); border-color: rgba(0,217,224,0.45); }
+
   .row { margin-bottom: 34px; animation: fadeIn 0.5s ease backwards; }
-  .row-title { font-size: 18px; font-weight: 700; margin: 0 0 12px; padding: 0 28px; color: var(--text); animation: fadeUp 0.5s cubic-bezier(.2,.7,.2,1) backwards; }
+  .row-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 0 28px 12px; }
+  .row-title { font-size: 18px; font-weight: 700; margin: 0; color: var(--text); }
+  .row-more {
+    background: transparent; border: 1px solid var(--line); color: var(--text-dim);
+    border-radius: 999px; padding: 5px 12px; font-size: 12px; font-weight: 700; cursor: pointer;
+    transition: color 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+  }
+  .row-more:hover { color: var(--cyan); border-color: var(--cyan); background: rgba(0,217,224,0.08); }
+  .row-wrap { position: relative; }
+  .row-wrap::before, .row-wrap::after {
+    content: ""; position: absolute; top: 0; bottom: 22px; width: 64px; z-index: 4;
+    pointer-events: none; opacity: 0; transition: opacity 0.2s ease;
+  }
+  .row-wrap::before { left: 0; background: linear-gradient(to right, var(--bg) 10%, transparent); }
+  .row-wrap::after { right: 0; background: linear-gradient(to left, var(--bg) 10%, transparent); }
+  .row-wrap.can-left::before { opacity: 1; }
+  .row-wrap.can-right::after { opacity: 1; }
+  .row-arrow {
+    position: absolute; top: 50%; transform: translateY(-50%); z-index: 6;
+    width: 38px; height: 64px; border-radius: 10px; padding: 0;
+    border: 1px solid rgba(255,255,255,0.12); background: rgba(7,11,18,0.72);
+    backdrop-filter: blur(6px); color: var(--text); font-size: 26px; line-height: 1;
+    cursor: pointer; opacity: 0; pointer-events: none; display: grid; place-items: center;
+    transition: opacity 0.2s ease, background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+  }
+  .row-arrow.left { left: 8px; }
+  .row-arrow.right { right: 8px; }
+  .row-wrap.can-left .row-arrow.left,
+  .row-wrap.can-right .row-arrow.right { opacity: 1; pointer-events: auto; }
+  .row-arrow:hover { background: rgba(0,217,224,0.18); border-color: var(--cyan); color: var(--cyan); }
   .row-list { display: flex; gap: 14px; padding: 0 28px 22px; overflow-x: auto; scroll-snap-type: x proximity; scrollbar-width: none; }
   .row-list::-webkit-scrollbar { display: none; }
 
@@ -201,6 +254,18 @@
   .badge.youtube { background: rgba(239,68,68,0.15); color: var(--red); border: 1px solid rgba(239,68,68,0.35); }
   .badge.odysee { background: rgba(245,158,11,0.15); color: #fbbf24; border: 1px solid rgba(245,158,11,0.4); }
   .badge.unavailable { background: rgba(122,135,153,0.15); color: #9aa7b8; border: 1px solid rgba(122,135,153,0.4); }
+  .badge.genre { background: rgba(255,255,255,0.06); color: var(--text-dim); border: 1px solid var(--line); }
+
+  .grid-head { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; padding: 0 28px 18px; }
+  .grid-title { font-size: 20px; font-weight: 800; }
+  .grid-count { color: var(--text-dim); font-size: 12px; }
+  .grid-controls { margin-left: auto; display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+  .grid-controls label { font-size: 12px; color: var(--text-dim); display: flex; align-items: center; gap: 6px; }
+  .grid-controls select { background: var(--bg-card); border: 1px solid var(--line); color: var(--text); border-radius: 8px; padding: 6px 10px; font-size: 13px; outline: none; }
+  .grid-check input { accent-color: var(--cyan); }
+  .grid-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 22px 14px; padding: 0 28px 40px; }
+  .grid-list .card { width: 100%; }
+  .grid-list .card:hover { transform: scale(1.045); }
 
   .overlay {
     position: fixed; inset: 0; background: rgba(0,0,0,0.94);
@@ -411,8 +476,15 @@
     .hero { height: 66vh; min-height: 400px; }
     .hero-content { padding: 0 16px 60px; }
     .hero-title { font-size: 34px; letter-spacing: -1px; }
-    .row-title { padding: 0 16px; font-size: 16px; }
+    .hero-progress { left: 16px; right: 110px; bottom: 44px; }
+    .hero-dots { right: 16px; bottom: 38px; }
+    .content { margin-top: -28px; }
+    .chips { padding: 8px 16px 12px; }
+    .row-head { padding: 0 16px 10px; }
+    .row-title { font-size: 16px; }
     .row-list { padding: 0 16px 16px; gap: 10px; }
+    .row-arrow { display: none; }
+    .row-wrap::before, .row-wrap::after { width: 40px; }
     .card { width: 140px; }
     .overlay { padding: 12px; }
     .overlay-inner { aspect-ratio: auto; height: 86vh; }
@@ -421,6 +493,8 @@
     .cinema-title { font-size: 22px; }
     .stream-note { left: 10px; right: 10px; bottom: 10px; }
     .drive-modal-card { padding: 18px; }
+    .grid-head { padding: 0 16px 14px; }
+    .grid-list { padding: 0 16px 30px; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 18px 10px; }
   }
 </style>
 </head>
@@ -444,11 +518,17 @@
 </nav>
 
 <section class="hero" id="hero">
-  <div class="hero-bg" id="heroBg"></div>
+  <div class="hero-bg" id="heroBgA"></div>
+  <div class="hero-bg" id="heroBgB"></div>
   <div class="hero-content" id="heroContent"></div>
+  <div class="hero-progress" id="heroProgress"><span id="heroProgressBar"></span></div>
+  <div class="hero-dots" id="heroDots"></div>
 </section>
 
-<main id="main"></main>
+<div class="content" id="content">
+  <div class="chips" id="chips"></div>
+  <main id="main"></main>
+</div>
 
 <div class="overlay" id="overlay">
   <button class="overlay-close" id="overlayClose">✕</button>
@@ -525,10 +605,26 @@
     'https://invidious.privacyredirect.com'
   ];
 
+  const PREVIEW = 14;
+  const HERO_DURATION = 10000;
+
   let catalog = [];
+  const ui = { mode: 'home', query: '', genre: '', grid: null };
+  let heroCurrent = null;
+  let homeSections = [];
+  const heroState = {
+    cands: [], idx: 0, duration: HERO_DURATION, remaining: HERO_DURATION,
+    timer: null, hover: false, bgFront: 0, reduce: false
+  };
+
   const nav = document.getElementById('nav');
-  const heroBg = document.getElementById('heroBg');
+  const hero = document.getElementById('hero');
+  const heroBgA = document.getElementById('heroBgA');
+  const heroBgB = document.getElementById('heroBgB');
   const heroContent = document.getElementById('heroContent');
+  const heroProgressBar = document.getElementById('heroProgressBar');
+  const heroDots = document.getElementById('heroDots');
+  const chipsEl = document.getElementById('chips');
   const main = document.getElementById('main');
   const searchEl = document.getElementById('search');
   const overlay = document.getElementById('overlay');
@@ -642,6 +738,9 @@
     ['tmdbId','tmdbType','tmdbTitle','overview','voteAverage','posterUrl','backdropUrl','releaseYear','videoId','driveId','odyseeUrl','title','series','year','season','episode'].forEach(k => {
       if (!out[k] && incoming[k]) out[k] = incoming[k];
     });
+    if ((!out.genres || !out.genres.length) && Array.isArray(incoming.genres) && incoming.genres.length) {
+      out.genres = incoming.genres.slice();
+    }
     return out;
   }
   function dedupeCatalogItems(list) {
@@ -842,9 +941,22 @@
     scored.sort((a, b) => a.diff - b.diff || b.pop - a.pop);
     return scored[0].r;
   }
+  async function tmdbDetail(type, id) {
+    try {
+      const r = await fetch(`https://api.themoviedb.org/3/${type}/${id}?api_key=${TMDB_API_KEY}&language=${TMDB_LANG}`);
+      if (r.ok) return await r.json();
+    } catch (_) {}
+    return null;
+  }
+
+  // Busca só o que falta: gêneros, arte ou sinopse. Guarda no cache.
   async function fetchTmdb(item) {
     if (!TMDB_API_KEY) return null;
-    if (item.tmdbTitle && (item.posterUrl || item.backdropUrl)) return null;
+    const hasGenres = Array.isArray(item.genres) && item.genres.length > 0;
+    const hasArt = !!(item.posterUrl || item.backdropUrl);
+    const hasOverview = !!item.overview;
+    if (hasGenres && hasArt && hasOverview) return null;
+
     const type = item.tmdbType || (item.type === 'movie' ? 'movie' : 'tv');
     const rawTitle = (item.type === 'series' && item.series) ? item.series : (item.title || item.series || '');
     const clean = cleanTitle(rawTitle);
@@ -852,12 +964,22 @@
     const cache = readCache();
     const cacheKey = `${type}:${item.tmdbId || clean}:${year}`;
     const hit = cache[cacheKey];
-    if (hit && Date.now() - hit.ts < TMDB_CACHE_TTL) return hit.data;
+
     let data = null;
+    if (hit && Date.now() - hit.ts < TMDB_CACHE_TTL) {
+      data = hit.data;
+      if (data && !data.genres && data.id) {
+        const det = await tmdbDetail(type, data.id);
+        if (det) data = det;
+        cache[cacheKey] = { ts: Date.now(), data };
+        writeCache(cache);
+      }
+      return data;
+    }
+
     try {
       if (item.tmdbId) {
-        const r = await fetch(`https://api.themoviedb.org/3/${type}/${item.tmdbId}?api_key=${TMDB_API_KEY}&language=${TMDB_LANG}`);
-        if (r.ok) data = await r.json();
+        data = await tmdbDetail(type, item.tmdbId);
       }
       if (!data && clean) {
         let results = await searchTmdb(type, clean, year);
@@ -867,40 +989,69 @@
           if (short) results = await searchTmdb(type, short, null);
         }
         if (results.length === 0) {
-          const r = await fetch(`https://api.themoviedb.org/3/search/multi?api_key=${TMDB_API_KEY}&language=${TMDB_LANG}&query=${encodeURIComponent(clean)}`);
-          if (r.ok) { const j = await r.json(); results = (j.results || []).filter((x) => x.media_type === type); }
+          try {
+            const r = await fetch(`https://api.themoviedb.org/3/search/multi?api_key=${TMDB_API_KEY}&language=${TMDB_LANG}&query=${encodeURIComponent(clean)}`);
+            if (r.ok) { const j = await r.json(); results = (j.results || []).filter((x) => x.media_type === type); }
+          } catch (_) {}
         }
         data = pickBest(results, parseInt(year, 10) || 0);
+        if (data && data.id && !data.genres) {
+          const det = await tmdbDetail(type, data.id);
+          if (det) data = det;
+        }
       }
     } catch (_) { data = null; }
+
     cache[cacheKey] = { ts: Date.now(), data };
     writeCache(cache);
     return data;
   }
+
   function mergeTmdb(item, tmdb) {
+    const baseGenres = Array.isArray(item.genres) ? item.genres.filter(Boolean) : [];
     if (!tmdb) {
       return {
         ...item,
+        genres: baseGenres,
         tmdbFound: !!item.tmdbTitle,
         tmdbTitle: item.tmdbTitle || item.title || '',
         overview: item.overview || '',
-        voteAverage: item.voteAverage || 0,
+        voteAverage: Number(item.voteAverage) || 0,
         posterUrl: item.posterUrl || '',
         backdropUrl: item.backdropUrl || '',
         releaseYear: item.releaseYear || (item.year ? String(item.year) : '')
       };
     }
-    const title = tmdb.title || tmdb.name || item.title;
+    const tmdbGenres = (tmdb.genres || []).map(g => g.name).filter(Boolean);
+    const title = tmdb.title || tmdb.name || item.tmdbTitle || item.title || '';
     const date = tmdb.release_date || tmdb.first_air_date || '';
-    const releaseYear = date ? date.slice(0, 4) : (item.year ? String(item.year) : '');
+    const releaseYear = date ? date.slice(0, 4) : (item.releaseYear || (item.year ? String(item.year) : ''));
     return {
       ...item,
-      tmdbFound: true, tmdbTitle: title, overview: tmdb.overview || '',
-      voteAverage: tmdb.vote_average || 0,
-      posterUrl: tmdb.poster_path ? `${TMDB_IMG}w500${tmdb.poster_path}` : '',
-      backdropUrl: tmdb.backdrop_path ? `${TMDB_IMG}w1280${tmdb.backdrop_path}` : '',
+      genres: baseGenres.length ? baseGenres : tmdbGenres,
+      tmdbFound: true,
+      tmdbTitle: title,
+      overview: item.overview || tmdb.overview || '',
+      voteAverage: Number(item.voteAverage) || Number(tmdb.vote_average) || 0,
+      posterUrl: item.posterUrl || (tmdb.poster_path ? `${TMDB_IMG}w500${tmdb.poster_path}` : ''),
+      backdropUrl: item.backdropUrl || (tmdb.backdrop_path ? `${TMDB_IMG}w1280${tmdb.backdrop_path}` : ''),
       releaseYear
     };
+  }
+
+  // Fila com concorrência limitada (evita rajada no TMDB)
+  async function mapLimit(arr, limit, fn) {
+    const out = new Array(arr.length);
+    let i = 0;
+    const workers = Array.from({ length: Math.min(limit, arr.length) }, async () => {
+      while (true) {
+        const idx = i++;
+        if (idx >= arr.length) break;
+        out[idx] = await fn(arr[idx], idx);
+      }
+    });
+    await Promise.all(workers);
+    return out;
   }
 
   // ---------- Helpers ----------
@@ -914,7 +1065,6 @@
     if (hasDrive(ep)) return `https://lh3.googleusercontent.com/d/${ep.driveId}=w1600`;
     return '';
   }
-  function heroImage(ep) { return ep.backdropUrl || wideThumb(ep) || ''; }
   function cardImage(ep) {
     if (ep.posterUrl) return { url: ep.posterUrl, cls: 'poster' };
     const w = wideThumb(ep);
@@ -962,6 +1112,7 @@
           voteAverage: ep.voteAverage || 0,
           posterUrl: ep.posterUrl || '',
           backdropUrl: ep.backdropUrl || '',
+          genres: [],
           episodes: []
         });
       }
@@ -973,6 +1124,7 @@
       if (!g.voteAverage && ep.voteAverage) g.voteAverage = ep.voteAverage;
       if (!g.tmdbTitle && ep.tmdbTitle) g.tmdbTitle = ep.tmdbTitle;
       if (!g.year && (ep.releaseYear || ep.year)) g.year = ep.releaseYear || ep.year;
+      if ((!g.genres || !g.genres.length) && Array.isArray(ep.genres) && ep.genres.length) g.genres = ep.genres.slice();
     });
     const groups = Array.from(map.values());
     groups.forEach(g => {
@@ -988,6 +1140,468 @@
     return groups;
   }
 
+  // ---------- Unidades (filme individual ou grupo de série) ----------
+  function buildUnits() {
+    const movies = catalog.filter(e => e.type === 'movie');
+    const groups = buildSeriesGroups();
+    const units = [];
+
+    movies.forEach(m => units.push({
+      kind: 'movie',
+      id: m.id,
+      item: m,
+      title: m.tmdbTitle || m.title || '',
+      year: parseInt(m.releaseYear || m.year, 10) || 0,
+      score: Number(m.voteAverage) || 0,
+      genres: Array.isArray(m.genres) ? m.genres : [],
+      hasSource: sourceCount(m) > 0
+    }));
+
+    groups.forEach(g => units.push({
+      kind: 'series',
+      key: g.key,
+      group: g,
+      title: g.tmdbTitle || g.series || '',
+      year: parseInt(g.year, 10) || 0,
+      score: Number(g.voteAverage) || 0,
+      genres: Array.isArray(g.genres) ? g.genres : [],
+      hasSource: g.hasAnySource
+    }));
+
+    return units;
+  }
+
+  function sortUnits(list, cmp) {
+    return list.slice().sort((a, b) => (Number(b.hasSource) - Number(a.hasSource)) || cmp(a, b));
+  }
+
+  function unitMatches(u, q, genre) {
+    if (genre) {
+      const g = normText(genre);
+      if (!(u.genres || []).some(x => normText(x) === g)) return false;
+    }
+    if (q) {
+      let hay = `${u.title} ${u.year} ${(u.genres || []).join(' ')}`;
+      if (u.kind === 'series' && u.group) {
+        hay += ' ' + (u.group.series || '');
+        hay += ' ' + u.group.episodes.map(e => e.title || '').join(' ');
+      }
+      if (u.kind === 'movie' && u.item) {
+        hay += ' ' + (u.item.title || '') + ' ' + (u.item.tmdbTitle || '');
+      }
+      if (!normText(hay).includes(q)) return false;
+    }
+    return true;
+  }
+
+  function unitCardHtml(u, idx) {
+    if (u.kind === 'movie') return cardHtml(u.item, idx);
+    return seriesCardHtml(u.group, idx);
+  }
+
+  // ---------- Linhas da home ----------
+  function buildHomeSections(units) {
+    const sections = [];
+    const byScore = (a, b) => (b.score || 0) - (a.score || 0);
+    const byYear = (a, b) => (b.year || 0) - (a.year || 0) || byScore(a, b);
+
+    const high = sortUnits(units.filter(u => (u.score || 0) >= 7.5), byScore);
+    if (high.length >= 3) sections.push({ title: 'Em alta', units: high });
+
+    const recent = sortUnits(units.filter(u => (u.year || 0) >= 2025), byYear);
+    if (recent.length >= 3) sections.push({ title: 'Novidades', units: recent });
+
+    const genreCounts = new Map();
+    units.forEach(u => (u.genres || []).forEach(g => genreCounts.set(g, (genreCounts.get(g) || 0) + 1)));
+    const topGenres = Array.from(genreCounts.entries()).sort((a, b) => b[1] - a[1]).map(([g]) => g).slice(0, 6);
+    topGenres.forEach(g => {
+      const list = sortUnits(units.filter(u => (u.genres || []).includes(g)), byScore);
+      if (list.length >= 4) sections.push({ title: g, units: list });
+    });
+
+    const classics = sortUnits(units.filter(u => u.year && u.year <= 2000), byScore);
+    if (classics.length >= 3) sections.push({ title: 'Clássicos', units: classics });
+
+    const movies = sortUnits(units.filter(u => u.kind === 'movie'), byScore);
+    if (movies.length) sections.push({ title: 'Filmes', units: movies });
+
+    const series = sortUnits(units.filter(u => u.kind === 'series'), byScore);
+    if (series.length) sections.push({ title: 'Séries', units: series });
+
+    return sections;
+  }
+
+  function rowHtml(section, rowIdx) {
+    const preview = section.units.slice(0, PREVIEW);
+    const more = section.units.length > preview.length;
+    return `
+      <section class="row" style="animation-delay:${Math.min(rowIdx * 60, 300)}ms">
+        <div class="row-head">
+          <h2 class="row-title">${escHtml(section.title)}</h2>
+          ${more ? `<button class="row-more" data-sec="${rowIdx}">Ver tudo (${section.units.length})</button>` : ''}
+        </div>
+        <div class="row-wrap">
+          <button class="row-arrow left" aria-label="Anterior" tabindex="-1">‹</button>
+          <div class="row-list">${preview.map((u, i) => unitCardHtml(u, i)).join('')}</div>
+          <button class="row-arrow right" aria-label="Próximo" tabindex="-1">›</button>
+        </div>
+      </section>
+    `;
+  }
+
+  function initRows() {
+    main.querySelectorAll('.row-wrap').forEach(wrap => {
+      const list = wrap.querySelector('.row-list');
+      if (!list) return;
+      const update = () => {
+        const max = list.scrollWidth - list.clientWidth;
+        wrap.classList.toggle('can-left', list.scrollLeft > 4);
+        wrap.classList.toggle('can-right', max > 4 && list.scrollLeft < max - 4);
+      };
+      wrap.__update = update;
+      list.addEventListener('scroll', update, { passive: true });
+      update();
+      const left = wrap.querySelector('.row-arrow.left');
+      const right = wrap.querySelector('.row-arrow.right');
+      const step = () => Math.max(240, list.clientWidth * 0.8);
+      if (left) left.addEventListener('click', () => list.scrollBy({ left: -step(), behavior: 'smooth' }));
+      if (right) right.addEventListener('click', () => list.scrollBy({ left: step(), behavior: 'smooth' }));
+    });
+  }
+
+  function bindCards(root) {
+    root.querySelectorAll('.card[data-id]').forEach((el) => {
+      el.addEventListener('click', () => {
+        const id = el.getAttribute('data-id');
+        const found = catalog.find((e) => e.id === id);
+        if (!found) return;
+        if (hasYoutube(found) && !hasDrive(found) && !hasOdysee(found)) openStream(found);
+        else openCinema(found);
+      });
+    });
+    root.querySelectorAll('.card[data-series]').forEach((el) => {
+      el.addEventListener('click', () => openSeries(el.getAttribute('data-series')));
+    });
+  }
+
+  function renderSections(sections) {
+    homeSections = sections;
+    main.innerHTML = sections.map((s, ri) => rowHtml(s, ri)).join('');
+    bindCards(main);
+    initRows();
+    main.querySelectorAll('.row-more').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const ri = parseInt(btn.getAttribute('data-sec'), 10);
+        const sec = homeSections[ri];
+        if (sec) openGrid(sec.title, sec.units);
+      });
+    });
+  }
+
+  function renderRows() {
+    const units = buildUnits();
+    const q = normText(ui.query);
+    const genre = ui.genre;
+
+    if (q || genre) {
+      const filtered = sortUnits(units.filter(u => unitMatches(u, q, genre)), (a, b) => (b.score || 0) - (a.score || 0));
+      if (!filtered.length) {
+        main.innerHTML = `<div class="empty">Nada encontrado${q ? ` para "${escHtml(ui.query)}"` : ''}${genre ? ` em ${escHtml(genre)}` : ''}.</div>`;
+        return;
+      }
+      renderSections([{ title: 'Resultados', units: filtered }]);
+      return;
+    }
+
+    const sections = buildHomeSections(units);
+    if (!sections.length) { main.innerHTML = '<div class="empty">Catálogo vazio.</div>'; return; }
+    renderSections(sections);
+  }
+
+  function renderChips() {
+    const units = buildUnits();
+    const counts = new Map();
+    units.forEach(u => (u.genres || []).forEach(g => counts.set(g, (counts.get(g) || 0) + 1)));
+    const genres = Array.from(counts.entries()).sort((a, b) => b[1] - a[1]).map(([g]) => g).slice(0, 12);
+    if (ui.genre && !genres.includes(ui.genre)) ui.genre = '';
+    const chips = [{ label: 'Todos', value: '' }, ...genres.map(g => ({ label: g, value: g }))];
+    chipsEl.innerHTML = chips.map(c =>
+      `<button class="chip ${ui.genre === c.value ? 'active' : ''}" data-genre="${escHtml(c.value)}">${escHtml(c.label)}</button>`
+    ).join('');
+    chipsEl.querySelectorAll('.chip').forEach(b => {
+      b.addEventListener('click', () => {
+        ui.genre = b.getAttribute('data-genre') || '';
+        renderChips();
+        renderCurrent();
+      });
+    });
+  }
+
+  function openGrid(title, units) {
+    ui.mode = 'grid';
+    ui.grid = { title, units: units.slice(), sort: 'score', onlyAvailable: false };
+    renderCurrent();
+    chipsEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  function closeGrid() {
+    ui.mode = 'home';
+    ui.grid = null;
+    renderCurrent();
+    chipsEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  function renderGrid() {
+    const g = ui.grid;
+    if (!g) return;
+    const q = normText(ui.query);
+    let list = g.units.filter(u => unitMatches(u, q, ui.genre));
+    if (g.onlyAvailable) list = list.filter(u => u.hasSource);
+    const cmp = {
+      score: (a, b) => (b.score || 0) - (a.score || 0),
+      year: (a, b) => (b.year || 0) - (a.year || 0) || (b.score || 0) - (a.score || 0),
+      az: (a, b) => String(a.title || '').localeCompare(String(b.title || ''), 'pt-BR')
+    }[g.sort] || (() => 0);
+    list = list.slice().sort(cmp);
+
+    main.innerHTML = `
+      <div class="grid-head">
+        <button class="btn btn-ghost" id="gridBack">← Voltar</button>
+        <div class="grid-title">${escHtml(g.title)}</div>
+        <div class="grid-count">${list.length} título${list.length === 1 ? '' : 's'}</div>
+        <div class="grid-controls">
+          <label>Ordenar
+            <select id="gridSort">
+              <option value="score" ${g.sort === 'score' ? 'selected' : ''}>Nota</option>
+              <option value="year" ${g.sort === 'year' ? 'selected' : ''}>Ano</option>
+              <option value="az" ${g.sort === 'az' ? 'selected' : ''}>A–Z</option>
+            </select>
+          </label>
+          <label class="grid-check"><input type="checkbox" id="gridOnlyAvail" ${g.onlyAvailable ? 'checked' : ''}> Só disponíveis</label>
+        </div>
+      </div>
+      <div class="grid-list">
+        ${list.length ? list.map((u, i) => unitCardHtml(u, Math.min(i, 8))).join('') : '<div class="empty">Nada por aqui.</div>'}
+      </div>
+    `;
+
+    bindCards(main);
+    const back = document.getElementById('gridBack');
+    if (back) back.addEventListener('click', closeGrid);
+    const sortSel = document.getElementById('gridSort');
+    if (sortSel) sortSel.addEventListener('change', () => { g.sort = sortSel.value; renderGrid(); });
+    const chk = document.getElementById('gridOnlyAvail');
+    if (chk) chk.addEventListener('change', () => { g.onlyAvailable = chk.checked; renderGrid(); });
+  }
+
+  function renderCurrent() {
+    if (ui.mode === 'grid' && ui.grid) renderGrid();
+    else renderRows();
+  }
+
+  // ---------- Hero rotativo "Sugestão" ----------
+  function setHeroBg(url) {
+    const layers = [heroBgA, heroBgB];
+    const front = layers[heroState.bgFront];
+    const back = layers[1 - heroState.bgFront];
+    back.style.backgroundImage = url ? `url("${url}")` : 'none';
+    back.style.opacity = '1';
+    front.style.opacity = '0';
+    heroState.bgFront = 1 - heroState.bgFront;
+  }
+
+  function heroPaused() {
+    if (document.hidden) return true;
+    if (heroState.hover) return true;
+    if (overlay.classList.contains('open')) return true;
+    if (driveModal.classList.contains('open')) return true;
+    return false;
+  }
+
+  function heroActionsHtml(cand) {
+    if (cand.kind === 'series') {
+      return `<button class="btn btn-primary" data-hero="series">${playIcon()} Ver episódios</button>`;
+    }
+    const ep = cand.item;
+    const parts = [];
+    playLabels(ep).forEach(b => {
+      const cls = b.primary ? 'btn-primary' : 'btn-ghost';
+      parts.push(`<button class="btn ${cls}" data-hero="play-${b.key}">${b.icon} ${b.text}</button>`);
+    });
+    if (hasDrive(ep)) parts.push(`<button class="btn btn-ghost" data-hero="download-drive">${downloadIcon()} Baixar arquivo</button>`);
+    else if (hasYoutube(ep)) parts.push(`<a class="btn btn-ghost" href="${youtubeWatch(ep)}" target="_blank" rel="noopener">${downloadIcon()} Abrir no YouTube</a>`);
+    return parts.join('');
+  }
+
+  function renderHeroCandidate() {
+    const cand = heroState.cands[heroState.idx];
+    if (!cand) { heroContent.innerHTML = ''; setHeroBg(''); return; }
+    heroCurrent = cand;
+
+    let view;
+    if (cand.kind === 'series') {
+      const g = cand.group;
+      const rep = cand.item;
+      const seasons = g.seasons ? g.seasons.length : 1;
+      view = {
+        title: g.tmdbTitle || g.series || rep.tmdbTitle || rep.title || '',
+        typeLabel: 'SÉRIE',
+        meta: [g.year, `${seasons} temporada${seasons > 1 ? 's' : ''}`].filter(Boolean),
+        sources: [
+          g.episodes.some(hasYoutube) ? 'YouTube' : '',
+          g.episodes.some(hasDrive) ? 'Google Drive' : '',
+          g.episodes.some(hasOdysee) ? 'Odysee' : ''
+        ].filter(Boolean),
+        score: Number(g.voteAverage) || Number(rep.voteAverage) || 0,
+        overview: g.overview || rep.overview || '',
+        image: g.backdropUrl || wideThumb(rep) || ''
+      };
+    } else {
+      const ep = cand.item;
+      view = {
+        title: ep.tmdbTitle || ep.title || '',
+        typeLabel: 'FILME',
+        meta: [ep.releaseYear || ep.year].filter(Boolean),
+        sources: [
+          hasYoutube(ep) ? 'YouTube' : '',
+          hasDrive(ep) ? 'Google Drive' : '',
+          hasOdysee(ep) ? 'Odysee' : ''
+        ].filter(Boolean),
+        score: Number(ep.voteAverage) || 0,
+        overview: ep.overview || '',
+        image: ep.backdropUrl || wideThumb(ep) || ''
+      };
+    }
+
+    setHeroBg(view.image);
+    const metaParts = [...view.meta.map(String), ...view.sources];
+    const scoreHtml = view.score ? `<span class="score">${starIcon()}${view.score.toFixed(1)}</span>` : '';
+    const overviewHtml = view.overview ? `<p class="hero-overview">${escHtml(view.overview)}</p>` : '';
+
+    heroContent.innerHTML = `
+      <div class="hero-badge">Sugestão · ${view.typeLabel}</div>
+      <h1 class="hero-title">${escHtml(view.title)}</h1>
+      <div class="hero-meta">${escHtml(metaParts.filter(Boolean).join(' · '))} ${scoreHtml}</div>
+      ${overviewHtml}
+      <div class="hero-actions">${heroActionsHtml(cand)}</div>
+    `;
+
+    heroContent.querySelectorAll('[data-hero]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const act = btn.getAttribute('data-hero');
+        const c = heroCurrent;
+        if (!c) return;
+        if (act === 'series') { openSeries(c.group.key); return; }
+        const ep = c.item;
+        if (act === 'play-youtube') openStream(ep);
+        if (act === 'play-drive') openCinema(ep);
+        if (act === 'play-odysee') openOdysee(ep);
+        if (act === 'download-drive') requestDriveDownload(driveDownload(ep), driveDownloadLabel(ep));
+      });
+    });
+
+    updateHeroDots();
+    updateHeroProgress();
+  }
+
+  function updateHeroDots() {
+    if (!heroDots) return;
+    const n = heroState.cands.length;
+    if (n < 2) { heroDots.innerHTML = ''; return; }
+    heroDots.innerHTML = heroState.cands.map((_, i) =>
+      `<button class="hero-dot ${i === heroState.idx ? 'active' : ''}" data-i="${i}" aria-label="Sugestão ${i + 1}"></button>`
+    ).join('');
+    heroDots.querySelectorAll('.hero-dot').forEach(d => {
+      d.addEventListener('click', () => {
+        heroState.idx = parseInt(d.getAttribute('data-i'), 10) || 0;
+        heroState.remaining = heroState.duration;
+        renderHeroCandidate();
+      });
+    });
+  }
+
+  function updateHeroProgress() {
+    if (!heroProgressBar) return;
+    const n = heroState.cands.length;
+    if (n < 2 || heroState.reduce) { heroProgressBar.style.width = '0%'; return; }
+    const pct = Math.max(0, Math.min(100, (1 - heroState.remaining / heroState.duration) * 100));
+    heroProgressBar.style.width = pct.toFixed(2) + '%';
+  }
+
+  function heroNext() {
+    const n = heroState.cands.length;
+    if (n < 2) return;
+    heroState.idx = (heroState.idx + 1) % n;
+    heroState.remaining = heroState.duration;
+    renderHeroCandidate();
+  }
+
+  function initHero() {
+    const groups = buildSeriesGroups();
+    let cands = [];
+
+    catalog.filter(e => e.type === 'movie' && sourceCount(e) > 0).forEach(m => {
+      cands.push({ kind: 'movie', item: m, score: Number(m.voteAverage) || 0 });
+    });
+
+    groups.filter(g => g.hasAnySource).forEach(g => {
+      const rep = g.episodes.find(e => sourceCount(e) > 0) || g.episodes[0];
+      cands.push({ kind: 'series', group: g, item: rep, score: Number(g.voteAverage) || Number(rep.voteAverage) || 0 });
+    });
+
+    if (!cands.length) {
+      const featured = catalog.find(e => e.featured === true) || catalog[0];
+      if (featured) {
+        if (featured.type === 'series') {
+          const g = groups.find(x => x.key === seriesKey(featured));
+          if (g) cands.push({ kind: 'series', group: g, item: featured, score: Number(g.voteAverage) || 0 });
+        } else {
+          cands.push({ kind: 'movie', item: featured, score: Number(featured.voteAverage) || 0 });
+        }
+      }
+    }
+
+    const featIdx = cands.findIndex(c => {
+      if (c.kind === 'movie') return c.item.featured === true;
+      return c.group.episodes.some(e => e.featured === true);
+    });
+    if (featIdx > 0) {
+      const [f] = cands.splice(featIdx, 1);
+      cands.unshift(f);
+    }
+
+    // shuffle ponderado pela nota, a partir do segundo
+    const head = cands.slice(0, 1);
+    const rest = cands.slice(1).map(c => ({
+      c,
+      k: -Math.log(Math.random() + 1e-9) / Math.max(1, (c.score || 5) - 3)
+    }));
+    rest.sort((a, b) => a.k - b.k);
+    const ordered = [...head, ...rest.map(x => x.c)];
+
+    heroState.cands = ordered;
+    heroState.idx = 0;
+    heroState.remaining = heroState.duration;
+    heroState.reduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+
+    renderHeroCandidate();
+
+    if (heroState.timer) { clearInterval(heroState.timer); heroState.timer = null; }
+    if (ordered.length > 1 && !heroState.reduce) {
+      heroState.timer = setInterval(() => {
+        if (heroPaused()) return;
+        heroState.remaining -= 100;
+        if (heroState.remaining <= 0) heroNext();
+        else updateHeroProgress();
+      }, 100);
+    } else {
+      updateHeroProgress();
+    }
+  }
+
+  hero.addEventListener('mouseenter', () => { heroState.hover = true; });
+  hero.addEventListener('mouseleave', () => { heroState.hover = false; });
+
   // ---------- Rótulos de botão (filme) ----------
   function playLabels(ep) {
     const n = sourceCount(ep);
@@ -998,92 +1612,7 @@
     return labels;
   }
 
-  // ---------- Render ----------
-  function heroActionButtons(featured) {
-    if (featured.type === 'series') {
-      return `<button class="btn btn-primary" data-action="open-series">${playIcon()} Ver episódios</button>`;
-    }
-    const parts = [];
-    const labels = playLabels(featured);
-    labels.forEach((b) => {
-      const cls = b.primary ? 'btn-primary' : 'btn-ghost';
-      parts.push(`<button class="btn ${cls}" data-action="play-${b.key}">${b.icon} ${b.text}</button>`);
-    });
-    if (hasDrive(featured)) {
-      parts.push(`<button class="btn btn-ghost" data-action="download-drive">${downloadIcon()} Baixar arquivo</button>`);
-    } else if (hasYoutube(featured)) {
-      parts.push(`<a class="btn btn-ghost" href="${youtubeWatch(featured)}" target="_blank" rel="noopener">${downloadIcon()} Abrir no YouTube</a>`);
-    }
-    return parts.join('');
-  }
-
-  function renderHero() {
-    const featured = catalog.find((e) => e.featured === true)
-      || catalog.find((e) => sourceCount(e) > 0)
-      || catalog[0];
-    if (!featured) {
-      heroContent.innerHTML = '';
-      heroBg.style.backgroundImage = '';
-      return;
-    }
-
-    let displayFeatured = featured;
-    if (featured.type === 'series') {
-      const groups = buildSeriesGroups();
-      const key = seriesKey(featured);
-      const g = groups.find(x => x.key === key);
-      if (g) {
-        displayFeatured = {
-          ...featured,
-          tmdbTitle: g.tmdbTitle || featured.tmdbTitle,
-          posterUrl: g.posterUrl || featured.posterUrl,
-          backdropUrl: g.backdropUrl || featured.backdropUrl,
-          overview: g.overview || featured.overview,
-          voteAverage: g.voteAverage || featured.voteAverage,
-          releaseYear: g.year || featured.releaseYear
-        };
-      }
-    }
-
-    const img = heroImage(displayFeatured);
-    heroBg.style.backgroundImage = img ? `url("${img}")` : 'none';
-
-    const typeLabel = displayFeatured.type === 'movie' ? 'FILME' : 'SÉRIE';
-    const meta = [];
-    if (displayFeatured.type === 'movie') meta.push(displayFeatured.releaseYear || displayFeatured.year);
-    else if (displayFeatured.series) meta.push(displayFeatured.series);
-    if (hasYoutube(displayFeatured)) meta.push('YouTube');
-    if (hasDrive(displayFeatured)) meta.push('Google Drive');
-    if (hasOdysee(displayFeatured)) meta.push('Odysee');
-    const scoreHtml = displayFeatured.voteAverage ? `<span class="score">${starIcon()}${displayFeatured.voteAverage.toFixed(1)}</span>` : '';
-    const overviewHtml = displayFeatured.overview ? `<p class="hero-overview">${escHtml(displayFeatured.overview)}</p>` : '';
-
-    const title = displayFeatured.type === 'series'
-      ? escHtml(displayFeatured.tmdbTitle || displayFeatured.series || displayFeatured.title)
-      : displayTitle(displayFeatured);
-
-    heroContent.innerHTML = `
-      <div class="hero-badge">${typeLabel} · Destaque</div>
-      <h1 class="hero-title">${title}</h1>
-      <div class="hero-meta">${escHtml(meta.filter(Boolean).join(' · '))} ${scoreHtml}</div>
-      ${overviewHtml}
-      <div class="hero-actions">${heroActionButtons(displayFeatured)}</div>
-    `;
-
-    heroContent.querySelectorAll('[data-action]').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const act = btn.getAttribute('data-action');
-        if (act === 'open-series') openSeries(seriesKey(displayFeatured));
-        if (act === 'play-youtube') openStream(displayFeatured);
-        if (act === 'play-drive') openCinema(displayFeatured);
-        if (act === 'play-odysee') openOdysee(displayFeatured);
-        if (act === 'download-drive') {
-          requestDriveDownload(driveDownload(displayFeatured), driveDownloadLabel(displayFeatured));
-        }
-      });
-    });
-  }
-
+  // ---------- Cards ----------
   function sourceBadges(ep) {
     const b = [];
     if (hasYoutube(ep)) b.push('<span class="badge youtube">YouTube</span>');
@@ -1149,58 +1678,6 @@
         </div>
       </div>
     `;
-  }
-
-  function renderRows(query) {
-    const q = normText(query);
-    const allSeriesGroups = buildSeriesGroups();
-
-    const movies = catalog.filter((ep) => ep.type === 'movie').filter((ep) => {
-      if (!q) return true;
-      const hay = normText(`${ep.title || ''} ${ep.tmdbTitle || ''} ${ep.year || ''}`);
-      return hay.includes(q);
-    });
-
-    const seriesGroups = allSeriesGroups.filter((g) => {
-      if (!q) return true;
-      const epTitles = g.episodes.map(e => e.title || '').join(' ');
-      const hay = normText(`${g.series || ''} ${g.tmdbTitle || ''} ${g.year || ''} ${epTitles}`);
-      return hay.includes(q);
-    });
-
-    if (movies.length === 0 && seriesGroups.length === 0) {
-      main.innerHTML = `<div class="empty">Nada encontrado para "${escHtml(query || '')}".</div>`;
-      return;
-    }
-
-    const rows = [];
-    if (movies.length) rows.push({ title: 'Filmes', kind: 'movies', items: movies });
-    if (seriesGroups.length) rows.push({ title: 'Séries', kind: 'series', items: seriesGroups });
-
-    main.innerHTML = rows.map((row, rowIdx) => `
-      <section class="row" style="animation-delay:${rowIdx * 90}ms">
-        <h2 class="row-title">${row.title}</h2>
-        <div class="row-list">
-          ${row.kind === 'movies'
-            ? row.items.map((ep, i) => cardHtml(ep, i)).join('')
-            : row.items.map((g, i) => seriesCardHtml(g, i)).join('')}
-        </div>
-      </section>
-    `).join('');
-
-    main.querySelectorAll('.card[data-id]').forEach((el) => {
-      el.addEventListener('click', () => {
-        const id = el.getAttribute('data-id');
-        const found = catalog.find((e) => e.id === id);
-        if (!found) return;
-        if (hasYoutube(found) && !hasDrive(found) && !hasOdysee(found)) openStream(found);
-        else openCinema(found);
-      });
-    });
-
-    main.querySelectorAll('.card[data-series]').forEach((el) => {
-      el.addEventListener('click', () => openSeries(el.getAttribute('data-series')));
-    });
   }
 
   // ---------- Player sem anúncio (YouTube) ----------
@@ -1355,11 +1832,12 @@
     if (hasDrive(ep)) badges.push('<span class="badge drive">Drive</span>');
     if (hasOdysee(ep)) badges.push('<span class="badge odysee">Odysee</span>');
     if (sourceCount(ep) === 0) badges.push('<span class="badge unavailable">Indisponível</span>');
+    if (Array.isArray(ep.genres)) ep.genres.slice(0, 2).forEach(g => badges.push(`<span class="badge genre">${escHtml(g)}</span>`));
 
     const meta = [];
     if (ep.type === 'movie') meta.push(ep.releaseYear || ep.year);
     else meta.push(`T${ep.season} E${ep.episode}`);
-    const scoreHtml = ep.voteAverage ? `<span class="score">${starIcon()}${ep.voteAverage.toFixed(1)}</span>` : '';
+    const scoreHtml = ep.voteAverage ? `<span class="score">${starIcon()}${Number(ep.voteAverage).toFixed(1)}</span>` : '';
     const overview = ep.overview || 'Escolha por onde quer reproduzir.';
 
     const labels = playLabels(ep);
@@ -1415,6 +1893,7 @@
     if (g.episodes.some(hasDrive)) badges.push('<span class="badge drive">Drive</span>');
     if (g.episodes.some(hasOdysee)) badges.push('<span class="badge odysee">Odysee</span>');
     if (!g.hasAnySource) badges.push('<span class="badge unavailable">Indisponível</span>');
+    if (Array.isArray(g.genres)) g.genres.slice(0, 2).forEach(x => badges.push(`<span class="badge genre">${escHtml(x)}</span>`));
 
     const title = g.tmdbTitle || g.series;
     const seasonCount = g.seasons.length;
@@ -1423,7 +1902,7 @@
     if (g.year) metaParts.push(g.year);
     metaParts.push(`${seasonCount} temporada${seasonCount === 1 ? '' : 's'}`);
     metaParts.push(numbered.length ? `${numbered.length} episódios` : 'sem episódios');
-    const scoreHtml = g.voteAverage ? `<span class="score">${starIcon()}${g.voteAverage.toFixed(1)}</span>` : '';
+    const scoreHtml = g.voteAverage ? `<span class="score">${starIcon()}${Number(g.voteAverage).toFixed(1)}</span>` : '';
 
     const season = selectedSeason || g.seasons[0] || 1;
     const eps = numbered.filter(ep => (ep.season || 1) === season);
@@ -1587,21 +2066,29 @@
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') {
       if (driveModal.classList.contains('open')) { pendingDriveUrl = null; driveModal.classList.remove('open'); }
-      else if (document.activeElement === searchEl && searchEl.value) { searchEl.value = ''; renderRows(''); }
+      else if (document.activeElement === searchEl && searchEl.value) { searchEl.value = ''; ui.query = ''; renderCurrent(); }
+      else if (ui.mode === 'grid' && !overlay.classList.contains('open')) { closeGrid(); }
       else closeOverlay();
     }
   });
 
-  const onSearch = () => renderRows(searchEl.value);
+  const onSearch = () => {
+    ui.query = searchEl.value;
+    renderCurrent();
+  };
   searchEl.addEventListener('input', onSearch);
   searchEl.addEventListener('search', onSearch);
   searchEl.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && searchEl.value) { e.preventDefault(); searchEl.value = ''; renderRows(''); }
+    if (e.key === 'Escape' && searchEl.value) { e.preventDefault(); searchEl.value = ''; ui.query = ''; renderCurrent(); }
   });
 
   window.addEventListener('scroll', () => {
     if (window.scrollY > 40) nav.classList.add('scrolled');
     else nav.classList.remove('scrolled');
+  });
+
+  window.addEventListener('resize', () => {
+    document.querySelectorAll('.row-wrap').forEach(w => { if (w.__update) w.__update(); });
   });
 
   async function load() {
@@ -1610,14 +2097,15 @@
       if (!res.ok) throw new Error('HTTP ' + res.status);
       const raw = await res.json();
       const limpos = dedupeCatalogItems(raw.map(normalizeCatalogItem));
-      const enriched = await Promise.all(limpos.map(async (item) => mergeTmdb(item, await fetchTmdb(item))));
+      const enriched = await mapLimit(limpos, 6, async (item) => mergeTmdb(item, await fetchTmdb(item)));
       catalog = enriched;
     } catch (e) {
       main.innerHTML = `<div class="empty">Falha ao carregar: ${escHtml(e.message)}</div>`;
       return;
     }
-    renderHero();
-    renderRows(searchEl.value || '');
+    initHero();
+    renderChips();
+    renderCurrent();
   }
 
   load();
