@@ -419,26 +419,6 @@
     "releaseYear": "2014"
   },
   {
-    "id": "mov-tmdb-1301248",
-    "type": "movie",
-    "title": "Confusão em Família 2",
-    "series": "",
-    "season": 0,
-    "episode": 0,
-    "year": 2026,
-    "videoId": "",
-    "driveId": "",
-    "odyseeUrl": "",
-    "tmdbId": 1301248,
-    "tmdbType": "movie",
-    "tmdbTitle": "Confusão em Família 2",
-    "overview": "Duas famílias cujos caminhos se cruzaram pela primeira vez em meio ao caos de um casamento anos atrás se veem envolvidas no caos mais uma vez.",
-    "voteAverage": 6.8,
-    "posterUrl": "https://image.tmdb.org/t/p/w500/yxN4HqPSZxXcThktZNHd7zdInuM.jpg",
-    "backdropUrl": "https://image.tmdb.org/t/p/w1280/5WKLqciaXe14emAGZR8WESRQIr7.jpg",
-    "releaseYear": "2026"
-  },
-  {
     "id": "mov-tmdb-27205",
     "type": "movie",
     "title": "A Origem",
