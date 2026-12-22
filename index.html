@@ -155,7 +155,7 @@
   }
   .btn:hover { transform: translateY(-1px); }
   .btn-primary { background: var(--cyan); color: #070b12; }
-  .btn-primary:hover { background: #22eef5; box-shadow: 6px 24px rgba(0,217,224,0.35); }
+  .btn-primary:hover { background: #22eef5; box-shadow: 0 6px 24px rgba(0,217,224,0.35); }
   .btn-primary::after {
     content: ""; position: absolute; top: 0; left: -130%; width: 55%; height: 100%;
     background: linear-gradient(100deg, transparent, rgba(255,255,255,0.55), transparent);
@@ -1503,6 +1503,20 @@
     return seriesCardHtml(u.group, idx);
   }
 
+  // ---------- Gêneros com prioridade para Romance ----------
+  function sortGenresWithRomancePriority(counts) {
+    const sorted = Array.from(counts.entries())
+      .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0], 'pt-BR'))
+      .map(([g]) => g);
+    if (sorted.includes('Romance')) {
+      const without = sorted.filter(g => g !== 'Romance');
+      const targetIdx = Math.min(2, without.length);
+      without.splice(targetIdx, 0, 'Romance');
+      return without;
+    }
+    return sorted;
+  }
+
   // ---------- Linhas da home ----------
   function buildHomeSections(units) {
     const sections = [];
@@ -1517,11 +1531,8 @@
 
     const genreCounts = new Map();
     units.forEach(u => (u.genres || []).forEach(g => genreCounts.set(g, (genreCounts.get(g) || 0) + 1)));
-    const topGenres = Array.from(genreCounts.entries())
-      .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0], 'pt-BR'))
-      .map(([g]) => g);
+    const topGenres = sortGenresWithRomancePriority(genreCounts);
     const homeGenres = topGenres.slice(0, 8);
-    if (genreCounts.has('Romance') && !homeGenres.includes('Romance')) homeGenres.push('Romance');
     homeGenres.forEach(g => {
       const list = sortUnits(units.filter(u => (u.genres || []).includes(g)), byScore);
       if (list.length >= 4) sections.push({ title: g, units: list });
@@ -1718,9 +1729,7 @@
     const units = buildUnits();
     const counts = new Map();
     units.forEach(u => (u.genres || []).forEach(g => counts.set(g, (counts.get(g) || 0) + 1)));
-    const genres = Array.from(counts.entries())
-      .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0], 'pt-BR'))
-      .map(([g]) => g);
+    const genres = sortGenresWithRomancePriority(counts);
     if (ui.genre && !genres.includes(ui.genre)) ui.genre = '';
     const chips = [{ label: 'Todos', value: '' }, ...genres.map(g => ({ label: g, value: g }))];
     chipsEl.innerHTML = chips.map(c =>
