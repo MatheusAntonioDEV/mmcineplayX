@@ -16,6 +16,8 @@ const TV_SEASONS = 1;    // puxar apenas a 1ª temporada de cada série
 
 const CATALOG_PATH = path.join(__dirname, 'catalog.json');
 
+const GENRE_MAPS = { movie: {}, tv: {} };
+
 function slugify(s) {
   return String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '')
     .toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
@@ -33,7 +35,24 @@ async function tmdb(pathname, params = {}) {
   return r.json();
 }
 
+async function loadGenreMaps() {
+  const [mv, tv] = await Promise.all([
+    tmdb('/genre/movie/list'),
+    tmdb('/genre/tv/list')
+  ]);
+  (mv.genres || []).forEach(g => { GENRE_MAPS.movie[g.id] = g.name; });
+  (tv.genres || []).forEach(g => { GENRE_MAPS.tv[g.id] = g.name; });
+}
+
+function genresFromIds(type, ids) {
+  const map = GENRE_MAPS[type] || {};
+  return (ids || []).map(id => map[id]).filter(Boolean);
+}
+
 function metaFromMovie(m) {
+  const genres = (Array.isArray(m.genres) && m.genres.length)
+    ? m.genres.map(g => g.name).filter(Boolean)
+    : genresFromIds('movie', m.genre_ids);
   return {
     tmdbId: m.id,
     tmdbType: 'movie',
@@ -42,10 +61,12 @@ function metaFromMovie(m) {
     voteAverage: m.vote_average || 0,
     posterUrl: m.poster_path ? `${TMDB_IMG}w500${m.poster_path}` : '',
     backdropUrl: m.backdrop_path ? `${TMDB_IMG}w1280${m.backdrop_path}` : '',
-    releaseYear: (m.release_date || '').slice(0, 4) || ''
+    releaseYear: (m.release_date || '').slice(0, 4) || '',
+    genres
   };
 }
 function metaFromTvShow(t) {
+  const genres = (t.genres || []).map(g => g.name).filter(Boolean);
   return {
     tmdbId: t.id,
     tmdbType: 'tv',
@@ -54,7 +75,8 @@ function metaFromTvShow(t) {
     voteAverage: t.vote_average || 0,
     posterUrl: t.poster_path ? `${TMDB_IMG}w500${t.poster_path}` : '',
     backdropUrl: t.backdrop_path ? `${TMDB_IMG}w1280${t.backdrop_path}` : '',
-    releaseYear: (t.first_air_date || '').slice(0, 4) || ''
+    releaseYear: (t.first_air_date || '').slice(0, 4) || '',
+    genres
   };
 }
 
@@ -93,7 +115,7 @@ async function fetchPopularTv(existing) {
       const seriesName = t.name || t.title || '';
       const slug = slugify(seriesName);
       if (!slug) continue;
-      // detalhes da série para pegar temporadas
+      // detalhes da série para pegar temporadas e gêneros
       let details;
       try { details = await tmdb(`/tv/${t.id}`); } catch { continue; }
       const meta = metaFromTvShow(details);
@@ -141,6 +163,9 @@ async function fetchPopularTv(existing) {
       console.warn('Aviso: catalog.json existente não pôde ser lido:', e.message);
     }
   }
+
+  console.log('Carregando lista de gêneros do TMDB...');
+  await loadGenreMaps();
 
   console.log('Buscando filmes populares no TMDB...');
   const movies = await fetchPopularMovies(existing);
