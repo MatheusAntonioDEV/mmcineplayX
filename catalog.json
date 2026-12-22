@@ -639,26 +639,6 @@
     "releaseYear": "2026"
   },
   {
-    "id": "mov-tmdb-1480276",
-    "type": "movie",
-    "title": "คุณยายวรนาฏ",
-    "series": "",
-    "season": 0,
-    "episode": 0,
-    "year": 2026,
-    "videoId": "",
-    "driveId": "",
-    "odyseeUrl": "",
-    "tmdbId": 1480276,
-    "tmdbType": "movie",
-    "tmdbTitle": "คุณยายวรนาฏ",
-    "overview": "",
-    "voteAverage": 7.3,
-    "posterUrl": "https://image.tmdb.org/t/p/w500/cM32qqkGKN9iHT0YK7zxe7ZR85Z.jpg",
-    "backdropUrl": "https://image.tmdb.org/t/p/w1280/hLVFiEzMDsYk6CW5kpPE1T7f4WL.jpg",
-    "releaseYear": "2026"
-  },
-  {
     "id": "mov-tmdb-1458099",
     "type": "movie",
     "title": "O Último Batedor de Carteiras",
@@ -717,26 +697,6 @@
     "posterUrl": "https://image.tmdb.org/t/p/w500/qOpCG3suOQrqPFPjdKvJnG9N6La.jpg",
     "backdropUrl": "https://image.tmdb.org/t/p/w1280/7SGz2lSS2JC2vIsoyfjX9ubYntD.jpg",
     "releaseYear": "2026"
-  },
-  {
-    "id": "mov-tmdb-1481600",
-    "type": "movie",
-    "title": "Sárkányok Kabul felett",
-    "series": "",
-    "season": 0,
-    "episode": 0,
-    "year": 2025,
-    "videoId": "",
-    "driveId": "",
-    "odyseeUrl": "",
-    "tmdbId": 1481600,
-    "tmdbType": "movie",
-    "tmdbTitle": "Sárkányok Kabul felett",
-    "overview": "A história de um médico húngaro se entrelaça com a luta sacrificial de soldados e a fuga desesperada de refugiados de uma cidade devastada pela guerra.",
-    "voteAverage": 6.688,
-    "posterUrl": "https://image.tmdb.org/t/p/w500/rHOTaT34vaxzN7TAzgSWHiqCA5p.jpg",
-    "backdropUrl": "https://image.tmdb.org/t/p/w1280/vrc2qeRHFI4MHQ9AdiBjZtNLdxj.jpg",
-    "releaseYear": "2025"
   },
   {
     "id": "mov-tmdb-617126",
