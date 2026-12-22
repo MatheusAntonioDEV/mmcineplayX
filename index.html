@@ -659,7 +659,7 @@
   let parallaxQueued = false;
   const heroState = {
     cands: [], idx: 0, duration: HERO_DURATION, remaining: HERO_DURATION,
-    timer: null, hover: false, bgFront: 0, reduce: false
+    timer: null, hover: false, hoverUntil: 0, bgFront: 0, reduce: false
   };
 
   const nav = document.getElementById('nav');
@@ -1642,7 +1642,7 @@
 
   function heroPaused() {
     if (document.hidden) return true;
-    if (heroState.hover) return true;
+    if (heroState.hover && Date.now() < heroState.hoverUntil) return true;
     if (overlay.classList.contains('open')) return true;
     if (driveModal.classList.contains('open')) return true;
     return false;
@@ -1829,8 +1829,17 @@
     }
   }
 
-  hero.addEventListener('mouseenter', () => { heroState.hover = true; });
-  hero.addEventListener('mouseleave', () => { heroState.hover = false; });
+  hero.addEventListener('mouseenter', () => {
+    heroState.hover = true;
+    heroState.hoverUntil = Date.now() + 2500;
+  });
+  hero.addEventListener('mousemove', () => {
+    heroState.hover = true;
+    heroState.hoverUntil = Date.now() + 2500;
+  }, { passive: true });
+  hero.addEventListener('mouseleave', () => {
+    heroState.hover = false;
+  });
 
   // ---------- Rótulos de botão (filme) ----------
   function playLabels(ep) {
