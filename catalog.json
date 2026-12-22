@@ -319,26 +319,6 @@
     "releaseYear": "1990"
   },
   {
-    "id": "mov-tmdb-1003598",
-    "type": "movie",
-    "title": "Vingadores: Guerras Secretas",
-    "series": "",
-    "season": 0,
-    "episode": 0,
-    "year": 2027,
-    "videoId": "",
-    "driveId": "",
-    "odyseeUrl": "",
-    "tmdbId": 1003598,
-    "tmdbType": "movie",
-    "tmdbTitle": "Vingadores: Guerras Secretas",
-    "overview": "Futuro filme da fase 6 do Universo Cinematográfico Marvel (UCM) que marcará o final da Saga do Multiverso. Informações da história ainda não reveladas.",
-    "voteAverage": 0,
-    "posterUrl": "https://image.tmdb.org/t/p/w500/hZATmsUbsGN0ItDQ355u1qnjkUL.jpg",
-    "backdropUrl": "https://image.tmdb.org/t/p/w1280/iNeYAwCcp0k6ndRqejXr3ugb8Vi.jpg",
-    "releaseYear": "2027"
-  },
-  {
     "id": "mov-tmdb-656908",
     "type": "movie",
     "title": "Ramayana: O Nascimento de uma Lenda",
