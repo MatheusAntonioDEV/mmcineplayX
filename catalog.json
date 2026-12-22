@@ -3067,7 +3067,7 @@
     "year": 1972,
     "videoId": "",
     "driveId": "",
-    "odyseeUrl": "",
+    "odyseeUrl": "https://odysee.com/@sirgressmiam:6/OPDRSCHF1972:2",
     "tmdbId": 238,
     "tmdbType": "movie",
     "tmdbTitle": "O Poderoso Chefão",
@@ -3117,5 +3117,23 @@
       "Mistério"
     ],
     "tmdbId": 310131
+  },
+  {
+    "id": "mov-titanic-mxynwsfw",
+    "type": "movie",
+    "title": "titanic",
+    "series": "",
+    "season": 0,
+    "episode": 0,
+    "year": 1,
+    "tmdbType": "movie",
+    "videoId": "",
+    "driveId": "",
+    "odyseeUrl": "https://odysee.com/@sirgressmiam:6/TTNC1997:6",
+    "genres": [
+      "Drama",
+      "Romance"
+    ],
+    "tmdbId": 597
   }
 ]
