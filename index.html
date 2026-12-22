@@ -103,6 +103,14 @@
   }
   .search:focus { border-color: var(--cyan); box-shadow: 0 0 0 3px rgba(0,217,224,0.15); }
 
+  .tv-toggle {
+    background: rgba(17,26,38,0.9); border: 1px solid var(--line); color: var(--text-dim);
+    border-radius: 8px; padding: 8px 12px; font-size: 12px; font-weight: 700; cursor: pointer;
+    white-space: nowrap; transition: color 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+  }
+  .tv-toggle:hover { color: var(--text); border-color: #2a3a52; }
+  .tv-toggle.active { color: var(--cyan); border-color: rgba(0,217,224,0.5); background: rgba(0,217,224,0.12); }
+
   .hero { position: relative; height: 82vh; min-height: 520px; width: 100%; overflow: hidden; }
   .hero-bg-wrap { position: absolute; inset: -90px 0; will-change: transform; }
   .hero-bg {
@@ -332,6 +340,9 @@
   .overlay-inner > iframe,
   .overlay-inner > video { width: 100%; height: 100%; border: 0; display: block; background: #000; }
 
+  #overlayInner:fullscreen { width: 100vw; height: 100vh; max-width: none; aspect-ratio: auto; border-radius: 0; }
+  #overlayInner:-webkit-full-screen { width: 100vw; height: 100vh; max-width: none; aspect-ratio: auto; border-radius: 0; }
+
   .stream-loading {
     position: absolute; inset: 0; display: flex; flex-direction: column;
     align-items: center; justify-content: center; gap: 12px;
@@ -518,11 +529,123 @@
   .drive-modal-actions { display: flex; gap: 10px; justify-content: flex-end; flex-wrap: wrap; }
   .drive-modal-actions .btn { padding: 10px 18px; font-size: 14px; }
 
+  .tv-notice {
+    position: fixed; inset: 0; z-index: 2500; background: rgba(0,0,0,0.82);
+    backdrop-filter: blur(6px); display: none; align-items: center; justify-content: center; padding: 20px;
+  }
+  .tv-notice.open { display: flex; }
+  .tv-notice-card {
+    width: 100%; max-width: 560px; background: var(--bg-elev); border: 1px solid var(--line);
+    border-radius: 14px; padding: 24px; display: flex; flex-direction: column; gap: 14px;
+    box-shadow: 0 24px 80px rgba(0,0,0,0.7);
+  }
+  .tv-notice-card h3 { margin: 0; font-size: 18px; font-weight: 800; }
+  .tv-notice-card p { margin: 0; color: #c3ccd8; font-size: 14px; line-height: 1.55; }
+
   .empty { text-align: center; color: var(--text-dim); padding: 80px 20px; font-size: 14px; animation: fadeIn 0.4s ease; }
 
   @media (hover: none) {
     .card-fav { opacity: 1; }
   }
+
+  /* ===== Modo TV ===== */
+  body.tv-mode { font-size: 18px; }
+  body.tv-mode::before { display: none; }
+  body.tv-mode nav { padding: 18px 32px; gap: 20px; }
+  body.tv-mode .logo { font-size: 24px; gap: 12px; }
+  body.tv-mode .logo-mark { width: 40px; height: 40px; font-size: 18px; border-radius: 10px; }
+  body.tv-mode .search { width: 320px; font-size: 16px; padding: 12px 16px 12px 40px; }
+  body.tv-mode .tv-toggle { padding: 10px 16px; font-size: 14px; }
+  body.tv-mode .hero { height: 68vh; min-height: 380px; }
+  body.tv-mode .hero-bg { animation: none; }
+  body.tv-mode .hero-bg-wrap { transform: none !important; }
+  body.tv-mode .hero-content { max-width: 900px; padding: 0 32px 96px; }
+  body.tv-mode .hero-badge { font-size: 13px; padding: 6px 12px; margin-bottom: 14px; }
+  body.tv-mode .hero-title { font-size: clamp(34px, 6vw, 64px); letter-spacing: -1.5px; margin-bottom: 14px; }
+  body.tv-mode .hero-meta { font-size: 16px; gap: 18px; }
+  body.tv-mode .hero-overview { font-size: 16px; line-height: 1.55; -webkit-line-clamp: 2; max-width: 720px; }
+  body.tv-mode .hero-actions { gap: 14px; margin-top: 8px; }
+  body.tv-mode .btn { padding: 16px 28px; font-size: 18px; border-radius: 8px; gap: 10px; }
+  body.tv-mode .btn svg { width: 22px; height: 22px; }
+  body.tv-mode .fav-btn svg, body.tv-mode .hero-fav svg { width: 20px; height: 20px; }
+  body.tv-mode .hero-progress { left: 32px; right: 180px; bottom: 64px; height: 4px; }
+  body.tv-mode .hero-dots { right: 32px; bottom: 54px; gap: 8px; }
+  body.tv-mode .hero-dot { width: 12px; height: 12px; }
+  body.tv-mode .content { margin-top: -30px; }
+  body.tv-mode .chips { padding: 14px 32px 20px; gap: 10px; }
+  body.tv-mode .chip { padding: 10px 18px; font-size: 14px; }
+  body.tv-mode .row { margin-bottom: 44px; }
+  body.tv-mode .row-head { padding: 0 32px 14px; }
+  body.tv-mode .row-title { font-size: 24px; }
+  body.tv-mode .row-more { font-size: 14px; padding: 8px 16px; }
+  body.tv-mode .row-list { padding: 0 32px 28px; gap: 20px; }
+  body.tv-mode .row-arrow { width: 52px; height: 88px; font-size: 34px; }
+  body.tv-mode .card { width: 260px; }
+  body.tv-mode .card-info { padding: 10px 4px 0; }
+  body.tv-mode .card-name { font-size: 16px; }
+  body.tv-mode .card-sub { font-size: 13px; margin-top: 3px; }
+  body.tv-mode .badge { font-size: 11px; padding: 3px 7px; margin-right: 5px; }
+  body.tv-mode .card-fav { width: 38px; height: 38px; top: 8px; right: 8px; }
+  body.tv-mode .card-fav svg { width: 19px; height: 19px; }
+  body.tv-mode .grid-head { padding: 0 32px 20px; gap: 16px; }
+  body.tv-mode .grid-title { font-size: 26px; }
+  body.tv-mode .grid-count { font-size: 14px; }
+  body.tv-mode .grid-controls label { font-size: 14px; }
+  body.tv-mode .grid-controls select { font-size: 15px; padding: 8px 12px; }
+  body.tv-mode .grid-list { padding: 0 32px 44px; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 28px 20px; }
+  body.tv-mode .overlay { backdrop-filter: none; -webkit-backdrop-filter: none; }
+  body.tv-mode .overlay.open { backdrop-filter: none; -webkit-backdrop-filter: none; }
+  body.tv-mode .overlay-close { width: 52px; height: 52px; font-size: 28px; top: 24px; right: 28px; }
+  body.tv-mode .cinema-bg { filter: brightness(0.25); animation: none; transform: none; }
+  body.tv-mode .cinema-content { padding: 40px 48px; gap: 36px; }
+  body.tv-mode .cinema-poster { width: 220px; }
+  body.tv-mode .cinema-title { font-size: clamp(28px, 4.5vw, 44px); }
+  body.tv-mode .cinema-meta { font-size: 15px; }
+  body.tv-mode .cinema-overview { font-size: 15px; line-height: 1.55; -webkit-line-clamp: 3; max-width: 720px; }
+  body.tv-mode .cinema-actions { gap: 12px; margin-top: 10px; }
+  body.tv-mode .cinema-actions .btn { padding: 14px 24px; font-size: 16px; }
+  body.tv-mode .series-episodes { gap: 12px; margin-top: 8px; }
+  body.tv-mode .season-bar { gap: 14px; }
+  body.tv-mode .season-label, body.tv-mode .season-count { font-size: 14px; }
+  body.tv-mode .season-select { padding: 12px 42px 12px 16px; font-size: 16px; }
+  body.tv-mode .episode-list { gap: 8px; }
+  body.tv-mode .episode-row { padding: 12px 14px; gap: 14px; border-radius: 10px; }
+  body.tv-mode .episode-num { width: 46px; font-size: 15px; }
+  body.tv-mode .ep-thumb { width: 96px; height: 54px; }
+  body.tv-mode .episode-title { font-size: 16px; }
+  body.tv-mode .ep-btn { padding: 9px 14px; font-size: 14px; border-radius: 8px; }
+  body.tv-mode .ep-btn svg { width: 15px; height: 15px; }
+  body.tv-mode .ep-check { font-size: 16px; }
+  body.tv-mode .stream-note { left: 28px; bottom: 22px; padding: 14px 18px; font-size: 16px; gap: 14px; border-radius: 10px; }
+  body.tv-mode .stream-note button, body.tv-mode .stream-note a { padding: 10px 16px; font-size: 15px; }
+  body.tv-mode .next-ep { gap: 16px; }
+  body.tv-mode .next-ep-kicker { font-size: 14px; }
+  body.tv-mode .next-ep-title { font-size: clamp(22px, 3.5vw, 30px); }
+  body.tv-mode .next-ep-actions { gap: 14px; margin-top: 10px; }
+  body.tv-mode .sk { animation: none; }
+  body.tv-mode .row,
+  body.tv-mode .card,
+  body.tv-mode .episode-row,
+  body.tv-mode .hero-content > *,
+  body.tv-mode .cinema-content { animation: none !important; }
+  body.tv-mode .overlay-inner { transform: none; transition: opacity 0.15s ease; }
+  body.tv-mode .overlay-close:hover { transform: none; }
+
+  body.tv-mode button:focus,
+  body.tv-mode a:focus,
+  body.tv-mode select:focus,
+  body.tv-mode input:focus,
+  body.tv-mode [tabindex="0"]:focus {
+    outline: 3px solid var(--cyan);
+    outline-offset: 3px;
+    box-shadow: 0 0 0 7px rgba(0,217,224,0.16);
+  }
+  body.tv-mode .card:focus { transform: scale(1.06); z-index: 6; outline-offset: 4px; }
+  body.tv-mode .card:focus .card-thumb { border-color: var(--cyan); box-shadow: 0 10px 40px rgba(0,217,224,0.28); }
+  body.tv-mode .card:focus .card-play { opacity: 1; }
+  body.tv-mode .card:focus .card-fav { opacity: 1; }
+  body.tv-mode .card:focus .card-thumb img { filter: brightness(0.6); transform: scale(1.04); }
+  body.tv-mode .chip:focus { color: var(--cyan); border-color: var(--cyan); }
 
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; }
@@ -531,6 +654,7 @@
   @media (max-width: 720px) {
     nav { padding: 12px 16px; }
     .search { width: 160px; }
+    .tv-toggle { padding: 7px 9px; font-size: 11px; }
     .hero { height: 66vh; min-height: 400px; }
     .hero-content { padding: 0 16px 60px; }
     .hero-title { font-size: 34px; letter-spacing: -1px; }
@@ -574,6 +698,7 @@
     <div class="logo-text">CinePlay</div>
   </div>
   <input id="search" class="search" type="search" placeholder="Buscar títulos..." autocomplete="off" />
+  <button id="tvToggle" class="tv-toggle" type="button" aria-pressed="false" title="Ativar/desativar Modo TV">Modo TV</button>
 </nav>
 
 <section class="hero" id="hero">
@@ -630,6 +755,16 @@
   </div>
 </div>
 
+<div class="tv-notice" id="tvNotice" role="dialog" aria-modal="true" aria-labelledby="tvNoticeTitle">
+  <div class="tv-notice-card">
+    <h3 id="tvNoticeTitle">Modo TV ativado</h3>
+    <p>Deite o celular e ative o espelhamento de tela (Android) ou AirPlay (iPhone). No player de vídeo direto o botão de AirPlay aparece no iPhone. Use as setas do controle ou teclado para navegar, OK/Enter para abrir e Esc/Voltar para fechar.</p>
+    <div style="display:flex;justify-content:flex-end">
+      <button class="btn btn-primary" id="tvNoticeOk" type="button">Entendi</button>
+    </div>
+  </div>
+</div>
+
 <script>
   // ====== SPLASH ======
   (function initSplash() {
@@ -656,6 +791,8 @@
   const WATCHED_KEY = 'mmcineplay_watched_v1';
   const CATALOG_CACHE_KEY = 'mmcineplay_catalog_cache_v1';
   const FAVORITES_KEY = 'mmcineplay_favorites_v1';
+  const TV_MODE_KEY = 'mmcineplay_tv_mode_v1';
+  const TV_NOTICE_KEY = 'mmcineplay_tv_notice_v1';
 
   const PIPED_INSTANCES = [
     'https://pipedapi.kavin.rocks',
@@ -680,6 +817,8 @@
   let heroCurrent = null;
   let homeSections = [];
   let parallaxQueued = false;
+  let tvMode = false;
+  let lastFocusedBeforeOverlay = null;
   const heroState = {
     cands: [], idx: 0, duration: HERO_DURATION, remaining: HERO_DURATION,
     timer: null, hover: false, hoverUntil: 0, bgFront: 0, reduce: false
@@ -696,6 +835,9 @@
   const chipsEl = document.getElementById('chips');
   const main = document.getElementById('main');
   const searchEl = document.getElementById('search');
+  const tvToggle = document.getElementById('tvToggle');
+  const tvNotice = document.getElementById('tvNotice');
+  const tvNoticeOk = document.getElementById('tvNoticeOk');
   const overlay = document.getElementById('overlay');
   const overlayInner = document.getElementById('overlayInner');
   const overlayClose = document.getElementById('overlayClose');
@@ -749,6 +891,149 @@
       driveModal.classList.remove('open');
     }
   });
+
+  // ---------- Modo TV ----------
+  function readTvModePreference() {
+    try {
+      const params = new URLSearchParams(window.location.search);
+      if (params.has('tv')) {
+        const v = params.get('tv');
+        if (v === '1' || v === 'true') return true;
+        if (v === '0' || v === 'false') return false;
+      }
+      return localStorage.getItem(TV_MODE_KEY) === '1';
+    } catch (_) { return false; }
+  }
+
+  function applyCardTabindex() {
+    document.querySelectorAll('.card').forEach(c => {
+      if (tvMode) c.setAttribute('tabindex', '0');
+      else c.removeAttribute('tabindex');
+    });
+  }
+
+  function showTvNoticeIfNeeded() {
+    try {
+      if (localStorage.getItem(TV_NOTICE_KEY) === '1') return;
+    } catch (_) {}
+    tvNotice.classList.add('open');
+    setTimeout(() => { try { tvNoticeOk.focus(); } catch (_) {} }, 60);
+  }
+
+  function setTvMode(on, opts = {}) {
+    tvMode = !!on;
+    document.body.classList.toggle('tv-mode', tvMode);
+    tvToggle.classList.toggle('active', tvMode);
+    tvToggle.setAttribute('aria-pressed', tvMode ? 'true' : 'false');
+    try { localStorage.setItem(TV_MODE_KEY, tvMode ? '1' : '0'); } catch (_) {}
+    applyCardTabindex();
+    if (heroBgWrap) heroBgWrap.style.transform = '';
+    if (!tvMode) tvNotice.classList.remove('open');
+    if (!tvMode && document.fullscreenElement) {
+      try { document.exitFullscreen().catch(() => {}); } catch (_) {}
+    }
+    if (tvMode && !opts.silent) showTvNoticeIfNeeded();
+  }
+
+  tvToggle.addEventListener('click', () => {
+    setTvMode(!tvMode);
+  });
+
+  tvNoticeOk.addEventListener('click', () => {
+    tvNotice.classList.remove('open');
+    try { localStorage.setItem(TV_NOTICE_KEY, '1'); } catch (_) {}
+  });
+
+  function navLayerRoot() {
+    if (tvNotice.classList.contains('open')) return tvNotice;
+    if (driveModal.classList.contains('open')) return driveModal;
+    if (overlay.classList.contains('open')) return overlay;
+    return document;
+  }
+
+  function getFocusablesIn(root) {
+    const sel = 'button:not([disabled]), a[href], select:not([disabled]), input:not([disabled]), [tabindex="0"]';
+    return Array.from(root.querySelectorAll(sel)).filter(el => {
+      if (root !== document && el === tvToggle) return false;
+      const r = el.getBoundingClientRect();
+      if (r.width < 2 || r.height < 2) return false;
+      const st = getComputedStyle(el);
+      if (st.visibility === 'hidden' || st.display === 'none') return false;
+      if (parseFloat(st.opacity) === 0) return false;
+      if (st.pointerEvents === 'none') return false;
+      if (el.closest('.tv-notice') && root !== tvNotice) return false;
+      return true;
+    });
+  }
+
+  function moveFocusSpatial(dir) {
+    const root = navLayerRoot();
+    const items = getFocusablesIn(root);
+    if (!items.length) return;
+    const cur = document.activeElement;
+    if (!cur || !items.includes(cur)) {
+      items[0].focus();
+      return;
+    }
+    const cr = cur.getBoundingClientRect();
+    const cx = cr.left + cr.width / 2;
+    const cy = cr.top + cr.height / 2;
+    let best = null;
+    let bestScore = Infinity;
+    for (const el of items) {
+      if (el === cur) continue;
+      const r = el.getBoundingClientRect();
+      const x = r.left + r.width / 2;
+      const y = r.top + r.height / 2;
+      const dx = x - cx;
+      const dy = y - cy;
+      let primary = 0, secondary = 0;
+      if (dir === 'right') { if (dx <= 4) continue; primary = dx; secondary = Math.abs(dy); }
+      else if (dir === 'left') { if (dx >= -4) continue; primary = -dx; secondary = Math.abs(dy); }
+      else if (dir === 'down') { if (dy <= 4) continue; primary = dy; secondary = Math.abs(dx); }
+      else if (dir === 'up') { if (dy >= -4) continue; primary = -dy; secondary = Math.abs(dx); }
+      if (secondary > primary * 2 + 140) continue;
+      const score = primary + secondary * 2.2;
+      if (score < bestScore) { bestScore = score; best = el; }
+    }
+    if (best) {
+      best.focus();
+      try { best.scrollIntoView({ block: 'nearest', inline: 'nearest', behavior: 'smooth' }); } catch (_) {}
+    }
+  }
+
+  function focusOverlayPrimary() {
+    if (!tvMode) return;
+    setTimeout(() => {
+      if (!overlay.classList.contains('open')) return;
+      let el = overlayInner.querySelector('.btn-primary, .ep-btn, .stream-note button, .btn');
+      if (!el) el = overlayInner.querySelector('button, a');
+      if (!el) el = overlayClose;
+      if (el) { try { el.focus(); } catch (_) {} }
+    }, 80);
+  }
+
+  function requestOverlayFullscreen() {
+    if (!tvMode) return;
+    try {
+      if (document.fullscreenElement) return;
+      const el = overlayInner;
+      if (el.requestFullscreen) {
+        const p = el.requestFullscreen();
+        if (p && p.catch) p.catch(() => {});
+      } else if (el.webkitRequestFullscreen) {
+        el.webkitRequestFullscreen();
+      }
+    } catch (_) {}
+  }
+
+  function exitOverlayFullscreen() {
+    try {
+      if (document.fullscreenElement && (document.fullscreenElement === overlayInner || overlayInner.contains(document.fullscreenElement))) {
+        document.exitFullscreen().catch(() => {});
+      }
+    } catch (_) {}
+  }
 
   // ---------- Recents / watched ----------
   function entryKey(e) {
@@ -1610,6 +1895,7 @@
         openSeries(key, season);
       });
     });
+    if (tvMode) root.querySelectorAll('.card').forEach(c => c.setAttribute('tabindex', '0'));
     bindFavButtons(root);
   }
 
@@ -1833,6 +2119,7 @@
     if (heroState.hover && Date.now() < heroState.hoverUntil) return true;
     if (overlay.classList.contains('open')) return true;
     if (driveModal.classList.contains('open')) return true;
+    if (tvNotice.classList.contains('open')) return true;
     return false;
   }
 
@@ -2202,6 +2489,7 @@
       `;
       const b = document.getElementById('backToSeriesBtn');
       if (b) b.addEventListener('click', () => openSeries(groupKey, ep.season));
+      if (tvMode && b) setTimeout(() => { try { b.focus(); } catch (_) {} }, 60);
       return;
     }
     host.className = '';
@@ -2219,6 +2507,9 @@
     if (play) play.addEventListener('click', () => openStream(next, { returnToSeries: groupKey }));
     const back = document.getElementById('nextEpBack');
     if (back) back.addEventListener('click', () => openSeries(groupKey, next.season));
+    if (tvMode && play) {
+      setTimeout(() => { try { play.focus(); } catch (_) {} }, 60);
+    }
   }
 
   function renderDirectVideo(host, stream, ep, opts) {
@@ -2227,6 +2518,8 @@
     host.innerHTML = '';
     const v = document.createElement('video');
     v.controls = true; v.autoplay = true; v.playsInline = true; v.preload = 'metadata';
+    v.setAttribute('x-webkit-airplay', 'allow');
+    v.setAttribute('webkit-playsinline', '');
     v.src = stream.url;
     v.addEventListener('error', () => renderYoutubeFallback(ep, opts, 'stream direto falhou — usando YouTube'));
     v.addEventListener('ended', () => {
@@ -2269,6 +2562,8 @@
 
   function openStream(ep, opts) {
     stopActiveVideo();
+    if (!overlay.classList.contains('open')) lastFocusedBeforeOverlay = document.activeElement;
+    requestOverlayFullscreen();
     if (ep.type === 'movie') {
       recordRecent({ kind: 'movie', id: ep.id });
     } else {
@@ -2287,11 +2582,14 @@
     if (forceYt) forceYt.addEventListener('click', () => renderYoutubeFallback(ep, opts, 'Tocando no YouTube (com anúncios)'));
     prepareOverlayOpen();
     initStream(ep, opts);
+    focusOverlayPrimary();
   }
 
   // ---------- Trailer ----------
   function openTrailer(trailerKey, title, backFn) {
     stopActiveVideo();
+    if (!overlay.classList.contains('open')) lastFocusedBeforeOverlay = document.activeElement;
+    requestOverlayFullscreen();
     overlayInner.innerHTML = `
       <iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(trailerKey)}?autoplay=1&rel=0&modestbranding=1" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
       <div class="stream-note">
@@ -2302,11 +2600,14 @@
     const back = document.getElementById('trailerBack');
     if (back) back.addEventListener('click', backFn);
     prepareOverlayOpen();
+    focusOverlayPrimary();
   }
 
   // ---------- Player do Odysee ----------
   function openOdysee(ep, opts) {
     stopActiveVideo();
+    if (!overlay.classList.contains('open')) lastFocusedBeforeOverlay = document.activeElement;
+    requestOverlayFullscreen();
     if (ep.type === 'movie') {
       recordRecent({ kind: 'movie', id: ep.id });
     } else {
@@ -2349,6 +2650,8 @@
       if (direct) {
         const v = document.createElement('video');
         v.controls = true; v.autoplay = true; v.playsInline = true;
+        v.setAttribute('x-webkit-airplay', 'allow');
+        v.setAttribute('webkit-playsinline', '');
         v.src = raw; v.style.width = '100%'; v.style.height = '100%'; v.style.display = 'block';
         v.addEventListener('ended', () => {
           if (ep.type === 'series' && opts && opts.returnToSeries) {
@@ -2380,6 +2683,7 @@
     if (drv) drv.addEventListener('click', () => window.open(driveView(ep), '_blank', 'noopener'));
 
     prepareOverlayOpen();
+    focusOverlayPrimary();
   }
 
   function buildCinemaPanel(ep) {
@@ -2425,7 +2729,7 @@
 
     const note = sourceCount(ep) === 0
       ? '<div class="cinema-note warn">Conteúdo ainda não disponível.</div>'
-      : (hasDrive(ep) ? `<div class="cinema-note">A reprodução via Drive abre em uma nova aba.</div>` : '');
+      : (hasDrive(ep) ? `<div class="cinema-note">A reprodução via Drive abre em uma nova aba — no celular, espelhe a tela para a TV.</div>` : '');
 
     return `
       <div class="cinema-panel">
@@ -2581,6 +2885,7 @@
 
   function openCinema(ep) {
     stopActiveVideo();
+    if (!overlay.classList.contains('open')) lastFocusedBeforeOverlay = document.activeElement;
     overlayInner.innerHTML = buildCinemaPanel(ep);
     overlayInner.querySelectorAll('[data-action="play-youtube"]').forEach((btn) => btn.addEventListener('click', () => openStream(ep)));
     overlayInner.querySelectorAll('[data-action="play-odysee"]').forEach((btn) => btn.addEventListener('click', () => openOdysee(ep)));
@@ -2602,10 +2907,12 @@
     }
 
     prepareOverlayOpen();
+    focusOverlayPrimary();
   }
 
   function openSeries(groupKey, selectedSeason) {
     stopActiveVideo();
+    if (!overlay.classList.contains('open')) lastFocusedBeforeOverlay = document.activeElement;
     const groups = buildSeriesGroups();
     const g = groups.find(x => x.key === groupKey);
     if (!g) return;
@@ -2670,10 +2977,12 @@
     applySeasonStills(g, season);
     bindFavButtons(overlayInner);
     prepareOverlayOpen();
+    focusOverlayPrimary();
   }
 
   function closeOverlay() {
     stopActiveVideo();
+    exitOverlayFullscreen();
     overlay.classList.remove('open');
     if (overlayClearTimer) clearTimeout(overlayClearTimer);
     overlayClearTimer = setTimeout(() => {
@@ -2681,15 +2990,37 @@
       overlayClearTimer = null;
     }, 320);
     refreshRecentRow();
+    if (tvMode && lastFocusedBeforeOverlay && document.contains(lastFocusedBeforeOverlay)) {
+      try { lastFocusedBeforeOverlay.focus(); } catch (_) {}
+    }
+    lastFocusedBeforeOverlay = null;
   }
   overlayClose.addEventListener('click', closeOverlay);
   overlay.addEventListener('click', (e) => { if (e.target === overlay) closeOverlay(); });
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') {
-      if (driveModal.classList.contains('open')) { pendingDriveUrl = null; driveModal.classList.remove('open'); }
+      if (tvNotice.classList.contains('open')) { tvNoticeOk.click(); }
+      else if (driveModal.classList.contains('open')) { pendingDriveUrl = null; driveModal.classList.remove('open'); }
       else if (document.activeElement === searchEl && searchEl.value) { searchEl.value = ''; ui.query = ''; renderCurrent(); }
       else if (ui.mode === 'grid' && !overlay.classList.contains('open')) { closeGrid(); }
       else closeOverlay();
+    }
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (!tvMode) return;
+    const ae = document.activeElement;
+    const tag = ae && ae.tagName ? ae.tagName.toLowerCase() : '';
+    const isText = tag === 'input' || tag === 'textarea' || tag === 'select';
+    if (isText) return;
+    if (e.key === 'ArrowLeft' || e.key === 'ArrowRight' || e.key === 'ArrowUp' || e.key === 'ArrowDown') {
+      e.preventDefault();
+      moveFocusSpatial(e.key.replace('Arrow', '').toLowerCase());
+      return;
+    }
+    if (e.key === 'Enter' && ae && ae.classList && ae.classList.contains('card')) {
+      e.preventDefault();
+      ae.click();
     }
   });
 
@@ -2706,7 +3037,7 @@
   window.addEventListener('scroll', () => {
     if (window.scrollY > 40) nav.classList.add('scrolled');
     else nav.classList.remove('scrolled');
-    if (heroBgWrap && !heroState.reduce && !parallaxQueued) {
+    if (heroBgWrap && !heroState.reduce && !tvMode && !parallaxQueued) {
       parallaxQueued = true;
       requestAnimationFrame(() => {
         parallaxQueued = false;
@@ -2774,6 +3105,9 @@
       if (!cached) main.innerHTML = `<div class="empty">Falha ao carregar: ${escHtml(e.message)}</div>`;
     }
   }
+
+  setTvMode(readTvModePreference(), { silent: true });
+  if (tvMode) showTvNoticeIfNeeded();
 
   load();
 
