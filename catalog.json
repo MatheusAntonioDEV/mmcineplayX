@@ -3364,5 +3364,30 @@
       "Ação",
       "Ficção científica"
     ]
+  },
+  {
+    "id": "mov-tmdb-559",
+    "type": "movie",
+    "title": "homem aranha 3",
+    "series": "",
+    "season": 0,
+    "episode": 0,
+    "year": 2007,
+    "tmdbType": "movie",
+    "videoId": "",
+    "driveId": "",
+    "odyseeUrl": "https://odysee.com/@sirgressmiam:6/HA32007:1",
+    "tmdbId": 559,
+    "tmdbTitle": "Homem-Aranha 3",
+    "overview": "O relacionamento entre Peter Parker e Mary Jane parece estar dando certo, mas outros problemas começam a surgir. A roupa de Homem-Aranha torna-se preta e acaba controlando Peter, que apesar de aumentar seus poderes, revela o lado obscuro de sua personalidade. Os vilões Venon e Homem-Areia tentam destruir o super-herói.",
+    "voteAverage": 6.49,
+    "posterUrl": "https://image.tmdb.org/t/p/w500/5831VrgpYNPEokBwxurLVpQ3twM.jpg",
+    "backdropUrl": "https://image.tmdb.org/t/p/w1280/FfAU0PUs8AJkMU2VbkVNFtRXR4.jpg",
+    "releaseYear": "2007",
+    "genres": [
+      "Ação",
+      "Aventura",
+      "Ficção científica"
+    ]
   }
 ]
