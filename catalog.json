@@ -3414,5 +3414,33 @@
       "Aventura",
       "Ficção científica"
     ]
+  },
+  {
+    "id": "mov-tmdb-39144",
+    "type": "movie",
+    "title": "dragon ball a lenda de shenlong",
+    "series": "",
+    "season": 0,
+    "episode": 0,
+    "year": 1986,
+    "tmdbType": "movie",
+    "videoId": "",
+    "driveId": "",
+    "odyseeUrl": "https://odysee.com/@sirgressmiam:6/DBALDSHLOG1986",
+    "tmdbId": 39144,
+    "tmdbTitle": "Dragon Ball: A Lenda de Shenlong",
+    "overview": "Goku, um garoto de força extraordinária que vive sozinho nas montanhas, conhece Bulma durante sua busca pelas sete Esferas do Dragão. A jornada dos dois os leva ao reino dominado pelo ganancioso Rei Gurumes, cuja obsessão por pedras preciosas transformou suas terras em ruínas e deixou seu povo à própria sorte. Enquanto Gurumes procura as Esferas para satisfazer um desejo insaciável, Goku e seus novos amigos precisam impedir que o poder de Shenlong caia em suas mãos.",
+    "voteAverage": 6.9,
+    "posterUrl": "https://image.tmdb.org/t/p/w500/9CxRXbiutg7vn2rNTPFN3wGVyRe.jpg",
+    "backdropUrl": "https://image.tmdb.org/t/p/w1280/trUoQPnQy3cAXDx5TknzuBTFiWX.jpg",
+    "releaseYear": "1986",
+    "genres": [
+      "Ação",
+      "Animação",
+      "Aventura",
+      "Comédia",
+      "Fantasia",
+      "Ficção científica"
+    ]
   }
 ]
