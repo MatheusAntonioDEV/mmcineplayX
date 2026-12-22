@@ -589,6 +589,7 @@
   const TMDB_CACHE_KEY = 'mmcineplay_tmdb_v2';
   const TMDB_CACHE_TTL = 7 * 24 * 60 * 60 * 1000;
   const DRIVE_ACK_KEY = 'mmcineplay_drive_dl_ack_v1';
+  const HERO_LAST_KEY = 'mmcineplay_hero_last_v1';
 
   const PIPED_INSTANCES = [
     'https://pipedapi.kavin.rocks',
@@ -1400,6 +1401,17 @@
   }
 
   // ---------- Hero rotativo "Sugestão" ----------
+  function candKey(c) {
+    return c.kind === 'movie' ? 'm:' + c.item.id : 's:' + c.group.key;
+  }
+  function heroWeightedShuffle(cands) {
+    return cands.map(c => {
+      let w = Math.max(0.35, (c.score || 5) - 3);
+      if (c.featured) w *= 2.2;
+      return { c, k: -Math.log(Math.random() + 1e-9) / w };
+    }).sort((a, b) => a.k - b.k).map(x => x.c);
+  }
+
   function setHeroBg(url) {
     const layers = [heroBgA, heroBgB];
     const front = layers[heroState.bgFront];
@@ -1437,6 +1449,7 @@
     const cand = heroState.cands[heroState.idx];
     if (!cand) { heroContent.innerHTML = ''; setHeroBg(''); return; }
     heroCurrent = cand;
+    try { localStorage.setItem(HERO_LAST_KEY, candKey(cand)); } catch (_) {}
 
     let view;
     if (cand.kind === 'series') {
@@ -1541,12 +1554,16 @@
     let cands = [];
 
     catalog.filter(e => e.type === 'movie' && sourceCount(e) > 0).forEach(m => {
-      cands.push({ kind: 'movie', item: m, score: Number(m.voteAverage) || 0 });
+      cands.push({ kind: 'movie', item: m, score: Number(m.voteAverage) || 0, featured: m.featured === true });
     });
 
     groups.filter(g => g.hasAnySource).forEach(g => {
       const rep = g.episodes.find(e => sourceCount(e) > 0) || g.episodes[0];
-      cands.push({ kind: 'series', group: g, item: rep, score: Number(g.voteAverage) || Number(rep.voteAverage) || 0 });
+      cands.push({
+        kind: 'series', group: g, item: rep,
+        score: Number(g.voteAverage) || Number(rep.voteAverage) || 0,
+        featured: g.episodes.some(e => e.featured === true)
+      });
     });
 
     if (!cands.length) {
@@ -1554,30 +1571,27 @@
       if (featured) {
         if (featured.type === 'series') {
           const g = groups.find(x => x.key === seriesKey(featured));
-          if (g) cands.push({ kind: 'series', group: g, item: featured, score: Number(g.voteAverage) || 0 });
+          if (g) cands.push({ kind: 'series', group: g, item: featured, score: Number(g.voteAverage) || 0, featured: true });
         } else {
-          cands.push({ kind: 'movie', item: featured, score: Number(featured.voteAverage) || 0 });
+          cands.push({ kind: 'movie', item: featured, score: Number(featured.voteAverage) || 0, featured: true });
         }
       }
     }
 
-    const featIdx = cands.findIndex(c => {
-      if (c.kind === 'movie') return c.item.featured === true;
-      return c.group.episodes.some(e => e.featured === true);
-    });
-    if (featIdx > 0) {
-      const [f] = cands.splice(featIdx, 1);
-      cands.unshift(f);
-    }
+    // shuffle ponderado pra todo mundo (featured só ganha peso, não fica fixo no topo)
+    let ordered = heroWeightedShuffle(cands);
 
-    // shuffle ponderado pela nota, a partir do segundo
-    const head = cands.slice(0, 1);
-    const rest = cands.slice(1).map(c => ({
-      c,
-      k: -Math.log(Math.random() + 1e-9) / Math.max(1, (c.score || 5) - 3)
-    }));
-    rest.sort((a, b) => a.k - b.k);
-    const ordered = [...head, ...rest.map(x => x.c)];
+    // evita começar pela mesma sugestão da visita anterior
+    try {
+      const last = localStorage.getItem(HERO_LAST_KEY);
+      if (last && ordered.length > 1 && candKey(ordered[0]) === last) {
+        const swapIdx = ordered.findIndex((c, i) => i > 0 && candKey(c) !== last);
+        if (swapIdx > 0) {
+          const [pick] = ordered.splice(swapIdx, 1);
+          ordered.unshift(pick);
+        }
+      }
+    } catch (_) {}
 
     heroState.cands = ordered;
     heroState.idx = 0;
