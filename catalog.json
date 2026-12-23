@@ -190,8 +190,19 @@
     "year": 2005,
     "tmdbType": "movie",
     "videoId": "",
-    "driveId": "11OOGT7Sc5yMpd_l_2U3IgXYJEyKG6ujr",
-    "tmdbId": 1895
+    "driveId": "1mPAXojU4U0z3ExvLOtali05akcTh8m2h",
+    "tmdbId": 1895,
+    "tmdbTitle": "Star Wars: Episódio III - A Vingança dos Sith",
+    "genres": [
+      "Aventura",
+      "Ação",
+      "Ficção científica"
+    ],
+    "overview": "As Guerras Clônicas estão em pleno andamento e Anakin Skywalker mantém um elo de lealdade com Palpatine, ao mesmo tempo em que luta para que seu casamento com Padmé Amidala não seja afetado por esta situação. Seduzido por promessas de poder, Anakin se aproxima cada vez mais de Darth Sidious até se tornar o temível Darth Vader. Juntos eles tramam um plano para aniquilar de uma vez por todas com os cavaleiros jedi.",
+    "voteAverage": 7.5,
+    "posterUrl": "https://image.tmdb.org/t/p/w500/nuF5yWtTJEEAd4Qa6cVkYz1XCST.jpg",
+    "backdropUrl": "https://image.tmdb.org/t/p/w1280/5vDuLrjJXFS9PTF7Q1xzobmYKR9.jpg",
+    "releaseYear": "2005"
   },
   {
     "id": "mov-tmdb-969681",
