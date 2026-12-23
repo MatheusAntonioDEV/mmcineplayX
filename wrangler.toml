@@ -1,0 +1,7 @@
+# language: TOML, file: wrangler.toml
+name = "mmcineplay-telegram"
+main = "worker.js"
+compatibility_date = "2025-01-01"
+
+[triggers]
+crons = ["*/10 * * * *"]
