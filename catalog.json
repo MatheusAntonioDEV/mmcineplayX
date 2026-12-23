@@ -3765,5 +3765,23 @@
     "posterUrl": "https://image.tmdb.org/t/p/w500/ybQSBSrINtjWsJQ6Ih8sva8HlEZ.jpg",
     "backdropUrl": "https://image.tmdb.org/t/p/w1280/1ntePsIqeklfmrQJqZPncCydsqY.jpg",
     "releaseYear": "2018"
+  },
+  {
+    "id": "mov-homem-aranha-atraves-do-aranhaverso-2023",
+    "type": "movie",
+    "title": "Homem-Aranha Através do Aranhaverso",
+    "series": "",
+    "season": 0,
+    "episode": 0,
+    "year": 2023,
+    "tmdbType": "movie",
+    "mediaUrl": "https://mm-cine-media.nagatrixstudios.workers.dev/Homem-Aranha%20Atrav%C3%A9s%20do%20Aranhaverso%20(2023)%20%5BDublado%5D.mp4",
+    "tmdbId": 569094,
+    "tmdbTitle": "Homem-Aranha: Através do Aranhaverso",
+    "overview": "Miles Morales retorna para o próximo capítulo da saga do Aranhaverso, uma aventura épica que transportará o Homem-Aranha em tempo integral e amigável do bairro do Brooklyn através do Multiverso para unir forças com Gwen Stacy e uma nova equipe de Homens-Aranha para enfrentar com um vilão mais poderoso do que qualquer coisa que eles já encontraram.",
+    "voteAverage": 8.342,
+    "posterUrl": "https://image.tmdb.org/t/p/w500/fBS6y0LYX4kU6pPSBYMdQy6SIHX.jpg",
+    "backdropUrl": "https://image.tmdb.org/t/p/w1280/kVd3a9YeLGkoeR50jGEXM6EqseS.jpg",
+    "releaseYear": "2023"
   }
 ]
