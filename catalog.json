@@ -33,7 +33,18 @@
     "tmdbType": "movie",
     "videoId": "",
     "driveId": "1-_hnWluTH6UtZXS9NA0ZnxtRNBq1ByPa",
-    "tmdbId": 1930
+    "tmdbId": 1930,
+    "tmdbTitle": "O Espetacular Homem-Aranha",
+    "genres": [
+      "Ação",
+      "Aventura",
+      "Ficção científica"
+    ],
+    "overview": "Peter Parker está tentando saber mais sobre sua origem. Ele encontra uma pasta que pertenceu ao seu pai e quer descobrir por que seus pais desapareceram. Sua busca o leva a Oscorp e ao dr. Curt Connors, que tem como alterego o letal Lagarto.",
+    "voteAverage": 6.769,
+    "posterUrl": "https://image.tmdb.org/t/p/w500/gxSsFBCFuDhVQMCuIDoZcmHOqlY.jpg",
+    "backdropUrl": "https://image.tmdb.org/t/p/w1280/sxskOU71CO8LaNX2LOtjYFUtKv7.jpg",
+    "releaseYear": "2012"
   },
   {
     "id": "mov-harry-potter-e-os-talismas-da-morte-parte-2-mxv5s923",
@@ -3237,16 +3248,15 @@
     ]
   },
   {
-    "id": "mov-tmdb-634649",
+    "id": "mov-homem-aranha-sem-volta-para-casa-2021",
     "type": "movie",
-    "title": "homem aranha sem volta",
+    "title": "Homem-Aranha Sem Volta Para Casa",
     "series": "",
     "season": 0,
     "episode": 0,
     "year": 2021,
     "tmdbType": "movie",
-    "videoId": "",
-    "driveId": "",
+    "mediaUrl": "https://mm-cine-media.nagatrixstudios.workers.dev/Homem-Aranha%20Sem%20Volta%20Para%20Casa%20(2021)%20%5BDublado%5D.mp4",
     "tmdbId": 634649,
     "tmdbTitle": "Homem-Aranha: Sem Volta Para Casa",
     "overview": "Peter Parker é desmascarado e não consegue mais separar sua vida normal dos grandes riscos de ser um super-herói. Quando ele pede ajuda ao Doutor Estranho, os riscos se tornam ainda mais perigosos, e o forçam a descobrir o que realmente significa ser o Homem-Aranha...",
@@ -3785,21 +3795,148 @@
     "releaseYear": "2023"
   },
   {
-    "id": "mov-homem-aranha-sem-volta-para-casa-2021",
+    "id": "mov-tmdb-225938",
     "type": "movie",
-    "title": "Homem-Aranha Sem Volta Para Casa",
+    "title": "Homem Aranha O Desafio do Dragão (1980) [Dublado].mp4",
     "series": "",
     "season": 0,
     "episode": 0,
-    "year": 2021,
+    "year": 1980,
     "tmdbType": "movie",
-    "mediaUrl": "https://mm-cine-media.nagatrixstudios.workers.dev/Homem-Aranha%20Sem%20Volta%20Para%20Casa%20(2021)%20%5BDublado%5D.mp4",
-    "tmdbId": 634649,
-    "tmdbTitle": "Homem-Aranha: Sem Volta Para Casa",
-    "overview": "Peter Parker é desmascarado e não consegue mais separar sua vida normal dos grandes riscos de ser um super-herói. Quando ele pede ajuda ao Doutor Estranho, os riscos se tornam ainda mais perigosos, e o forçam a descobrir o que realmente significa ser o Homem-Aranha...",
-    "voteAverage": 7.942,
-    "posterUrl": "https://image.tmdb.org/t/p/w500/fVzXp3NwovUlLe7fvoRynCmBPNc.jpg",
-    "backdropUrl": "https://image.tmdb.org/t/p/w1280/iQFcwSGbZXMkeyKrxbPnwnRo5fl.jpg",
-    "releaseYear": "2021"
+    "tmdbId": 225938,
+    "tmdbTitle": "Homem Aranha: O Desafio do Dragão",
+    "overview": "O Homem-Aranha vai à China para ajudar um oficial acusado de traição na Segunda Guerra Mundial. Dois episódios da série de TV \"Homem Aranha\" editados juntos e lançados como longa-metragem.",
+    "voteAverage": 5.5,
+    "posterUrl": "https://image.tmdb.org/t/p/w500/unLcpIVVNoiE9kLXhmnoCopRpIN.jpg",
+    "backdropUrl": "https://image.tmdb.org/t/p/w1280/tyyUgKhC07R8uEUaGIdVhS12eZH.jpg",
+    "releaseYear": "1980",
+    "genres": [
+      "Ação",
+      "Aventura",
+      "Crime",
+      "Fantasia",
+      "Cinema TV"
+    ]
+  },
+  {
+    "id": "mov-sem-titulo-mxzmfpbi",
+    "type": "movie",
+    "title": "",
+    "series": "",
+    "season": 0,
+    "episode": 0,
+    "year": 0,
+    "tmdbType": "movie",
+    "driveId": "1JgZto793FdMtVbxCAKAfbpY7jR-nw5iW"
+  },
+  {
+    "id": "mov-sem-titulo-mxzmfpzc",
+    "type": "movie",
+    "title": "",
+    "series": "",
+    "season": 0,
+    "episode": 0,
+    "year": 0,
+    "tmdbType": "movie",
+    "driveId": "1_BVa7wSiwjPcUHvUer45zRFB43ui_qkx"
+  },
+  {
+    "id": "mov-sem-titulo-mxzmfqur",
+    "type": "movie",
+    "title": "",
+    "series": "",
+    "season": 0,
+    "episode": 0,
+    "year": 0,
+    "tmdbType": "movie",
+    "driveId": "1PD7NBjhsfWESxjil1-0qy9h4jQwl9r9C"
+  },
+  {
+    "id": "mov-sem-titulo-mxzmfrj8",
+    "type": "movie",
+    "title": "",
+    "series": "",
+    "season": 0,
+    "episode": 0,
+    "year": 0,
+    "tmdbType": "movie",
+    "driveId": "1b87MTJoHbkyZiLeHonQqcNbmvb2YFBCl"
+  },
+  {
+    "id": "mov-tmdb-429617",
+    "type": "movie",
+    "title": "Homem-Aranha Longe de Casa (2019) [Dublado].mp4",
+    "series": "",
+    "season": 0,
+    "episode": 0,
+    "year": 2019,
+    "tmdbType": "movie",
+    "tmdbId": 429617,
+    "tmdbTitle": "Homem-Aranha: Longe de Casa",
+    "overview": "Peter Parker está em uma viagem de duas semanas pela Europa, ao lado de seus amigos de colégio, quando é surpreendido pela visita de Nick Fury. Convocado para mais uma missão heroica, ele precisa enfrentar vários vilões que surgem em cidades-símbolo do continente, como Londres, Paris e Veneza, e também a aparição do enigmático Mysterio.",
+    "voteAverage": 7.383,
+    "posterUrl": "https://image.tmdb.org/t/p/w500/tX0o4AdHpidgniTWwfzK0dNTKrc.jpg",
+    "backdropUrl": "https://image.tmdb.org/t/p/w1280/34jW8LvjRplM8Pv06cBFDpLlenR.jpg",
+    "releaseYear": "2019",
+    "genres": [
+      "Ação",
+      "Aventura",
+      "Ficção científica"
+    ]
+  },
+  {
+    "id": "mov-sem-titulo-mxzmfsed",
+    "type": "movie",
+    "title": "",
+    "series": "",
+    "season": 0,
+    "episode": 0,
+    "year": 0,
+    "tmdbType": "movie",
+    "driveId": "1fwJr9WAvcViR1Xl0Icm0Q2PuJzP5BXSy"
+  },
+  {
+    "id": "mov-sem-titulo-mxzmft6x",
+    "type": "movie",
+    "title": "",
+    "series": "",
+    "season": 0,
+    "episode": 0,
+    "year": 0,
+    "tmdbType": "movie",
+    "driveId": "1VJp7w5xdAqCgHk1zdS5TvTidTEAxbFHp"
+  },
+  {
+    "id": "mov-tmdb-102382",
+    "type": "movie",
+    "title": "O Espetacular Homem-Aranha 2 A Ameaça de Electro (2014) [Dublado].mp4",
+    "series": "",
+    "season": 0,
+    "episode": 0,
+    "year": 2014,
+    "tmdbType": "movie",
+    "tmdbId": 102382,
+    "tmdbTitle": "O Espetacular Homem-Aranha 2: A Ameaça de Electro",
+    "overview": "O jovem Peter Parker está fascinado com as habilidades que adquiriu como Homem-Aranha. Agora, ele precisa lidar com dois problemas: o retorno de um velho amigo, Harry Osborn, e a chegada de um vilão mais forte e poderoso, Electro.",
+    "voteAverage": 6.6,
+    "posterUrl": "https://image.tmdb.org/t/p/w500/cyMz4OfmNqpuQ02QQOQCbGxQjwK.jpg",
+    "backdropUrl": "https://image.tmdb.org/t/p/w1280/k0hlAzTryCYX1O1LyC6P8tAa8s0.jpg",
+    "releaseYear": "2014",
+    "genres": [
+      "Ação",
+      "Aventura",
+      "Ficção científica"
+    ]
+  },
+  {
+    "id": "mov-sem-titulo-mxzmfu0h",
+    "type": "movie",
+    "title": "",
+    "series": "",
+    "season": 0,
+    "episode": 0,
+    "year": 0,
+    "tmdbType": "movie",
+    "driveId": "12_7QtGUNLt4SC75ujyEUk8A8OzoU1NF3"
   }
 ]
