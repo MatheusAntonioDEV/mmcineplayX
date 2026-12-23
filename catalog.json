@@ -32,7 +32,7 @@
     "year": 2012,
     "tmdbType": "movie",
     "videoId": "",
-    "driveId": "1-_hnWluTH6UtZXS9NA0ZnxtRNBq1ByPa",
+    "driveId": "1VJp7w5xdAqCgHk1zdS5TvTidTEAxbFHp",
     "tmdbId": 1930,
     "tmdbTitle": "O Espetacular Homem-Aranha",
     "genres": [
@@ -3233,7 +3233,7 @@
     "year": 2017,
     "tmdbType": "movie",
     "videoId": "",
-    "driveId": "",
+    "driveId": "1b87MTJoHbkyZiLeHonQqcNbmvb2YFBCl",
     "tmdbId": 315635,
     "tmdbTitle": "Homem-Aranha: De Volta ao Lar",
     "overview": "Depois de atuar ao lado dos Vingadores, chegou a hora de Peter Parker voltar para casa e para a sua vida, já não mais tão normal.",
@@ -3304,7 +3304,7 @@
     "year": 2007,
     "tmdbType": "movie",
     "videoId": "",
-    "driveId": "",
+    "driveId": "1PD7NBjhsfWESxjil1-0qy9h4jQwl9r9C",
     "tmdbId": 559,
     "tmdbTitle": "Homem-Aranha 3",
     "overview": "O relacionamento entre Peter Parker e Mary Jane parece estar dando certo, mas outros problemas começam a surgir. A roupa de Homem-Aranha torna-se preta e acaba controlando Peter, que apesar de aumentar seus poderes, revela o lado obscuro de sua personalidade. Os vilões Venon e Homem-Areia tentam destruir o super-herói.",
@@ -3328,7 +3328,7 @@
     "year": 2004,
     "tmdbType": "movie",
     "videoId": "",
-    "driveId": "",
+    "driveId": "1_BVa7wSiwjPcUHvUer45zRFB43ui_qkx",
     "odyseeUrl": "",
     "tmdbId": 558,
     "tmdbTitle": "Homem-Aranha 2",
@@ -3795,6 +3795,121 @@
     "releaseYear": "2023"
   },
   {
+    "id": "mov-tmdb-22",
+    "type": "movie",
+    "title": "Piratas do Caribe: A Maldição do Pérola Negra (2003) [Dublado].mp4",
+    "series": "",
+    "season": 0,
+    "episode": 0,
+    "year": 2003,
+    "tmdbType": "movie",
+    "driveId": "1OZZHr44E2O224_cgiIX_ZxntsQIrq53D",
+    "tmdbId": 22,
+    "tmdbTitle": "Piratas do Caribe: A Maldição do Pérola Negra",
+    "overview": "O pirata Jack Sparrow tem seu navio saqueado e roubado pelo capitão Barbossa e sua tripulação. Com o navio de Sparrow, Barbossa invade a cidade de Port Royal, levando consigo Elizabeth Swann, filha do governador. Para recuperar sua embarcação, Sparrow recebe a ajuda de Will Turner, um grande amigo de Elizabeth. Eles desbravam os mares em direção à misteriosa Ilha da Morte, tentando impedir que os piratas-esqueleto derramem o sangue de Elizabeth para desfazer a maldição que os assola.",
+    "voteAverage": 7.839,
+    "posterUrl": "https://image.tmdb.org/t/p/w500/qlwCuP4QC79QV5pjOI08Z7KAYxP.jpg",
+    "backdropUrl": "https://image.tmdb.org/t/p/w1280/uRNgkJSkNBFbbn9fPsEjDIy8Sh3.jpg",
+    "releaseYear": "2003",
+    "genres": [
+      "Aventura",
+      "Fantasia",
+      "Ação"
+    ]
+  },
+  {
+    "id": "mov-tmdb-166426",
+    "type": "movie",
+    "title": "Piratas do Caribe: A Vingança de Salazar (2017) [Dublado].mp4",
+    "series": "",
+    "season": 0,
+    "episode": 0,
+    "year": 2017,
+    "tmdbType": "movie",
+    "driveId": "1Q1PHiD7JLhjzHgkU4TBlPYNJKkeUci1C",
+    "tmdbId": 166426,
+    "tmdbTitle": "Piratas do Caribe: A Vingança de Salazar",
+    "overview": "O Capitão Jack, que anda passando por uma onda de azar, sente os ventos da má sorte soprando com muita força quando os marinheiros fantasmas assassinos, liderados pelo aterrorizante Capitão Salazar, escapam do triângulo do diabo decididos a matar todos os piratas em seu caminho, especialmente Jack.",
+    "voteAverage": 6.665,
+    "posterUrl": "https://image.tmdb.org/t/p/w500/1bXv1lIkXE1TXYsyd6HHQr4dfw4.jpg",
+    "backdropUrl": "https://image.tmdb.org/t/p/w1280/7C921eWK06n12c1miRXnYoEu5Yv.jpg",
+    "releaseYear": "2017",
+    "genres": [
+      "Aventura",
+      "Ação",
+      "Fantasia"
+    ]
+  },
+  {
+    "id": "mov-tmdb-1865",
+    "type": "movie",
+    "title": "Piratas do Caribe: Navegando em Águas Misteriosas (2011) [Dublado].mp4",
+    "series": "",
+    "season": 0,
+    "episode": 0,
+    "year": 2011,
+    "tmdbType": "movie",
+    "driveId": "1SsObkLqtd0jM8HEwOsjY1vKO_-S1sv5O",
+    "tmdbId": 1865,
+    "tmdbTitle": "Piratas do Caribe: Navegando em Águas Misteriosas",
+    "overview": "O passado do capitão Jack Sparrow volta a alcançá-lo quando ele cruza com Angelica, uma bonita pirata que Jack, um dia, amou e depois abandonou. Ela, então, o força a acompanhá-la ao navio Vingança da Rainha Ana, do famoso Barba Negra. Junto com uma tripulação de zumbis, o trio parte em busca da lendária Fonte da Juventude. Mas o rival de Jack, Barbossa, também cobiça a fonte, assim como um navio espanhol.",
+    "voteAverage": 6.576,
+    "posterUrl": "https://image.tmdb.org/t/p/w500/blt7kBXEk1HgJjCTusaUMQ7BCTY.jpg",
+    "backdropUrl": "https://image.tmdb.org/t/p/w1280/uzIGtyS6bbnJzGsPL93WCF1FWm8.jpg",
+    "releaseYear": "2011",
+    "genres": [
+      "Aventura",
+      "Ação",
+      "Fantasia"
+    ]
+  },
+  {
+    "id": "mov-tmdb-285",
+    "type": "movie",
+    "title": "Piratas do Caribe: No Fim do Mundo (2007) [Dublado].mp4",
+    "series": "",
+    "season": 0,
+    "episode": 0,
+    "year": 2007,
+    "tmdbType": "movie",
+    "driveId": "1cAWj5uxqsaZ1nuMzELMss3Z96exZqOYO",
+    "tmdbId": 285,
+    "tmdbTitle": "Piratas do Caribe: No Fim do Mundo",
+    "overview": "Will Turner e Elizabeth Swann unem forças com o Capitão Barbossa para libertarem Jack Sparrow da prisão de Davy Jones. Enquanto isso, a tripulação do barco fantasma O Holandês Voador causa estragos nos Sete Mares. Os amigos devem navegar através de águas perigosas para enfrentarem o pirata chinês São Feng e, finalmente, eles devem escolher em que lado ficar na batalha, pois a vida do pirata está em jogo.",
+    "voteAverage": 7.28,
+    "posterUrl": "https://image.tmdb.org/t/p/w500/j15lZasREutscon6e61LSSNJoN7.jpg",
+    "backdropUrl": "https://image.tmdb.org/t/p/w1280/1jHxkVXMI5s3vRiyiZooUy1shB5.jpg",
+    "releaseYear": "2007",
+    "genres": [
+      "Aventura",
+      "Fantasia",
+      "Ação"
+    ]
+  },
+  {
+    "id": "mov-tmdb-58",
+    "type": "movie",
+    "title": "Piratas do Caribe: O Baú da Morte (2006) [Dublado].mp4",
+    "series": "",
+    "season": 0,
+    "episode": 0,
+    "year": 2006,
+    "tmdbType": "movie",
+    "driveId": "1cu9DqSkQpd2C-Xunf_-iuG6EjD82Suvt",
+    "tmdbId": 58,
+    "tmdbTitle": "Piratas do Caribe: O Baú da Morte",
+    "overview": "Will e Elizabeth estão prestes a se casar quando o lendário pirata Davy Jones, comandante do invencível navio assombrado O Holandês Voador, aparece para cobrar uma dívida do capitão Jack Sparrow, amigo do casal. A única chance de Sparrow se livrar de uma maldição de Jones é encontrando o baú da morte.",
+    "voteAverage": 7.394,
+    "posterUrl": "https://image.tmdb.org/t/p/w500/yvD1G41HwHgj8afCjmfGbyRmBBR.jpg",
+    "backdropUrl": "https://image.tmdb.org/t/p/w1280/vr6n6ZFUZvedvIlhfYcbCWcaKyW.jpg",
+    "releaseYear": "2006",
+    "genres": [
+      "Aventura",
+      "Fantasia",
+      "Ação"
+    ]
+  },
+  {
     "id": "mov-tmdb-225938",
     "type": "movie",
     "title": "Homem Aranha O Desafio do Dragão (1980) [Dublado].mp4",
@@ -3803,6 +3918,7 @@
     "episode": 0,
     "year": 1980,
     "tmdbType": "movie",
+    "driveId": "1JgZto793FdMtVbxCAKAfbpY7jR-nw5iW",
     "tmdbId": 225938,
     "tmdbTitle": "Homem Aranha: O Desafio do Dragão",
     "overview": "O Homem-Aranha vai à China para ajudar um oficial acusado de traição na Segunda Guerra Mundial. Dois episódios da série de TV \"Homem Aranha\" editados juntos e lançados como longa-metragem.",
@@ -3819,50 +3935,6 @@
     ]
   },
   {
-    "id": "mov-sem-titulo-mxzmfpbi",
-    "type": "movie",
-    "title": "",
-    "series": "",
-    "season": 0,
-    "episode": 0,
-    "year": 0,
-    "tmdbType": "movie",
-    "driveId": "1JgZto793FdMtVbxCAKAfbpY7jR-nw5iW"
-  },
-  {
-    "id": "mov-sem-titulo-mxzmfpzc",
-    "type": "movie",
-    "title": "",
-    "series": "",
-    "season": 0,
-    "episode": 0,
-    "year": 0,
-    "tmdbType": "movie",
-    "driveId": "1_BVa7wSiwjPcUHvUer45zRFB43ui_qkx"
-  },
-  {
-    "id": "mov-sem-titulo-mxzmfqur",
-    "type": "movie",
-    "title": "",
-    "series": "",
-    "season": 0,
-    "episode": 0,
-    "year": 0,
-    "tmdbType": "movie",
-    "driveId": "1PD7NBjhsfWESxjil1-0qy9h4jQwl9r9C"
-  },
-  {
-    "id": "mov-sem-titulo-mxzmfrj8",
-    "type": "movie",
-    "title": "",
-    "series": "",
-    "season": 0,
-    "episode": 0,
-    "year": 0,
-    "tmdbType": "movie",
-    "driveId": "1b87MTJoHbkyZiLeHonQqcNbmvb2YFBCl"
-  },
-  {
     "id": "mov-tmdb-429617",
     "type": "movie",
     "title": "Homem-Aranha Longe de Casa (2019) [Dublado].mp4",
@@ -3871,10 +3943,11 @@
     "episode": 0,
     "year": 2019,
     "tmdbType": "movie",
+    "driveId": "1fwJr9WAvcViR1Xl0Icm0Q2PuJzP5BXSy",
     "tmdbId": 429617,
     "tmdbTitle": "Homem-Aranha: Longe de Casa",
     "overview": "Peter Parker está em uma viagem de duas semanas pela Europa, ao lado de seus amigos de colégio, quando é surpreendido pela visita de Nick Fury. Convocado para mais uma missão heroica, ele precisa enfrentar vários vilões que surgem em cidades-símbolo do continente, como Londres, Paris e Veneza, e também a aparição do enigmático Mysterio.",
-    "voteAverage": 7.383,
+    "voteAverage": 7.4,
     "posterUrl": "https://image.tmdb.org/t/p/w500/tX0o4AdHpidgniTWwfzK0dNTKrc.jpg",
     "backdropUrl": "https://image.tmdb.org/t/p/w1280/34jW8LvjRplM8Pv06cBFDpLlenR.jpg",
     "releaseYear": "2019",
@@ -3885,28 +3958,6 @@
     ]
   },
   {
-    "id": "mov-sem-titulo-mxzmfsed",
-    "type": "movie",
-    "title": "",
-    "series": "",
-    "season": 0,
-    "episode": 0,
-    "year": 0,
-    "tmdbType": "movie",
-    "driveId": "1fwJr9WAvcViR1Xl0Icm0Q2PuJzP5BXSy"
-  },
-  {
-    "id": "mov-sem-titulo-mxzmft6x",
-    "type": "movie",
-    "title": "",
-    "series": "",
-    "season": 0,
-    "episode": 0,
-    "year": 0,
-    "tmdbType": "movie",
-    "driveId": "1VJp7w5xdAqCgHk1zdS5TvTidTEAxbFHp"
-  },
-  {
     "id": "mov-tmdb-102382",
     "type": "movie",
     "title": "O Espetacular Homem-Aranha 2 A Ameaça de Electro (2014) [Dublado].mp4",
@@ -3915,6 +3966,7 @@
     "episode": 0,
     "year": 2014,
     "tmdbType": "movie",
+    "driveId": "12_7QtGUNLt4SC75ujyEUk8A8OzoU1NF3",
     "tmdbId": 102382,
     "tmdbTitle": "O Espetacular Homem-Aranha 2: A Ameaça de Electro",
     "overview": "O jovem Peter Parker está fascinado com as habilidades que adquiriu como Homem-Aranha. Agora, ele precisa lidar com dois problemas: o retorno de um velho amigo, Harry Osborn, e a chegada de um vilão mais forte e poderoso, Electro.",
@@ -3927,16 +3979,5 @@
       "Aventura",
       "Ficção científica"
     ]
-  },
-  {
-    "id": "mov-sem-titulo-mxzmfu0h",
-    "type": "movie",
-    "title": "",
-    "series": "",
-    "season": 0,
-    "episode": 0,
-    "year": 0,
-    "tmdbType": "movie",
-    "driveId": "12_7QtGUNLt4SC75ujyEUk8A8OzoU1NF3"
   }
 ]
