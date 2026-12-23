@@ -813,6 +813,9 @@
     'https://invidious.privacyredirect.com'
   ];
 
+  // >>> Telegram: troque SEU-SUBDOMINIO pela URL real do Worker
+  const TELEGRAM_STREAM_BASE = 'https://mmcineplay-telegram.nagatrixstudios.workers.dev/stream';
+
   const PREVIEW = 14;
   const HERO_DURATION = 10000;
 
@@ -1229,6 +1232,12 @@
     if (typeof fixed.series === 'string') fixed.series = fixed.series.replace(/<[^>]+>/g, '').trim();
     if (typeof fixed.overview === 'string') fixed.overview = fixed.overview.replace(/<[^>]+>/g, '').trim();
 
+    if (ep && ep.telegram && typeof ep.telegram === 'object') {
+      const ch = String(ep.telegram.channel || '').trim();
+      const mid = parseInt(ep.telegram.messageId, 10) || 0;
+      if (ch && mid) fixed.telegram = { channel: ch, messageId: mid };
+    }
+
     return fixed;
   }
 
@@ -1237,6 +1246,7 @@
     if (!ep) return '';
     if (ep.type === 'movie') {
       if (ep.tmdbId) return `movie:tmdb:${ep.tmdbId}`;
+      if (ep.telegram && ep.telegram.channel) return `telegram:${ep.telegram.channel}:${ep.telegram.messageId}`;
       return `movie:${normText(ep.title)}:${ep.year || ''}`;
     }
     const seriesPart = ep.tmdbId ? `tmdb:${ep.tmdbId}` : normText(ep.series || ep.title);
@@ -1244,7 +1254,7 @@
   }
   function mergeCatalogItem(base, incoming) {
     const out = { ...base };
-    ['tmdbId','tmdbType','tmdbTitle','overview','voteAverage','posterUrl','backdropUrl','releaseYear','mediaUrl','videoId','driveId','odyseeUrl','title','series','year','season','episode'].forEach(k => {
+    ['tmdbId','tmdbType','tmdbTitle','overview','voteAverage','posterUrl','backdropUrl','releaseYear','mediaUrl','videoId','driveId','odyseeUrl','title','series','year','season','episode','telegram'].forEach(k => {
       if (!out[k] && incoming[k]) out[k] = incoming[k];
     });
     if ((!out.genres || !out.genres.length) && Array.isArray(incoming.genres) && incoming.genres.length) {
@@ -1268,8 +1278,19 @@
   function hasYoutube(ep) { return !!(ep.videoId && ep.videoId.length > 5); }
   function hasDrive(ep) { return !!(ep.driveId && ep.driveId.length > 5); }
   function hasOdysee(ep) { return !!(ep.odyseeUrl && ep.odyseeUrl.length > 5); }
+  function hasTelegram(ep) { return !!(ep && ep.telegram && ep.telegram.channel && ep.telegram.messageId); }
+  function telegramStreamUrl(ep) {
+    if (!hasTelegram(ep)) return '';
+    return `${TELEGRAM_STREAM_BASE}/${encodeURIComponent(ep.telegram.channel)}/${encodeURIComponent(ep.telegram.messageId)}`;
+  }
+  function resolvePlaybackUrl(ep) {
+    const tg = telegramStreamUrl(ep);
+    if (tg) return tg;
+    if (hasMedia(ep)) return ep.mediaUrl;
+    return '';
+  }
   function sourceCount(ep) {
-    if (hasMedia(ep)) return 1;
+    if (hasMedia(ep) || hasTelegram(ep)) return 1;
     return (hasYoutube(ep) ? 1 : 0) + (hasDrive(ep) ? 1 : 0) + (hasOdysee(ep) ? 1 : 0);
   }
 
@@ -1288,6 +1309,10 @@
   function driveDownloadLabel(ep) {
     const base = ep.title || ep.series || 'arquivo';
     return `${base}.mp4`;
+  }
+  function telegramPostUrl(ep) {
+    if (!hasTelegram(ep)) return '';
+    return `https://t.me/${encodeURIComponent(ep.telegram.channel)}/${encodeURIComponent(ep.telegram.messageId)}`;
   }
 
   // ---------- Odysee ----------
@@ -1887,7 +1912,7 @@
         const id = el.getAttribute('data-id');
         const found = catalog.find((e) => e.id === id);
         if (!found) return;
-        if (hasYoutube(found) && !hasMedia(found) && !hasDrive(found) && !hasOdysee(found)) openStream(found);
+        if (hasYoutube(found) && !hasMedia(found) && !hasDrive(found) && !hasOdysee(found) && !hasTelegram(found)) openStream(found);
         else openCinema(found);
       });
     });
@@ -2145,6 +2170,7 @@
     if (!hasMedia(ep)) {
       if (hasDrive(ep)) parts.push(`<button class="btn btn-ghost" data-hero="download-drive">${downloadIcon()} Baixar arquivo</button>`);
       else if (hasYoutube(ep)) parts.push(`<a class="btn btn-ghost" href="${youtubeWatch(ep)}" target="_blank" rel="noopener">${downloadIcon()} Abrir no YouTube</a>`);
+      else if (hasTelegram(ep)) parts.push(`<a class="btn btn-ghost" href="${telegramPostUrl(ep)}" target="_blank" rel="noopener">Abrir no Telegram</a>`);
     }
     const favKey = 'm:' + ep.id;
     const favActive = !!readFavorites()[favKey];
@@ -2169,6 +2195,7 @@
         meta: [g.year, `${seasons} temporada${seasons > 1 ? 's' : ''}`].filter(Boolean),
         sources: [
           g.episodes.some(hasMedia) ? 'Direto' : '',
+          g.episodes.some(hasTelegram) ? 'Telegram' : '',
           g.episodes.some(hasYoutube) ? 'YouTube' : '',
           g.episodes.some(hasDrive) ? 'Google Drive' : '',
           g.episodes.some(hasOdysee) ? 'Odysee' : ''
@@ -2185,6 +2212,7 @@
         meta: [ep.releaseYear || ep.year].filter(Boolean),
         sources: [
           hasMedia(ep) ? 'Direto' : '',
+          hasTelegram(ep) ? 'Telegram' : '',
           hasYoutube(ep) ? 'YouTube' : '',
           hasDrive(ep) ? 'Google Drive' : '',
           hasOdysee(ep) ? 'Odysee' : ''
@@ -2357,7 +2385,7 @@
 
   // ---------- Rótulos de botão ----------
   function playLabels(ep) {
-    if (hasMedia(ep)) {
+    if (hasMedia(ep) || hasTelegram(ep)) {
       return [{ key: 'media', text: 'Reproduzir', primary: true, icon: playIcon() }];
     }
     const n = sourceCount(ep);
@@ -2372,6 +2400,7 @@
   function sourceBadges(ep) {
     if (hasMedia(ep)) return '<span class="badge media">Direto</span>';
     const b = [];
+    if (hasTelegram(ep)) b.push('<span class="badge media">Telegram</span>');
     if (hasYoutube(ep)) b.push('<span class="badge youtube">YouTube</span>');
     if (hasDrive(ep)) b.push('<span class="badge drive">Drive</span>');
     if (hasOdysee(ep)) b.push('<span class="badge odysee">Odysee</span>');
@@ -2407,6 +2436,7 @@
     const hasDr = g.episodes.some(hasDrive);
     const hasOd = g.episodes.some(hasOdysee);
     const hasMd = g.episodes.some(hasMedia);
+    const hasTg = g.episodes.some(hasTelegram);
     const hasAny = g.hasAnySource;
     const posterUrl = g.posterUrl || fallbackThumb(g.episodes[0]) || '';
     const title = g.tmdbTitle || g.series;
@@ -2429,6 +2459,7 @@
           <div class="card-name">
             <span class="badge series">Série</span>
             ${hasMd ? '<span class="badge media">Direto</span>' : ''}
+            ${hasTg ? '<span class="badge media">Telegram</span>' : ''}
             ${hasYt ? '<span class="badge youtube">YouTube</span>' : ''}
             ${hasDr ? '<span class="badge drive">Drive</span>' : ''}
             ${hasOd ? '<span class="badge odysee">Odysee</span>' : ''}
@@ -2531,7 +2562,7 @@
   }
 
   function playEpisode(ep, opts) {
-    if (hasMedia(ep)) { openMedia(ep, opts); return; }
+    if (hasMedia(ep) || hasTelegram(ep)) { openMedia(ep, opts); return; }
     if (hasYoutube(ep)) { openStream(ep, opts); return; }
     if (hasOdysee(ep)) { openOdysee(ep, opts); return; }
     if (hasDrive(ep)) { openCinema(ep); return; }
@@ -2562,12 +2593,12 @@
     v.setAttribute('x-webkit-airplay', 'allow');
     v.setAttribute('webkit-playsinline', '');
     v.setAttribute('tabindex', '0');
-    v.src = ep.mediaUrl;
+    v.src = resolvePlaybackUrl(ep);
     v.style.width = '100%'; v.style.height = '100%'; v.style.display = 'block'; v.style.background = '#000';
     v.addEventListener('error', () => {
       const label = document.getElementById('streamLabel');
       if (label) label.textContent = 'Falha ao carregar o vídeo direto';
-      host.innerHTML = `<div class="stream-loading" style="position:relative;width:100%;height:100%;"><span>Não foi possível carregar o vídeo direto.<br>Verifique a URL no catálogo (mediaUrl).</span></div>`;
+      host.innerHTML = `<div class="stream-loading" style="position:relative;width:100%;height:100%;"><span>Não foi possível carregar o vídeo.<br>Verifique a fonte (mediaUrl ou Telegram).</span></div>`;
     });
     v.addEventListener('ended', () => {
       if (ep.type === 'series' && opts && opts.returnToSeries) {
@@ -2766,6 +2797,8 @@
     badges.push(ep.type === 'movie' ? '<span class="badge movie">Filme</span>' : '<span class="badge series">Série</span>');
     if (hasMedia(ep)) {
       badges.push('<span class="badge media">Direto</span>');
+    } else if (hasTelegram(ep)) {
+      badges.push('<span class="badge media">Telegram</span>');
     } else {
       if (hasYoutube(ep)) badges.push('<span class="badge youtube">YouTube</span>');
       if (hasDrive(ep)) badges.push('<span class="badge drive">Drive</span>');
@@ -2792,6 +2825,8 @@
 
     if (hasMedia(ep)) {
       actions.push(`<a class="btn btn-ghost" href="${escHtml(ep.mediaUrl)}" target="_blank" rel="noopener" download>${downloadIcon()} Baixar arquivo</a>`);
+    } else if (hasTelegram(ep)) {
+      actions.push(`<a class="btn btn-ghost" href="${telegramPostUrl(ep)}" target="_blank" rel="noopener">Abrir no Telegram</a>`);
     } else {
       const rawOdy = extractOdyseeRaw(ep);
       if (hasOdysee(ep) && isOdyseeDirectUrl(rawOdy)) {
@@ -2809,8 +2844,8 @@
     actions.push(favPanelButtonHtml('m:' + ep.id));
     actions.push(`<button class="btn btn-ghost" id="trailerBtn" style="display:none">${playIcon()} Trailer</button>`);
 
-    const note = hasMedia(ep)
-      ? '<div class="cinema-note">Reprodução direta via servidor de mídia.</div>'
+    const note = (hasMedia(ep) || hasTelegram(ep))
+      ? `<div class="cinema-note">${hasTelegram(ep) ? 'Reprodução via Telegram (servidor intermediário).' : 'Reprodução direta via servidor de mídia.'}</div>`
       : (sourceCount(ep) === 0
           ? '<div class="cinema-note warn">Conteúdo ainda não disponível.</div>'
           : (hasDrive(ep) ? `<div class="cinema-note">A reprodução via Drive abre em uma nova aba — no celular, espelhe a tela para a TV.</div>` : ''));
@@ -2840,10 +2875,12 @@
     const backdrop = g.backdropUrl || wideThumb(g.episodes[0]) || '';
     const badges = ['<span class="badge series">Série</span>'];
     const anyMedia = g.episodes.some(hasMedia);
+    const anyTg = g.episodes.some(hasTelegram);
     const anyYt = g.episodes.some(hasYoutube);
     const anyDr = g.episodes.some(hasDrive);
     const anyOd = g.episodes.some(hasOdysee);
     if (anyMedia) badges.push('<span class="badge media">Direto</span>');
+    if (anyTg) badges.push('<span class="badge media">Telegram</span>');
     if (anyYt) badges.push('<span class="badge youtube">YouTube</span>');
     if (anyDr) badges.push('<span class="badge drive">Drive</span>');
     if (anyOd) badges.push('<span class="badge odysee">Odysee</span>');
@@ -2880,9 +2917,10 @@
       if (isWatched) acts.push('<span class="ep-check" title="Assistido">✓</span>');
       if (total === 0) {
         acts.push('<span class="badge unavailable">Indisponível</span>');
-      } else if (hasMedia(ep)) {
+      } else if (hasMedia(ep) || hasTelegram(ep)) {
         acts.push(`<button class="ep-btn md" data-ep-id="${ep.id}" data-ep-action="media">${playIcon()} Reproduzir</button>`);
-        acts.push(`<a class="ep-btn dl" href="${escHtml(ep.mediaUrl)}" target="_blank" rel="noopener">${downloadIcon()} Baixar</a>`);
+        if (hasMedia(ep)) acts.push(`<a class="ep-btn dl" href="${escHtml(ep.mediaUrl)}" target="_blank" rel="noopener">${downloadIcon()} Baixar</a>`);
+        else acts.push(`<a class="ep-btn dl" href="${telegramPostUrl(ep)}" target="_blank" rel="noopener">Abrir</a>`);
       } else {
         if (hasYoutube(ep)) {
           const label = total > 1 ? 'Reproduzir via YouTube' : 'Reproduzir';
@@ -2919,9 +2957,10 @@
     if (eps.length === 0) {
       if (lone && sourceCount(lone) > 0) {
         const acts = [];
-        if (hasMedia(lone)) {
+        if (hasMedia(lone) || hasTelegram(lone)) {
           acts.push(`<button class="ep-btn md" data-lone-action="media">${playIcon()} Reproduzir</button>`);
-          acts.push(`<a class="ep-btn dl" href="${escHtml(lone.mediaUrl)}" target="_blank" rel="noopener">${downloadIcon()} Baixar</a>`);
+          if (hasMedia(lone)) acts.push(`<a class="ep-btn dl" href="${escHtml(lone.mediaUrl)}" target="_blank" rel="noopener">${downloadIcon()} Baixar</a>`);
+          else acts.push(`<a class="ep-btn dl" href="${telegramPostUrl(lone)}" target="_blank" rel="noopener">Abrir</a>`);
         } else {
           const total = sourceCount(lone);
           if (hasYoutube(lone)) acts.push(`<button class="ep-btn yt" data-lone-action="yt">${playIcon()} ${total > 1 ? 'Reproduzir via YouTube' : 'Reproduzir'}</button>`);
