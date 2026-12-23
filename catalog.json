@@ -3783,5 +3783,23 @@
     "posterUrl": "https://image.tmdb.org/t/p/w500/fBS6y0LYX4kU6pPSBYMdQy6SIHX.jpg",
     "backdropUrl": "https://image.tmdb.org/t/p/w1280/kVd3a9YeLGkoeR50jGEXM6EqseS.jpg",
     "releaseYear": "2023"
+  },
+  {
+    "id": "mov-homem-aranha-sem-volta-para-casa-2021",
+    "type": "movie",
+    "title": "Homem-Aranha Sem Volta Para Casa",
+    "series": "",
+    "season": 0,
+    "episode": 0,
+    "year": 2021,
+    "tmdbType": "movie",
+    "mediaUrl": "https://mm-cine-media.nagatrixstudios.workers.dev/Homem-Aranha%20Sem%20Volta%20Para%20Casa%20(2021)%20%5BDublado%5D.mp4",
+    "tmdbId": 634649,
+    "tmdbTitle": "Homem-Aranha: Sem Volta Para Casa",
+    "overview": "Peter Parker é desmascarado e não consegue mais separar sua vida normal dos grandes riscos de ser um super-herói. Quando ele pede ajuda ao Doutor Estranho, os riscos se tornam ainda mais perigosos, e o forçam a descobrir o que realmente significa ser o Homem-Aranha...",
+    "voteAverage": 7.942,
+    "posterUrl": "https://image.tmdb.org/t/p/w500/fVzXp3NwovUlLe7fvoRynCmBPNc.jpg",
+    "backdropUrl": "https://image.tmdb.org/t/p/w1280/iQFcwSGbZXMkeyKrxbPnwnRo5fl.jpg",
+    "releaseYear": "2021"
   }
 ]
