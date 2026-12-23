@@ -3746,5 +3746,23 @@
       "Ação",
       "Ficção científica"
     ]
+  },
+  {
+    "id": "mov-homem-aranha-no-aranhaverso-2018",
+    "type": "movie",
+    "title": "Homem-Aranha No Aranhaverso",
+    "series": "",
+    "season": 0,
+    "episode": 0,
+    "year": 2018,
+    "tmdbType": "movie",
+    "mediaUrl": "https://mm-cine-media.nagatrixstudios.workers.dev/Homem-Aranha%20No%20Aranhaverso%20(2018)%20%5BDublado%5D.mp4",
+    "tmdbId": 324857,
+    "tmdbTitle": "Homem-Aranha: No Aranhaverso",
+    "overview": "Miles Morales é um jovem negro do Brooklyn que se tornou o Homem-Aranha inspirado no legado de Peter Parker, já falecido. Entretanto, ao visitar o túmulo de seu ídolo em uma noite chuvosa, ele é surpreendido com a presença do próprio Peter, vestindo o traje do herói aracnídeo sob um sobretudo. A surpresa fica ainda maior quando Miles descobre que ele veio de uma dimensão paralela, assim como outras variações do Homem-Aranha.",
+    "voteAverage": 8.404,
+    "posterUrl": "https://image.tmdb.org/t/p/w500/ybQSBSrINtjWsJQ6Ih8sva8HlEZ.jpg",
+    "backdropUrl": "https://image.tmdb.org/t/p/w1280/1ntePsIqeklfmrQJqZPncCydsqY.jpg",
+    "releaseYear": "2018"
   }
 ]
