@@ -3529,17 +3529,17 @@
     ]
   },
   {
-    "id": "mov-tmdb-116776",
+    "id": "mov-tmdb-26802",
     "type": "movie",
-    "title": "dragon ball uma aventura",
+    "title": "Dragon Ball Uma Aventura M�stica [ ]",
     "series": "",
     "season": 0,
     "episode": 0,
     "year": 1988,
     "tmdbType": "movie",
-    "videoId": "",
-    "driveId": "",
+    "mediaUrl": "https://mmcineplay-telegram.nagatrixstudios.workers.dev/hls/26802/master.m3u8",
     "tmdbId": 116776,
+    "featured": false,
     "tmdbTitle": "Dragon Ball: Uma Aventura Mística",
     "overview": "Goku e Kuririn estão treinando para um Torneio de Artes Marciais que acontecerá no país Mifan. O Imperador de Mifan, Chaos, está tentando encontrar sua perdida “Lan Lan”. O ministro, Mestre Tsuru, faz Pilaf e sua gangue construírem um Radar do Dragão Global, o pegam dele e está a usando para encontrar as Esferas do Dragão. Ministro Tsuru e o General Tao Pai Pai dizem que usarão o desejo de Shenlong para localizar Lan Lan, mas na verdade estão planejando, com a ajuda de Tenshinhan, matar Chaos e dominar o país. Tenente Blue diz que o único lugar que eles não procuraram por ela foi no quarto do Ministro Tsuru, e portanto ela está lá, mas Blue é morto por Tao Pai Pai. Bora e Upa têm a última Esfera do Dragão e a levam para Mifan para usá-la para pedir ao Exército Mifan que saiam da Terra Sagrada de Karin.",
     "voteAverage": 6.7,
@@ -3978,16 +3978,5 @@
     "year": 2015,
     "tmdbType": "movie",
     "mediaUrl": "https://mmcineplay-telegram.nagatrixstudios.workers.dev/hls/67091/master.m3u8"
-  },
-  {
-    "id": "mov-tmdb-26802",
-    "type": "movie",
-    "title": "Dragon Ball Uma Aventura M�stica [ ]",
-    "series": "",
-    "season": 0,
-    "episode": 0,
-    "year": 1988,
-    "tmdbType": "movie",
-    "mediaUrl": "https://mmcineplay-telegram.nagatrixstudios.workers.dev/hls/26802/master.m3u8"
   }
 ]
