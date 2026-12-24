@@ -3481,30 +3481,6 @@
     ]
   },
   {
-    "id": "mov-tmdb-303857",
-    "type": "movie",
-    "title": "dragon ball z renascimento",
-    "series": "",
-    "season": 0,
-    "episode": 0,
-    "year": 2015,
-    "tmdbType": "movie",
-    "videoId": "",
-    "driveId": "",
-    "tmdbId": 303857,
-    "tmdbTitle": "Dragon Ball Z: O Renascimento de Freeza",
-    "overview": "Sorbet e Tagoma, dois remanescentes do exército de Freeza, chegam à Terra em busca das Esferas do Dragão. A ideia é reuní-las para ressuscitar seu antigo líder que foi vencido após uma batalha contra Goku. O plano é bem-sucedido e, com isso, Freeza retorna disposto a se vingar. Para tanto, ele se prepara durante meses, de forma que possa reencontrar Goku no auge do seu poder.",
-    "voteAverage": 6.91,
-    "posterUrl": "https://image.tmdb.org/t/p/w500/oth0VBziwe25mDzkJ6XzwmUCCDC.jpg",
-    "backdropUrl": "https://image.tmdb.org/t/p/w1280/usrUizny0dLNJTrrJSxsvu5V0z0.jpg",
-    "releaseYear": "2015",
-    "genres": [
-      "Ação",
-      "Animação",
-      "Ficção científica"
-    ]
-  },
-  {
     "id": "mov-tmdb-126963",
     "type": "movie",
     "title": "dragon ball z batalha dos deuses",
