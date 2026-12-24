@@ -3991,19 +3991,5 @@
       "Aventura",
       "Ficção científica"
     ]
-  },
-  {
-    "id": "tg-mmcineplay-2",
-    "type": "movie",
-    "title": "Telegram mmcineplay/2",
-    "series": "",
-    "season": 0,
-    "episode": 0,
-    "year": 0,
-    "tmdbType": "movie",
-    "telegram": {
-      "channel": "mmcineplay",
-      "messageId": 2
-    }
   }
 ]
