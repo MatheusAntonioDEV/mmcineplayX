@@ -2519,5 +2519,16 @@
         "year":  1996,
         "tmdbType":  "movie",
         "mediaUrl":  "https://mmcineplay-telegram.nagatrixstudios.workers.dev/hls/86758/master.m3u8"
+    },
+    {
+        "id":  "mov-tmdb-51186",
+        "type":  "movie",
+        "title":  "Dragon Ball Z A Árvore do Poder",
+        "series":  "",
+        "season":  0,
+        "episode":  0,
+        "year":  1990,
+        "tmdbType":  "movie",
+        "mediaUrl":  "https://mmcineplay-telegram.nagatrixstudios.workers.dev/hls/51186/master.m3u8"
     }
 ]
