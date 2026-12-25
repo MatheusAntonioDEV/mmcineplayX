@@ -19,8 +19,10 @@
     "season": 0,
     "episode": 0,
     "year": 2026,
-    "driveId": "1QOugnSUiN-lNfhMSb18s1HjxHj42ia5_",
-    "tmdbType": "movie"
+    "tmdbType": "movie",
+    "featured": false,
+    "mediaUrl": "https://stream.mux.com/meOF39LFEXifHHH5Tc022MbHbNPYLvjyfqNjv8kLZ6Bs.m3u8",
+    "driveId": "1QOugnSUiN-lNfhMSb18s1HjxHj42ia5_"
   },
   {
     "id": "mov-o-espetacular-homem-aranha-mxv3zkq2",
