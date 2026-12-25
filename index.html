@@ -1538,6 +1538,17 @@ function bloggerPartsOf(ep) {
     return null;
   }
 
+  function isGenericEpisodeTitle(value) {
+    return /^\s*(?:epis[oó]dio|episode|ep\.?|e)\s*\d+\s*$/i.test(String(value || ''));
+  }
+  function seriesMetadataTitle(item) {
+    const candidate = String(item.tmdbTitle || '').trim();
+    const episodeTitle = String(item.title || '').trim();
+    if (candidate && !isGenericEpisodeTitle(candidate) &&
+        (!(Number(item.episode) > 0) || candidate !== episodeTitle || candidate === item.series)) return candidate;
+    return String(item.series || '').trim() || (Number(item.episode) > 0 ? '' : episodeTitle);
+  }
+
   async function fetchTmdb(item) {
     if (!TMDB_API_KEY) return null;
     const hasGenres = Array.isArray(item.genres) && item.genres.length > 0;
@@ -1602,7 +1613,7 @@ function bloggerPartsOf(ep) {
         ...item,
         genres: baseGenres,
         tmdbFound: !!item.tmdbTitle,
-        tmdbTitle: item.tmdbTitle || item.title || '',
+        tmdbTitle: item.type === 'series' ? seriesMetadataTitle(item) : (item.tmdbTitle || item.title || ''),
         overview: item.overview || '',
         voteAverage: Number(item.voteAverage) || 0,
         posterUrl: item.posterUrl || '',
@@ -1611,7 +1622,7 @@ function bloggerPartsOf(ep) {
       };
     }
     const tmdbGenres = (tmdb.genres || []).map(g => g.name).filter(Boolean);
-    const title = tmdb.title || tmdb.name || item.tmdbTitle || item.title || '';
+    const title = item.type === 'series' ? (tmdb.name || tmdb.title || seriesMetadataTitle(item)) : (tmdb.title || tmdb.name || item.tmdbTitle || item.title || '');
     const date = tmdb.release_date || tmdb.first_air_date || '';
     const releaseYear = date ? date.slice(0, 4) : (item.releaseYear || (item.year ? String(item.year) : ''));
     return {
@@ -1656,7 +1667,7 @@ function bloggerPartsOf(ep) {
   async function fetchSeasonStills(tvId, season) {
     if (!tvId) return null;
     const cache = readCache();
-    const ck = `season:${tvId}:${season}`;
+    const ck = `season-meta-v2:${tvId}:${season}`;
     const hit = cache[ck];
     if (hit && Date.now() - hit.ts < TMDB_CACHE_TTL) return hit.data || null;
     try {
@@ -1665,7 +1676,10 @@ function bloggerPartsOf(ep) {
       const j = await r.json();
       const map = {};
       (j.episodes || []).forEach(e => {
-        if (e.still_path) map[e.episode_number] = `${TMDB_IMG}w300${e.still_path}`;
+        map[e.episode_number] = {
+          still: e.still_path ? `${TMDB_IMG}w300${e.still_path}` : '',
+          name: String(e.name || '').trim()
+        };
       });
       cache[ck] = { ts: Date.now(), data: map };
       writeCache(cache);
@@ -1737,10 +1751,10 @@ function bloggerPartsOf(ep) {
       if (!map.has(key)) {
         map.set(key, {
           key,
-          series: ep.series || ep.tmdbTitle || ep.title,
+          series: ep.series || seriesMetadataTitle(ep) || 'Série',
           year: ep.releaseYear || ep.year || '',
           tmdbId: ep.tmdbId || null,
-          tmdbTitle: ep.tmdbTitle || '',
+          tmdbTitle: seriesMetadataTitle(ep),
           overview: ep.overview || '',
           voteAverage: ep.voteAverage || 0,
           posterUrl: ep.posterUrl || '',
@@ -1755,7 +1769,8 @@ function bloggerPartsOf(ep) {
       if (!g.backdropUrl && ep.backdropUrl) g.backdropUrl = ep.backdropUrl;
       if (!g.overview && ep.overview) g.overview = ep.overview;
       if (!g.voteAverage && ep.voteAverage) g.voteAverage = ep.voteAverage;
-      if (!g.tmdbTitle && ep.tmdbTitle) g.tmdbTitle = ep.tmdbTitle;
+      const seriesTitle = seriesMetadataTitle(ep);
+      if (seriesTitle && (!g.tmdbTitle || (g.tmdbTitle === g.series && seriesTitle !== ep.series))) g.tmdbTitle = seriesTitle;
       if (!g.year && (ep.releaseYear || ep.year)) g.year = ep.releaseYear || ep.year;
       if ((!g.genres || !g.genres.length) && Array.isArray(ep.genres) && ep.genres.length) g.genres = ep.genres.slice();
     });
@@ -3244,9 +3259,17 @@ function bloggerPartsOf(ep) {
     if (!panel || panel.getAttribute('data-gkey') !== g.key || panel.getAttribute('data-season') !== String(season)) return;
     overlayInner.querySelectorAll('.ep-thumb[data-ep-num]').forEach(el => {
       const n = parseInt(el.getAttribute('data-ep-num'), 10);
-      const url = map[n];
-      if (url && !el.querySelector('img')) {
-        el.innerHTML = `<img src="${url}" alt="" loading="lazy" />`;
+      const meta = map[n];
+      if (!meta) return;
+      if (meta.still && !el.querySelector('img')) {
+        const img = document.createElement('img');
+        img.src = meta.still; img.alt = ''; img.loading = 'lazy';
+        el.appendChild(img);
+      }
+      const title = el.closest('.episode-row')?.querySelector('.episode-title');
+      if (title && meta.name && (!title.textContent.trim() || isGenericEpisodeTitle(title.textContent))) {
+        title.textContent = meta.name;
+        title.title = meta.name;
       }
     });
   }
