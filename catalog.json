@@ -2497,5 +2497,16 @@
         "year":  1995,
         "tmdbType":  "movie",
         "mediaUrl":  "https://mmcineplay-telegram.nagatrixstudios.workers.dev/hls/94198/master.m3u8"
+    },
+    {
+        "id":  "mov-tmdb-77545",
+        "type":  "movie",
+        "title":  "Dragon Ball Z Uma Vingança Para Freeza",
+        "series":  "",
+        "season":  0,
+        "episode":  0,
+        "year":  1991,
+        "tmdbType":  "movie",
+        "mediaUrl":  "https://mmcineplay-telegram.nagatrixstudios.workers.dev/hls/77545/master.m3u8"
     }
 ]
