@@ -394,6 +394,13 @@
   .cinema-actions .btn { padding: 11px 20px; font-size: 14px; }
   .cinema-note { font-size: 11px; color: var(--text-dim); margin-top: 4px; }
   .cinema-note.warn { color: var(--amber); font-size: 12px; font-weight: 700; }
+  .badge.blogger { background:rgba(255,113,40,.15); color:#ffac75; border:1px solid #a64d27; }
+  .blogger-layout { width:100%; height:100%; display:flex; flex-direction:column; background:#000; }
+  .blogger-host { flex:1; min-height:0; }
+  .blogger-host iframe { width:100%; height:100%; display:block; border:0; background:#000; }
+  .blogger-toolbar { flex-shrink:0; display:flex; gap:8px; align-items:center; flex-wrap:wrap; padding:8px; background:#101a28; font-size:12px; max-height:48%; overflow:auto; }
+  .blogger-toolbar button,.blogger-toolbar select,.blogger-toolbar a { padding:6px 9px; background:#233243; color:#fff; border:1px solid #40516a; border-radius:6px; text-decoration:none; cursor:pointer; font:inherit; }
+  .blogger-toolbar button:disabled { opacity:.4; cursor:default; }
   .stream-note {
     position: absolute; left: 20px; bottom: 14px;
     background: rgba(7,11,18,0.85); backdrop-filter: blur(6px);
@@ -1217,6 +1224,36 @@
     return m ? m[1].replace(/&amp;/g, '&').replace(/&quot;/g, '"') : '';
   }
 
+
+function bloggerUrl(raw) {
+  const s = String(raw || '').trim().replace(/&amp;/gi, '&');
+  const m = s.match(/src\s*=\s*["']([^"']+)["']/i);
+  try {
+    const u = new URL(m ? m[1] : s);
+    if (u.protocol !== 'https:' || u.username || u.password || u.port ||
+        !['www.blogger.com','blogger.com'].includes(u.hostname) ||
+        u.pathname !== '/video.g' || !u.searchParams.get('token')) return '';
+    return u.href;
+  } catch (_) { return ''; }
+}
+function mergeBloggerParts(...lists) {
+  const map = new Map();
+  for (const list of lists) {
+    if (!Array.isArray(list)) continue;
+    list.forEach((entry, idx) => {
+      const part = Number(typeof entry === 'string' ? idx + 1 : entry?.part);
+      const url = bloggerUrl(typeof entry === 'string' ? entry : entry?.url);
+      if (Number.isSafeInteger(part) && part > 0 && url) map.set(part, {part, url});
+    });
+  }
+  return [...map.values()].sort((a,b) => a.part-b.part);
+}
+function bloggerPartsOf(ep) {
+  return mergeBloggerParts(ep?.bloggerParts);
+}
+
+  function hasBlogger(ep) { return bloggerPartsOf(ep).length > 0; }
+
   function normalizeCatalogItem(ep) {
     const fixed = { ...ep };
 
@@ -1241,6 +1278,11 @@
       if (ch && mid) fixed.telegram = { channel: ch, messageId: mid };
     }
 
+    const legacyBlog = bloggerUrl(fixed.mediaUrl) || bloggerUrl(fixed.odyseeUrl);
+    if (bloggerUrl(fixed.mediaUrl)) delete fixed.mediaUrl;
+    if (bloggerUrl(fixed.odyseeUrl)) delete fixed.odyseeUrl;
+    const parts = mergeBloggerParts(legacyBlog ? [{part:1,url:legacyBlog}] : [], fixed.bloggerParts);
+    if (parts.length) fixed.bloggerParts = parts;
     return fixed;
   }
 
@@ -1263,6 +1305,8 @@
     if ((!out.genres || !out.genres.length) && Array.isArray(incoming.genres) && incoming.genres.length) {
       out.genres = incoming.genres.slice();
     }
+    const blog = mergeBloggerParts(incoming.bloggerParts, out.bloggerParts);
+    if (blog.length) out.bloggerParts = blog;
     return out;
   }
   function dedupeCatalogItems(list) {
@@ -1299,8 +1343,8 @@
     return '';
   }
   function sourceCount(ep) {
-    if (hasMedia(ep) || hasTelegram(ep)) return 1;
-    return (hasYoutube(ep) ? 1 : 0) + (hasDrive(ep) ? 1 : 0) + (hasOdysee(ep) ? 1 : 0);
+    if (hasMedia(ep) || hasTelegram(ep)) return 1 + Number(hasBlogger(ep));
+    return (hasYoutube(ep) ? 1 : 0) + (hasDrive(ep) ? 1 : 0) + (hasOdysee(ep) ? 1 : 0) + Number(hasBlogger(ep));
   }
 
   function youtubeEmbed(ep) {
@@ -1921,7 +1965,7 @@
         const id = el.getAttribute('data-id');
         const found = catalog.find((e) => e.id === id);
         if (!found) return;
-        if (hasYoutube(found) && !hasMedia(found) && !hasDrive(found) && !hasOdysee(found) && !hasTelegram(found)) openStream(found);
+        if (hasYoutube(found) && !hasMedia(found) && !hasDrive(found) && !hasOdysee(found) && !hasTelegram(found) && !hasBlogger(found)) openStream(found);
         else openCinema(found);
       });
     });
@@ -2207,7 +2251,7 @@
           g.episodes.some(hasTelegram) ? 'Telegram' : '',
           g.episodes.some(hasYoutube) ? 'YouTube' : '',
           g.episodes.some(hasDrive) ? 'Google Drive' : '',
-          g.episodes.some(hasOdysee) ? 'Odysee' : ''
+          g.episodes.some(hasOdysee) ? 'Odysee' : '', g.episodes.some(hasBlogger) ? 'Blogger' : ''
         ].filter(Boolean),
         score: Number(g.voteAverage) || Number(rep.voteAverage) || 0,
         overview: g.overview || rep.overview || '',
@@ -2224,7 +2268,7 @@
           hasTelegram(ep) ? 'Telegram' : '',
           hasYoutube(ep) ? 'YouTube' : '',
           hasDrive(ep) ? 'Google Drive' : '',
-          hasOdysee(ep) ? 'Odysee' : ''
+          hasOdysee(ep) ? 'Odysee' : '', hasBlogger(ep) ? 'Blogger' : ''
         ].filter(Boolean),
         score: Number(ep.voteAverage) || 0,
         overview: ep.overview || '',
@@ -2259,6 +2303,7 @@
         if (act === 'play-media') openMedia(ep);
         if (act === 'play-youtube') openStream(ep);
         if (act === 'play-drive') openCinema(ep);
+        if (act === 'play-blogger') openBlogger(ep);
         if (act === 'play-odysee') openOdysee(ep);
         if (act === 'download-drive') requestDriveDownload(driveDownload(ep), driveDownloadLabel(ep));
       });
@@ -2395,23 +2440,27 @@
   // ---------- Rótulos de botão ----------
   function playLabels(ep) {
     if (hasMedia(ep) || hasTelegram(ep)) {
-      return [{ key: 'media', text: 'Reproduzir', primary: true, icon: playIcon() }];
+      const result = [{ key: 'media', text: 'Reproduzir', primary: true, icon: playIcon() }];
+      if (hasBlogger(ep)) result.push({key:'blogger',text:'Reproduzir via Blogger',primary:false,icon:playIcon()});
+      return result;
     }
     const n = sourceCount(ep);
     const labels = [];
     if (hasYoutube(ep)) labels.push({ key: 'youtube', text: n > 1 ? 'Reproduzir via YouTube' : 'Reproduzir', primary: true, icon: playIcon() });
     if (hasDrive(ep)) labels.push({ key: 'drive', text: n > 1 ? 'Reproduzir via Drive' : 'Reproduzir', primary: !hasYoutube(ep) && !hasOdysee(ep), icon: playIcon() });
     if (hasOdysee(ep)) labels.push({ key: 'odysee', text: n > 1 ? 'Reproduzir via Odysee' : 'Reproduzir', primary: !hasYoutube(ep) && !hasDrive(ep), icon: playIcon() });
+    if (hasBlogger(ep)) labels.push({key:"blogger",text:n > 1 ? "Reproduzir via Blogger" : "Reproduzir",primary:labels.length===0,icon:playIcon()});
     return labels;
   }
 
   // ---------- Cards ----------
   function sourceBadges(ep) {
-    if (hasMedia(ep)) return '<span class="badge media">Direto</span>';
+    if (hasMedia(ep)) return '<span class="badge media">Direto</span>' + (hasBlogger(ep) ? '<span class="badge blogger">Blogger</span>' : '');
     const b = [];
     if (hasTelegram(ep)) b.push('<span class="badge media">Telegram</span>');
     if (hasYoutube(ep)) b.push('<span class="badge youtube">YouTube</span>');
     if (hasDrive(ep)) b.push('<span class="badge drive">Drive</span>');
+    if (hasBlogger(ep)) b.push('<span class="badge blogger">Blogger</span>');
     if (hasOdysee(ep)) b.push('<span class="badge odysee">Odysee</span>');
     if (sourceCount(ep) === 0) b.push('<span class="badge unavailable">Indisponível</span>');
     return b.join('');
@@ -2472,6 +2521,7 @@
             ${hasYt ? '<span class="badge youtube">YouTube</span>' : ''}
             ${hasDr ? '<span class="badge drive">Drive</span>' : ''}
             ${hasOd ? '<span class="badge odysee">Odysee</span>' : ''}
+            ${g.episodes.some(hasBlogger) ? '<span class="badge blogger">Blogger</span>' : ''}
             ${hasAny ? '' : '<span class="badge unavailable">Indisponível</span>'}
             ${escHtml(title)}
           </div>
@@ -2637,10 +2687,65 @@
 
   function playEpisode(ep, opts) {
     if (hasMedia(ep) || hasTelegram(ep)) { openMedia(ep, opts); return; }
+    if (hasBlogger(ep)) { openBlogger(ep, opts); return; }
     if (hasYoutube(ep)) { openStream(ep, opts); return; }
     if (hasOdysee(ep)) { openOdysee(ep, opts); return; }
     if (hasDrive(ep)) { openCinema(ep); return; }
     openCinema(ep);
+  }
+
+  function openBlogger(ep, opts) {
+    const parts = bloggerPartsOf(ep);
+    if (!parts.length) return;
+    stopActiveVideo();
+    if (!overlay.classList.contains('open')) lastFocusedBeforeOverlay = document.activeElement;
+    if (ep.type === 'movie') recordRecent({kind:'movie',id:ep.id});
+    else {
+      const group = seriesKey(ep);
+      recordRecent({kind:'series',key:group,season:ep.season || 1,episode:ep.episode || 0});
+      markWatched(group, ep);
+    }
+    overlayInner.innerHTML = `<div class="blogger-layout">
+      <div class="blogger-host" id="bloggerHost"></div>
+      <div class="blogger-toolbar">
+        <span id="bloggerLabel">Blogger</span>
+        <select id="bloggerPart" aria-label="Parte do vídeo">${parts.map((p,n)=>`<option value="${n}">Parte ${p.part}</option>`).join('')}</select>
+        <button id="bloggerPrev" type="button">Anterior</button>
+        <button id="bloggerNext" type="button">Próxima parte</button>
+        <a id="bloggerExternal" target="_blank" rel="noopener noreferrer">Abrir no Blogger</a>
+        <button id="bloggerBack" type="button">${ep.type === 'movie' ? 'Voltar ao filme' : 'Voltar à série'}</button>
+      </div></div>`;
+    const host = document.getElementById('bloggerHost');
+    const select = document.getElementById('bloggerPart');
+    const prev = document.getElementById('bloggerPrev');
+    const next = document.getElementById('bloggerNext');
+    const external = document.getElementById('bloggerExternal');
+    const setPart = n => {
+      if (n < 0 || n >= parts.length) return;
+      const part = parts[n];
+      const iframe = document.createElement('iframe');
+      iframe.src = part.url;
+      iframe.title = 'Blogger — Parte ' + part.part;
+      iframe.allow = 'autoplay; fullscreen; encrypted-media; picture-in-picture';
+      iframe.allowFullscreen = true;
+      host.replaceChildren(iframe);
+      select.value = String(n);
+      prev.disabled = n === 0;
+      next.disabled = n === parts.length - 1;
+      external.href = part.url;
+      document.getElementById('bloggerLabel').textContent = 'Blogger · ' + (n+1) + '/' + parts.length;
+    };
+    select.addEventListener('change', () => setPart(Number(select.value)));
+    prev.addEventListener('click', () => setPart(Number(select.value)-1));
+    next.addEventListener('click', () => setPart(Number(select.value)+1));
+    document.getElementById('bloggerBack').addEventListener('click', () => {
+      if (ep.type === 'movie') openCinema(ep);
+      else openSeries(opts?.returnToSeries || seriesKey(ep),ep.season);
+    });
+    setPart(0);
+    prepareOverlayOpen();
+    requestOverlayFullscreen();
+    focusOverlayPrimary();
   }
 
   function openMedia(ep, opts) {
@@ -2929,6 +3034,7 @@
       if (hasOdysee(ep)) badges.push('<span class="badge odysee">Odysee</span>');
       if (sourceCount(ep) === 0) badges.push('<span class="badge unavailable">Indisponível</span>');
     }
+    if (hasBlogger(ep)) badges.push('<span class="badge blogger">Blogger</span>');
     if (Array.isArray(ep.genres)) ep.genres.slice(0, 2).forEach(g => badges.push(`<span class="badge genre">${escHtml(g)}</span>`));
 
     const meta = [];
@@ -2944,6 +3050,7 @@
       if (b.key === 'media') actions.push(`<button class="btn ${cls}" data-action="play-media">${b.icon} ${b.text}</button>`);
       else if (b.key === 'youtube') actions.push(`<button class="btn ${cls}" data-action="play-youtube">${b.icon} ${b.text}</button>`);
       else if (b.key === 'drive') actions.push(`<a class="btn ${cls}" href="${driveView(ep)}" target="_blank" rel="noopener" data-action="play-drive">${b.icon} ${b.text}</a>`);
+      else if (b.key === 'blogger') actions.push(`<button class="btn ${cls}" data-action="play-blogger">${b.icon} ${b.text}</button>`);
       else if (b.key === 'odysee') actions.push(`<button class="btn ${cls}" data-action="play-odysee">${b.icon} ${b.text}</button>`);
     });
 
@@ -3010,6 +3117,7 @@
     if (anyTg) badges.push('<span class="badge media">Telegram</span>');
     if (anyYt) badges.push('<span class="badge youtube">YouTube</span>');
     if (anyDr) badges.push('<span class="badge drive">Drive</span>');
+    if (g.episodes.some(hasBlogger)) badges.push('<span class="badge blogger">Blogger</span>');
     if (anyOd) badges.push('<span class="badge odysee">Odysee</span>');
     if (!g.hasAnySource) badges.push('<span class="badge unavailable">Indisponível</span>');
     if (Array.isArray(g.genres)) g.genres.slice(0, 2).forEach(x => badges.push(`<span class="badge genre">${escHtml(x)}</span>`));
@@ -3066,6 +3174,7 @@
           }
         }
       }
+      if (hasBlogger(ep)) acts.push(`<button class="ep-btn od" data-ep-id="${ep.id}" data-ep-action="blogger">${playIcon()} Blogger (${bloggerPartsOf(ep).length})</button>`);
       const epTitleRaw = ep.title || `Episódio ${ep.episode}`;
       const epTitle = escHtml(epTitleRaw);
       const delay = Math.min(i * 22, 300);
@@ -3094,6 +3203,7 @@
           if (hasDrive(lone)) acts.push(`<a class="ep-btn dr" href="${driveView(lone)}" target="_blank" rel="noopener">${playIcon()} ${total > 1 ? 'Reproduzir via Drive' : 'Reproduzir'}</a>`);
           if (hasOdysee(lone)) acts.push(`<button class="ep-btn od" data-lone-action="odysee">${playIcon()} ${total > 1 ? 'Reproduzir via Odysee' : 'Reproduzir'}</button>`);
         }
+        if (hasBlogger(lone)) acts.push(`<button class="ep-btn od" data-lone-action="blogger">${playIcon()} Blogger</button>`);
         emptyMsg = `<div class="episode-row"><span class="episode-num">—</span><span class="episode-title">Arquivo único da série</span><div class="episode-actions">${acts.join('')}</div></div>`;
       } else {
         emptyMsg = '<div class="stream-loading" style="position:relative;width:100%;height:100%;border:1px solid var(--line);border-radius:10px;"><span>Nenhum episódio cadastrado ainda.</span></div>';
@@ -3152,6 +3262,7 @@
     overlayInner.innerHTML = buildCinemaPanel(ep);
     overlayInner.querySelectorAll('[data-action="play-media"]').forEach((btn) => btn.addEventListener('click', () => openMedia(ep)));
     overlayInner.querySelectorAll('[data-action="play-youtube"]').forEach((btn) => btn.addEventListener('click', () => openStream(ep)));
+    overlayInner.querySelectorAll('[data-action="play-blogger"]').forEach(btn => btn.addEventListener('click', () => openBlogger(ep)));
     overlayInner.querySelectorAll('[data-action="play-odysee"]').forEach((btn) => btn.addEventListener('click', () => openOdysee(ep)));
     overlayInner.querySelectorAll('[data-action="play-drive"]').forEach((a) => a.addEventListener('click', () => {
       recordRecent({ kind: 'movie', id: ep.id });
@@ -3221,6 +3332,12 @@
         if (ep) requestDriveDownload(driveDownload(ep), driveDownloadLabel(ep));
       });
     });
+    overlayInner.querySelectorAll('[data-ep-action="blogger"]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const ep = g.episodes.find(e => e.id === btn.getAttribute('data-ep-id'));
+        if (ep) openBlogger(ep, {returnToSeries:groupKey});
+      });
+    });
     overlayInner.querySelectorAll('[data-ep-action="odysee"]').forEach(btn => {
       btn.addEventListener('click', () => {
         const ep = g.episodes.find(e => e.id === btn.getAttribute('data-ep-id'));
@@ -3241,6 +3358,7 @@
     overlayInner.querySelectorAll('[data-lone-action="yt"]').forEach(btn => {
       btn.addEventListener('click', () => { if (lone) openStream(lone, { returnToSeries: groupKey }); });
     });
+    overlayInner.querySelectorAll('[data-lone-action="blogger"]').forEach(btn => btn.addEventListener('click', () => { if (lone) openBlogger(lone, {returnToSeries:groupKey}); }));
     overlayInner.querySelectorAll('[data-lone-action="odysee"]').forEach(btn => {
       btn.addEventListener('click', () => { if (lone) openOdysee(lone, { returnToSeries: groupKey }); });
     });
