@@ -2508,5 +2508,16 @@
         "year":  1991,
         "tmdbType":  "movie",
         "mediaUrl":  "https://mmcineplay-telegram.nagatrixstudios.workers.dev/hls/77545/master.m3u8"
+    },
+    {
+        "id":  "mov-tmdb-86758",
+        "type":  "movie",
+        "title":  "Dragon Ball Em Busca do Poder",
+        "series":  "",
+        "season":  0,
+        "episode":  0,
+        "year":  1996,
+        "tmdbType":  "movie",
+        "mediaUrl":  "https://mmcineplay-telegram.nagatrixstudios.workers.dev/hls/86758/master.m3u8"
     }
 ]
