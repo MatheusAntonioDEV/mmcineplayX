@@ -2585,5 +2585,16 @@
         "year":  1990,
         "tmdbType":  "movie",
         "mediaUrl":  "https://mmcineplay-telegram.nagatrixstudios.workers.dev/hls/95939/master.m3u8"
+    },
+    {
+        "id":  "mov-tmdb-2674",
+        "type":  "movie",
+        "title":  "Dragon Ball Z O Retorno de Cooler",
+        "series":  "",
+        "season":  0,
+        "episode":  0,
+        "year":  1992,
+        "tmdbType":  "movie",
+        "mediaUrl":  "https://mmcineplay-telegram.nagatrixstudios.workers.dev/hls/2674/master.m3u8"
     }
 ]
