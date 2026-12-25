@@ -2607,5 +2607,16 @@
         "year":  1994,
         "tmdbType":  "movie",
         "mediaUrl":  "https://mmcineplay-telegram.nagatrixstudios.workers.dev/hls/38026/master.m3u8"
+    },
+    {
+        "id":  "mov-tmdb-96991",
+        "type":  "movie",
+        "title":  "Dragon Ball Z O Retorno do Guerreiro Lendário",
+        "series":  "",
+        "season":  0,
+        "episode":  0,
+        "year":  1994,
+        "tmdbType":  "movie",
+        "mediaUrl":  "https://mmcineplay-telegram.nagatrixstudios.workers.dev/hls/96991/master.m3u8"
     }
 ]
