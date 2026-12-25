@@ -2574,5 +2574,16 @@
         "year":  1991,
         "tmdbType":  "movie",
         "mediaUrl":  "https://mmcineplay-telegram.nagatrixstudios.workers.dev/hls/68848/master.m3u8"
+    },
+    {
+        "id":  "mov-tmdb-95939",
+        "type":  "movie",
+        "title":  "Dragon Ball Z O Homem Mais Forte do Mundo",
+        "series":  "",
+        "season":  0,
+        "episode":  0,
+        "year":  1990,
+        "tmdbType":  "movie",
+        "mediaUrl":  "https://mmcineplay-telegram.nagatrixstudios.workers.dev/hls/95939/master.m3u8"
     }
 ]
