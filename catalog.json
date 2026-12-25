@@ -2530,5 +2530,16 @@
         "year":  1990,
         "tmdbType":  "movie",
         "mediaUrl":  "https://mmcineplay-telegram.nagatrixstudios.workers.dev/hls/51186/master.m3u8"
+    },
+    {
+        "id":  "mov-tmdb-9530",
+        "type":  "movie",
+        "title":  "Dragon Ball Z Bardock, O Pai de Goku",
+        "series":  "",
+        "season":  0,
+        "episode":  0,
+        "year":  1990,
+        "tmdbType":  "movie",
+        "mediaUrl":  "https://mmcineplay-telegram.nagatrixstudios.workers.dev/hls/9530/master.m3u8"
     }
 ]
