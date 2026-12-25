@@ -2673,27 +2673,5 @@
     "year": 1995,
     "tmdbType": "movie",
     "mediaUrl": "https://mmcineplay-telegram.nagatrixstudios.workers.dev/hls/78173/master.m3u8"
-  },
-  {
-    "id": "ep-full-metal-alchemist-s01-e001",
-    "type": "series",
-    "title": "Episódio 1",
-    "series": "Full metal alchemist",
-    "season": 1,
-    "episode": 1,
-    "year": 2003,
-    "tmdbType": "tv",
-    "genres": [
-      "Animação",
-      "Action & Adventure",
-      "Sci-Fi & Fantasy"
-    ],
-    "mediaUrl": "https://mixdrop.st/e/k00zok68a39mzdd",
-    "tmdbId": 37863,
-    "posterUrl": "https://image.tmdb.org/t/p/w500/hdTArWU0WEuaqXULBE4GzbhyqhI.jpg",
-    "backdropUrl": "https://image.tmdb.org/t/p/w1280/baQdSpsFReJUxUiQb7CnQYwbqqG.jpg",
-    "overview": "Quando dois jovens irmãos ignoram as leis da alquimia na tentativa de ressuscitar a mãe, algo dá errado: Edward perde um braço e uma perna, e Alphonse tem a alma presa a uma armadura. Agora, os irmãos buscam desesperadamente a Pedra Filosofal. O lendário artefato é a última esperança de restaurar o que foi perdido — ou pode se tornar sua ruína.",
-    "voteAverage": 8.2,
-    "releaseYear": "2003"
   }
 ]
