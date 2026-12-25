@@ -398,9 +398,54 @@
   .blogger-layout { width:100%; height:100%; display:flex; flex-direction:column; background:#000; }
   .blogger-host { flex:1; min-height:0; }
   .blogger-host iframe { width:100%; height:100%; display:block; border:0; background:#000; }
-  .blogger-toolbar { flex-shrink:0; display:flex; gap:8px; align-items:center; flex-wrap:wrap; padding:8px; background:#101a28; font-size:12px; max-height:48%; overflow:auto; }
-  .blogger-toolbar button,.blogger-toolbar select,.blogger-toolbar a { padding:6px 9px; background:#233243; color:#fff; border:1px solid #40516a; border-radius:6px; text-decoration:none; cursor:pointer; font:inherit; }
-  .blogger-toolbar button:disabled { opacity:.4; cursor:default; }
+  .blogger-toolbar {
+    flex-shrink:0; display:flex; align-items:center; flex-wrap:wrap; gap:12px;
+    padding:14px 18px; background:#101a28; border-top:1px solid #34455a;
+    color:#f4f8ff; font-size:14px; max-height:48%; overflow:auto;
+  }
+  .blogger-status { display:flex; flex-direction:column; gap:5px; flex:0 0 auto; min-width:112px; }
+  .blogger-status strong { font-size:16px; font-weight:800; white-space:nowrap; }
+  .blogger-toolbar button,.blogger-toolbar select,.blogger-toolbar a {
+    display:inline-flex; align-items:center; justify-content:center; gap:8px;
+    min-height:44px; padding:10px 14px; border-radius:9px; background:#233243;
+    color:#f4f8ff; border:1px solid #4a6079; cursor:pointer; font:inherit;
+    font-weight:650; text-decoration:none; white-space:nowrap;
+  }
+  .blogger-toolbar [hidden] { display:none !important; }
+  .blogger-toolbar select { min-height:36px; padding:5px 10px; font-size:13px; cursor:pointer; }
+  .blogger-navigation { display:flex; gap:10px; flex:1 1 350px; min-width:0; }
+  .blogger-navigation button { flex:1 1 0; min-width:0; min-height:54px; font-size:16px; font-weight:800; padding:12px 12px; }
+  .blogger-navigation .blogger-next {
+    background:var(--cyan); border-color:var(--cyan); color:#07111d;
+    box-shadow:0 3px 16px rgba(0,217,224,.2);
+  }
+  .blogger-navigation .blogger-next:hover:not(:disabled) { background:#39edf0; }
+  .blogger-navigation .blogger-prev:hover:not(:disabled) { background:#34485c; }
+  .blogger-navigation button:disabled { color:#8493a4; background:#1a2635; border-color:#334153; box-shadow:none; cursor:default; }
+  .blogger-navigation button span { font-size:21px; line-height:1; }
+  .blogger-tools { display:flex; align-items:center; gap:8px; margin-left:auto; }
+  .blogger-tools button,.blogger-tools a { background:transparent; color:#c6d3e3; font-size:13px; }
+  .blogger-tools button:hover,.blogger-tools a:hover { background:#263649; color:white; }
+  .blogger-toolbar button:focus-visible,.blogger-toolbar a:focus-visible,.blogger-toolbar select:focus-visible,.ep-btn.blog-play:focus-visible { outline:3px solid #fff; outline-offset:2px; }
+  body.tv-mode .blogger-navigation button { font-size:19px; min-height:62px; }
+  body.tv-mode .blogger-status strong { font-size:19px; }
+  body.tv-mode .blogger-tools button,body.tv-mode .blogger-tools a { font-size:15px; }
+  @media (max-width:720px) {
+    .blogger-toolbar { padding:10px; gap:8px; }
+    .blogger-status { flex:1 1 auto; flex-direction:row; align-items:center; gap:8px; }
+    .blogger-status strong { font-size:14px; }
+    .blogger-toolbar select { min-height:38px; font-size:13px; max-width:120px; }
+    .blogger-navigation { order:3; flex:1 0 100%; gap:8px; }
+    .blogger-navigation button { min-height:50px; font-size:14px; padding:9px 6px; gap:5px; }
+    .blogger-tools { gap:6px; }
+    .blogger-tools button,.blogger-tools a { min-height:38px; padding:7px 9px; font-size:12px; }
+  }
+  @media (max-width:420px) {
+    .blogger-status { flex:1 0 100%; justify-content:space-between; }
+    .blogger-tools { width:100%; justify-content:flex-end; }
+    .blogger-navigation { order:2; }
+    .blogger-tools { order:3; }
+  }
   .stream-note {
     position: absolute; left: 20px; bottom: 14px;
     background: rgba(7,11,18,0.85); backdrop-filter: blur(6px);
@@ -486,6 +531,20 @@
   .ep-btn.md:hover { background: rgba(0,217,224,0.2); }
   .ep-btn.dl { border-color: rgba(0,217,224,0.45); color: var(--cyan); }
   .ep-btn.dl:hover { background: rgba(0,217,224,0.15); }
+  .ep-btn.blog-play {
+    background:var(--cyan); color:#070b12; border-color:var(--cyan);
+    min-height:42px; min-width:132px; padding:10px 18px; font-size:14px;
+    font-weight:800; justify-content:center; gap:8px; border-radius:8px;
+    box-shadow:0 3px 12px rgba(0,217,224,.16);
+  }
+  .ep-btn.blog-play svg { width:18px; height:18px; }
+  .ep-btn.blog-play:hover { background:#39edf0; }
+  body.tv-mode .ep-btn.blog-play { min-height:50px; min-width:160px; font-size:17px; padding:10px 20px; }
+  @media (max-width:720px) {
+    .ep-btn.blog-play { min-width:0; min-height:44px; padding:9px 12px; font-size:13px; }
+    .episode-row:has(.blog-play):has(.ep-btn:not(.blog-play)) { flex-wrap:wrap; }
+    .episode-actions:has(.blog-play):has(.ep-btn:not(.blog-play)) { flex:1 0 100%; }
+  }
 
   .drive-modal {
     position: fixed; inset: 0; background: rgba(0,0,0,0.82);
@@ -1023,7 +1082,7 @@
     if (!tvMode) return;
     setTimeout(() => {
       if (!overlay.classList.contains('open')) return;
-      let el = overlayInner.querySelector('.btn-primary, .ep-btn, .stream-note button, .btn');
+      let el = overlayInner.querySelector('#bloggerNext:not([disabled]):not([hidden])') || overlayInner.querySelector('.btn-primary, .ep-btn, .stream-note button, .btn');
       if (!el) el = overlayInner.querySelector('button, a');
       if (!el) el = overlayClose;
       if (el) { try { el.focus(); } catch (_) {} }
@@ -2722,13 +2781,19 @@ function bloggerPartsOf(ep) {
     }
     overlayInner.innerHTML = `<div class="blogger-layout">
       <div class="blogger-host" id="bloggerHost"></div>
-      <div class="blogger-toolbar">
-        <span id="bloggerLabel">Blogger</span>
-        <select id="bloggerPart" aria-label="Parte do vídeo">${parts.map((p,n)=>`<option value="${n}">Parte ${p.part}</option>`).join('')}</select>
-        <button id="bloggerPrev" type="button">Anterior</button>
-        <button id="bloggerNext" type="button">Próxima parte</button>
-        <a id="bloggerExternal" target="_blank" rel="noopener noreferrer">Abrir no Blogger</a>
-        <button id="bloggerBack" type="button">${ep.type === 'movie' ? 'Voltar ao filme' : 'Voltar à série'}</button>
+      <div class="blogger-toolbar" role="group" aria-label="Controles de reprodução">
+        <div class="blogger-status">
+          <strong id="bloggerLabel" aria-live="polite"></strong>
+          <select id="bloggerPart" aria-label="Selecionar parte do vídeo" ${parts.length === 1 ? 'hidden' : ''}>${parts.map((p,n)=>`<option value="${n}">Parte ${p.part}</option>`).join('')}</select>
+        </div>
+        <div class="blogger-navigation" ${parts.length === 1 ? 'hidden' : ''}>
+          <button class="blogger-prev" id="bloggerPrev" type="button"><span aria-hidden="true">←</span> Parte anterior</button>
+          <button class="blogger-next" id="bloggerNext" type="button">Próxima parte <span aria-hidden="true">→</span></button>
+        </div>
+        <div class="blogger-tools">
+          <a id="bloggerExternal" target="_blank" rel="noopener noreferrer" title="Abrir vídeo em outra aba">Abrir vídeo ↗</a>
+          <button id="bloggerBack" type="button">${ep.type === 'movie' ? 'Voltar ao filme' : 'Voltar à série'}</button>
+        </div>
       </div></div>`;
     const host = document.getElementById('bloggerHost');
     const select = document.getElementById('bloggerPart');
@@ -2748,7 +2813,9 @@ function bloggerPartsOf(ep) {
       prev.disabled = n === 0;
       next.disabled = n === parts.length - 1;
       external.href = part.url;
-      document.getElementById('bloggerLabel').textContent = 'Blogger · ' + (n+1) + '/' + parts.length;
+      document.getElementById('bloggerLabel').textContent = parts.length === 1 ? 'Vídeo completo' : 'Parte ' + (n+1) + ' de ' + parts.length;
+      if (document.activeElement === next && next.disabled) prev.focus();
+      if (document.activeElement === prev && prev.disabled) next.focus();
     };
     select.addEventListener('change', () => setPart(Number(select.value)));
     prev.addEventListener('click', () => setPart(Number(select.value)-1));
@@ -3189,7 +3256,7 @@ function bloggerPartsOf(ep) {
           }
         }
       }
-      if (hasBlogger(ep)) acts.push(`<button class="ep-btn od" data-ep-id="${ep.id}" data-ep-action="blogger">${playIcon()} Blogger (${bloggerPartsOf(ep).length})</button>`);
+      if (hasBlogger(ep)) acts.push(`<button class="ep-btn blog-play" data-ep-id="${ep.id}" data-ep-action="blogger" title="Reproduzir vídeo (${bloggerPartsOf(ep).length} parte(s))">${playIcon()} ${total > 1 ? 'Reproduzir alternativo' : 'Reproduzir'}</button>`);
       const epTitleRaw = ep.title || `Episódio ${ep.episode}`;
       const epTitle = escHtml(epTitleRaw);
       const delay = Math.min(i * 22, 300);
@@ -3218,7 +3285,7 @@ function bloggerPartsOf(ep) {
           if (hasDrive(lone)) acts.push(`<a class="ep-btn dr" href="${driveView(lone)}" target="_blank" rel="noopener">${playIcon()} ${total > 1 ? 'Reproduzir via Drive' : 'Reproduzir'}</a>`);
           if (hasOdysee(lone)) acts.push(`<button class="ep-btn od" data-lone-action="odysee">${playIcon()} ${total > 1 ? 'Reproduzir via Odysee' : 'Reproduzir'}</button>`);
         }
-        if (hasBlogger(lone)) acts.push(`<button class="ep-btn od" data-lone-action="blogger">${playIcon()} Blogger</button>`);
+        if (hasBlogger(lone)) acts.push(`<button class="ep-btn blog-play" data-lone-action="blogger">${playIcon()} ${sourceCount(lone) > 1 ? 'Reproduzir alternativo' : 'Reproduzir'}</button>`);
         emptyMsg = `<div class="episode-row"><span class="episode-num">—</span><span class="episode-title">Arquivo único da série</span><div class="episode-actions">${acts.join('')}</div></div>`;
       } else {
         emptyMsg = '<div class="stream-loading" style="position:relative;width:100%;height:100%;border:1px solid var(--line);border-radius:10px;"><span>Nenhum episódio cadastrado ainda.</span></div>';
