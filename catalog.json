@@ -2727,36 +2727,5 @@
     "overview": "Harry Potter não tem nada de especial. Ou pelo menos é o que sua tia Petúnia lhe diz. Mas quando uma misteriosa carta de admissão para a Escola de Magia e Bruxaria de Hogwarts chega, ela abre as portas para um mundo secreto de magia, amizade e aventura. Contudo, por trás dos muros encantados de Hogwarts, escondem-se segredos sombrios. Harry precisa encontrar a coragem para provar seu valor contra o maior bruxo das trevas de todos os tempos.",
     "voteAverage": 6.804,
     "releaseYear": "2026"
-  },
-  {
-    "id": "ep-tokyo-ghoul-s01-e001",
-    "type": "series",
-    "title": "Episódio 1",
-    "series": "Tokyo Ghoul",
-    "season": 1,
-    "episode": 1,
-    "year": 2014,
-    "tmdbType": "tv",
-    "genres": [
-      "Animação",
-      "Drama",
-      "Sci-Fi & Fantasy"
-    ],
-    "bloggerParts": [
-      {
-        "part": 1,
-        "url": "https://www.blogger.com/video.g?token=AD6v5dyiegCvPBkX5IhTLTXHeoY1VONDGEzMNPwS7qIzTefgOlpRVpjPTlP9xeLuHst5PjkVYIzKblWRciaP-K4AwponQQsse2P5f3TZhszQZtQSiW0jgih7ys9Wk3PvkT0nGFg8gug&origin=mcply.blogspot.com"
-      },
-      {
-        "part": 2,
-        "url": "https://www.blogger.com/video.g?token=AD6v5dz1_3wm1IdmkI-PLyAyx0MH-rLOMYEPGmnTdRVhQb3rOZkks6fE_QSWhos1WY-4eonuFBuIZuF_tFezG1ATpNfk23uLgbpHmYne3WlaCuY7mNUN3GKs_FwC4VhQfxbj5wjO64gp&origin=mcply.blogspot.com"
-      }
-    ],
-    "tmdbId": 61374,
-    "posterUrl": "https://image.tmdb.org/t/p/w500/5XBk7T4NsGeN9RG39y2nU6gRWQl.jpg",
-    "backdropUrl": "https://image.tmdb.org/t/p/w1280/jnwRlthXIgJB75Mt9GEl93Dczki.jpg",
-    "overview": "Em Tóquio, criaturas conhecidas como \"Ghouls\" vivem entre os humanos e os devoram para sobreviver. Alheio a eles, o jovem universitário Ken Kaneki leva uma vida pacata entre livros, até que um trágico encontro o coloca diante desses seres e o obriga a lutar por sua humanidade.",
-    "voteAverage": 8.2,
-    "releaseYear": "2014"
   }
 ]
