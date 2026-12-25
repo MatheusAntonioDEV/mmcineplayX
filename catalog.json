@@ -2688,7 +2688,7 @@
     "id": "ep-harry-potter-s01-e001",
     "type": "series",
     "title": "Episódio 1",
-    "series": "harry potter",
+    "series": "Harry potter",
     "season": 1,
     "episode": 1,
     "year": 2026,
@@ -2697,7 +2697,28 @@
       "Sci-Fi & Fantasy",
       "Action & Adventure"
     ],
-    "mediaUrl": "https://player.vimeo.com/video/1257955682?h=8fe97c8794",
+    "mediaUrl": "https://1126841.gvideo.io/videos/1126841_wUsfrI7jSmPeXdB/master.m3u8",
+    "tmdbId": 224377,
+    "posterUrl": "https://image.tmdb.org/t/p/w500/zctxkkQA74UoISFUlgdiwIHh6ap.jpg",
+    "backdropUrl": "https://image.tmdb.org/t/p/w1280/wqN3ZqCQfVYuLFowJ0vBFijcpQH.jpg",
+    "overview": "Harry Potter não tem nada de especial. Ou pelo menos é o que sua tia Petúnia lhe diz. Mas quando uma misteriosa carta de admissão para a Escola de Magia e Bruxaria de Hogwarts chega, ela abre as portas para um mundo secreto de magia, amizade e aventura. Contudo, por trás dos muros encantados de Hogwarts, escondem-se segredos sombrios. Harry precisa encontrar a coragem para provar seu valor contra o maior bruxo das trevas de todos os tempos.",
+    "voteAverage": 6.804,
+    "releaseYear": "2026"
+  },
+  {
+    "id": "ep-harry-potter-s01-e002",
+    "type": "series",
+    "title": "Episódio 2",
+    "series": "Harry potter",
+    "season": 1,
+    "episode": 2,
+    "year": 2026,
+    "tmdbType": "tv",
+    "genres": [
+      "Sci-Fi & Fantasy",
+      "Action & Adventure"
+    ],
+    "mediaUrl": "https://1126841.gvideo.io/videos/1126841_6nZlrZp0O4XLh3RJ/master.m3u8",
     "tmdbId": 224377,
     "posterUrl": "https://image.tmdb.org/t/p/w500/zctxkkQA74UoISFUlgdiwIHh6ap.jpg",
     "backdropUrl": "https://image.tmdb.org/t/p/w1280/wqN3ZqCQfVYuLFowJ0vBFijcpQH.jpg",
