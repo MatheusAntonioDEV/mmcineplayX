@@ -2629,5 +2629,16 @@
         "year":  1992,
         "tmdbType":  "movie",
         "mediaUrl":  "https://mmcineplay-telegram.nagatrixstudios.workers.dev/hls/71729/master.m3u8"
+    },
+    {
+        "id":  "mov-tmdb-95413",
+        "type":  "movie",
+        "title":  "Dragon Ball A Bela Adormecida no Castelo do Diabo",
+        "series":  "",
+        "season":  0,
+        "episode":  0,
+        "year":  1987,
+        "tmdbType":  "movie",
+        "mediaUrl":  "https://mmcineplay-telegram.nagatrixstudios.workers.dev/hls/95413/master.m3u8"
     }
 ]
