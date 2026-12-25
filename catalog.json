@@ -2640,5 +2640,16 @@
         "year":  1987,
         "tmdbType":  "movie",
         "mediaUrl":  "https://mmcineplay-telegram.nagatrixstudios.workers.dev/hls/95413/master.m3u8"
+    },
+    {
+        "id":  "mov-tmdb-23542",
+        "type":  "movie",
+        "title":  "Dragon Ball Super Broly",
+        "series":  "",
+        "season":  0,
+        "episode":  0,
+        "year":  2018,
+        "tmdbType":  "movie",
+        "mediaUrl":  "https://mmcineplay-telegram.nagatrixstudios.workers.dev/hls/23542/master.m3u8"
     }
 ]
