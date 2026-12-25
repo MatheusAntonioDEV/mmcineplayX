@@ -2288,7 +2288,6 @@
     "episode": 0,
     "year": 2003,
     "tmdbType": "movie",
-    "driveId": "1OZZHr44E2O224_cgiIX_ZxntsQIrq53D",
     "tmdbId": 22,
     "tmdbTitle": "Piratas do Caribe: A Maldição do Pérola Negra",
     "overview": "O pirata Jack Sparrow tem seu navio saqueado e roubado pelo capitão Barbossa e sua tripulação. Com o navio de Sparrow, Barbossa invade a cidade de Port Royal, levando consigo Elizabeth Swann, filha do governador. Para recuperar sua embarcação, Sparrow recebe a ajuda de Will Turner, um grande amigo de Elizabeth. Eles desbravam os mares em direção à misteriosa Ilha da Morte, tentando impedir que os piratas-esqueleto derramem o sangue de Elizabeth para desfazer a maldição que os assola.",
@@ -2300,7 +2299,10 @@
       "Aventura",
       "Fantasia",
       "Ação"
-    ]
+    ],
+    "featured": false,
+    "mediaUrl": "https://1126841.gvideo.io/videos/1126841_jI81xlouWv1qI1Ly/master.m3u8",
+    "driveId": "1OZZHr44E2O224_cgiIX_ZxntsQIrq53D"
   },
   {
     "id": "mov-tmdb-166426",
