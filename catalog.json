@@ -2382,7 +2382,6 @@
     "episode": 0,
     "year": 2006,
     "tmdbType": "movie",
-    "driveId": "1cu9DqSkQpd2C-Xunf_-iuG6EjD82Suvt",
     "tmdbId": 58,
     "tmdbTitle": "Piratas do Caribe: O Baú da Morte",
     "overview": "Will e Elizabeth estão prestes a se casar quando o lendário pirata Davy Jones, comandante do invencível navio assombrado O Holandês Voador, aparece para cobrar uma dívida do capitão Jack Sparrow, amigo do casal. A única chance de Sparrow se livrar de uma maldição de Jones é encontrando o baú da morte.",
@@ -2394,7 +2393,10 @@
       "Aventura",
       "Fantasia",
       "Ação"
-    ]
+    ],
+    "featured": false,
+    "mediaUrl": "https://1126862.gvideo.io/videos/1126862_VYhC3pV9Vk2t5SSm/master.m3u8",
+    "driveId": "1cu9DqSkQpd2C-Xunf_-iuG6EjD82Suvt"
   },
   {
     "id": "mov-tmdb-225938",
