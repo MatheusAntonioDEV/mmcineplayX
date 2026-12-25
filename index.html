@@ -426,6 +426,21 @@
   .blogger-tools { display:flex; align-items:center; gap:8px; margin-left:auto; }
   .blogger-tools button,.blogger-tools a { background:transparent; color:#c6d3e3; font-size:13px; }
   .blogger-tools button:hover,.blogger-tools a:hover { background:#263649; color:white; }
+  .blogger-tools #bloggerExternal {
+    min-height:38px; padding:7px 10px; font-size:12px; font-weight:600;
+    background:transparent; border-color:#435266; color:#a9b7c9;
+  }
+  .blogger-tools #bloggerBack {
+    min-height:48px; padding:11px 18px; font-size:15px; font-weight:750;
+    background:#263649; border-color:#536b83; color:#f4f8ff;
+  }
+  .blogger-tools #bloggerBack:hover { background:#354b63; border-color:#7293ae; }
+  body.tv-mode .blogger-tools #bloggerExternal { min-height:42px; padding:8px 12px; font-size:13px; }
+  body.tv-mode .blogger-tools #bloggerBack { min-height:56px; padding:13px 20px; font-size:17px; }
+  @media (max-width:720px) {
+    .blogger-tools #bloggerExternal { min-height:38px; padding:6px 9px; font-size:12px; }
+    .blogger-tools #bloggerBack { min-height:44px; padding:9px 14px; font-size:14px; }
+  }
   .blogger-toolbar button:focus-visible,.blogger-toolbar a:focus-visible,.blogger-toolbar select:focus-visible,.ep-btn.blog-play:focus-visible { outline:3px solid #fff; outline-offset:2px; }
   body.tv-mode .blogger-navigation button { font-size:19px; min-height:62px; }
   body.tv-mode .blogger-status strong { font-size:19px; }
@@ -507,8 +522,21 @@
     background: #0d1420; border: 1px solid var(--line);
   }
   .ep-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
-  .ep-check { color: var(--green); font-weight: 900; font-size: 12px; margin-right: 2px; flex-shrink: 0; }
-  .episode-row.watched .episode-title { color: var(--text-dim); }
+  .ep-check {
+    display:inline-flex; align-items:center; justify-content:center; gap:6px;
+    min-height:30px; padding:5px 10px; flex-shrink:0; white-space:nowrap;
+    color:#79e5ae; background:rgba(34,197,94,.13); border:1px solid rgba(74,222,128,.45);
+    border-radius:6px; font-size:12px; font-weight:800;
+  }
+  .ep-check svg { width:15px; height:15px; flex:0 0 auto; }
+  .episode-row.watched { border-color:rgba(74,222,128,.32); box-shadow:inset 3px 0 0 #4ade80; }
+  .episode-row.watched:hover { border-color:rgba(74,222,128,.6); }
+  .episode-row.watched .episode-title { color:var(--text); }
+  @media (max-width:720px) {
+    .episode-row.watched { flex-wrap:wrap; }
+    .episode-row.watched .episode-actions { flex:1 0 100%; justify-content:flex-end; }
+    .episode-row.watched .ep-check { margin-right:auto; }
+  }
   .episode-title { flex: 1; min-width: 0; font-size: 13px; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .episode-actions { display: flex; gap: 6px; flex-shrink: 0; flex-wrap: wrap; justify-content: flex-end; align-items: center; }
   .ep-btn {
@@ -684,7 +712,8 @@
   body.tv-mode .episode-title { font-size: 16px; }
   body.tv-mode .ep-btn { padding: 9px 14px; font-size: 14px; border-radius: 8px; }
   body.tv-mode .ep-btn svg { width: 15px; height: 15px; }
-  body.tv-mode .ep-check { font-size: 16px; }
+  body.tv-mode .ep-check { font-size:14px; min-height:38px; padding:7px 12px; }
+  body.tv-mode .ep-check svg { width:18px; height:18px; }
   body.tv-mode .stream-note { left: 28px; bottom: 22px; padding: 14px 18px; font-size: 16px; gap: 14px; border-radius: 10px; }
   body.tv-mode .stream-note button, body.tv-mode .stream-note a { padding: 10px 16px; font-size: 15px; }
   body.tv-mode .next-ep { gap: 16px; }
@@ -2791,7 +2820,7 @@ function bloggerPartsOf(ep) {
           <button class="blogger-next" id="bloggerNext" type="button">Próxima parte <span aria-hidden="true">→</span></button>
         </div>
         <div class="blogger-tools">
-          <a id="bloggerExternal" target="_blank" rel="noopener noreferrer" title="Abrir vídeo em outra aba">Abrir vídeo ↗</a>
+          <a id="bloggerExternal" target="_blank" rel="noopener noreferrer" title="Abrir a fonte original em outra aba" aria-label="Abrir fonte original em outra aba">Fonte ↗</a>
           <button id="bloggerBack" type="button">${ep.type === 'movie' ? 'Voltar ao filme' : 'Voltar à série'}</button>
         </div>
       </div></div>`;
@@ -3231,7 +3260,7 @@ function bloggerPartsOf(ep) {
       const total = sourceCount(ep);
       const wkey = `${g.key}|s${season}e${ep.episode || 0}`;
       const isWatched = !!watchedMap[wkey];
-      if (isWatched) acts.push('<span class="ep-check" title="Assistido">✓</span>');
+      if (isWatched) acts.push('<span class="ep-check" title="Episódio assistido"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l4 4L19 6"/></svg> Assistido</span>');
       if (total === 0) {
         acts.push('<span class="badge unavailable">Indisponível</span>');
       } else if (hasMedia(ep) || hasTelegram(ep)) {
