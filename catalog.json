@@ -2651,5 +2651,16 @@
         "year":  2018,
         "tmdbType":  "movie",
         "mediaUrl":  "https://mmcineplay-telegram.nagatrixstudios.workers.dev/hls/23542/master.m3u8"
+    },
+    {
+        "id":  "mov-tmdb-41643",
+        "type":  "movie",
+        "title":  "Dragon Ball Z A Batalha nos Dois Mundos",
+        "series":  "",
+        "season":  0,
+        "episode":  0,
+        "year":  1993,
+        "tmdbType":  "movie",
+        "mediaUrl":  "https://mmcineplay-telegram.nagatrixstudios.workers.dev/hls/41643/master.m3u8"
     }
 ]
