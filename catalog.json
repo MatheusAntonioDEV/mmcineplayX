@@ -2662,5 +2662,16 @@
         "year":  1993,
         "tmdbType":  "movie",
         "mediaUrl":  "https://mmcineplay-telegram.nagatrixstudios.workers.dev/hls/41643/master.m3u8"
+    },
+    {
+        "id":  "mov-tmdb-78173",
+        "type":  "movie",
+        "title":  "Dragon Ball Z O Ataque do Dragão",
+        "series":  "",
+        "season":  0,
+        "episode":  0,
+        "year":  1995,
+        "tmdbType":  "movie",
+        "mediaUrl":  "https://mmcineplay-telegram.nagatrixstudios.workers.dev/hls/78173/master.m3u8"
     }
 ]
