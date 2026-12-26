@@ -1,5 +1,5 @@
 // language: JavaScript, file: sw.js, target: Service Worker
-const CACHE = 'mmcineplay-shell-v8-partes';
+const CACHE = 'mmcineplay-shell-v9-temporadas';
 const SHELL = ['./', './index.html', './manifest.json', './icon.svg', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', (e) => {
