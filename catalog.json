@@ -3133,6 +3133,17 @@
       "Drama",
       "Sci-Fi & Fantasy"
     ],
+    "vimeoParts": [
+      {
+        "part": 1,
+        "url": "https://player.vimeo.com/video/1258037195"
+      },
+      {
+        "part": 2,
+        "url": "https://player.vimeo.com/video/1258037196"
+      }
+    ],
+    "vimeoUrl": "https://player.vimeo.com/video/1258037195",
     "tmdbId": 61374,
     "posterUrl": "https://image.tmdb.org/t/p/w500/5XBk7T4NsGeN9RG39y2nU6gRWQl.jpg",
     "backdropUrl": "https://image.tmdb.org/t/p/w1280/jnwRlthXIgJB75Mt9GEl93Dczki.jpg",
@@ -3213,6 +3224,17 @@
       "Drama",
       "Sci-Fi & Fantasy"
     ],
+    "vimeoParts": [
+      {
+        "part": 1,
+        "url": "https://player.vimeo.com/video/1258037163"
+      },
+      {
+        "part": 2,
+        "url": "https://player.vimeo.com/video/1258037164"
+      }
+    ],
+    "vimeoUrl": "https://player.vimeo.com/video/1258037163",
     "tmdbId": 61374,
     "posterUrl": "https://image.tmdb.org/t/p/w500/5XBk7T4NsGeN9RG39y2nU6gRWQl.jpg",
     "backdropUrl": "https://image.tmdb.org/t/p/w1280/jnwRlthXIgJB75Mt9GEl93Dczki.jpg",
@@ -3236,6 +3258,17 @@
       "Drama",
       "Sci-Fi & Fantasy"
     ],
+    "vimeoParts": [
+      {
+        "part": 1,
+        "url": "https://player.vimeo.com/video/1258037162"
+      },
+      {
+        "part": 2,
+        "url": "https://player.vimeo.com/video/1258037165"
+      }
+    ],
+    "vimeoUrl": "https://player.vimeo.com/video/1258037162",
     "tmdbId": 61374,
     "posterUrl": "https://image.tmdb.org/t/p/w500/5XBk7T4NsGeN9RG39y2nU6gRWQl.jpg",
     "backdropUrl": "https://image.tmdb.org/t/p/w1280/jnwRlthXIgJB75Mt9GEl93Dczki.jpg",
