@@ -3201,6 +3201,17 @@
       "Drama",
       "Sci-Fi & Fantasy"
     ],
+    "odyseeParts": [
+      {
+        "part": 1,
+        "url": "https://odysee.com/0C56D304_S01E09_P01:b"
+      },
+      {
+        "part": 2,
+        "url": "https://odysee.com/0C56D304_S01E09_P02:4"
+      }
+    ],
+    "odyseeUrl": "https://odysee.com/0C56D304_S01E09_P01:b",
     "tmdbId": 61374,
     "posterUrl": "https://image.tmdb.org/t/p/w500/5XBk7T4NsGeN9RG39y2nU6gRWQl.jpg",
     "backdropUrl": "https://image.tmdb.org/t/p/w1280/jnwRlthXIgJB75Mt9GEl93Dczki.jpg",
