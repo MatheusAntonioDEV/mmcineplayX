@@ -3053,6 +3053,17 @@
       "Drama",
       "Sci-Fi & Fantasy"
     ],
+    "odyseeParts": [
+      {
+        "part": 1,
+        "url": "https://odysee.com/0B34BDF4_S01E04_P01:3d766213fb"
+      },
+      {
+        "part": 2,
+        "url": "https://odysee.com/0B34BDF4_S01E04_P02:6f820f73f4"
+      }
+    ],
+    "odyseeUrl": "https://odysee.com/0B34BDF4_S01E04_P01:3d766213fb",
     "tmdbId": 61374,
     "posterUrl": "https://image.tmdb.org/t/p/w500/5XBk7T4NsGeN9RG39y2nU6gRWQl.jpg",
     "backdropUrl": "https://image.tmdb.org/t/p/w1280/jnwRlthXIgJB75Mt9GEl93Dczki.jpg",
@@ -3076,6 +3087,17 @@
       "Drama",
       "Sci-Fi & Fantasy"
     ],
+    "odyseeParts": [
+      {
+        "part": 1,
+        "url": "https://odysee.com/6E6E2181_S01E05_P01:5f5c695bdc"
+      },
+      {
+        "part": 2,
+        "url": "https://odysee.com/6E6E2181_S01E05_P02:d0542013f8"
+      }
+    ],
+    "odyseeUrl": "https://odysee.com/6E6E2181_S01E05_P01:5f5c695bdc",
     "tmdbId": 61374,
     "posterUrl": "https://image.tmdb.org/t/p/w500/5XBk7T4NsGeN9RG39y2nU6gRWQl.jpg",
     "backdropUrl": "https://image.tmdb.org/t/p/w1280/jnwRlthXIgJB75Mt9GEl93Dczki.jpg",
