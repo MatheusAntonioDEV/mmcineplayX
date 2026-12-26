@@ -3019,6 +3019,17 @@
       "Drama",
       "Sci-Fi & Fantasy"
     ],
+    "odyseeParts": [
+      {
+        "part": 1,
+        "url": "https://odysee.com/60BC8339_S01E03_P01:2"
+      },
+      {
+        "part": 2,
+        "url": "https://odysee.com/60BC8339_S01E03_P02:c"
+      }
+    ],
+    "odyseeUrl": "https://odysee.com/60BC8339_S01E03_P01:2",
     "tmdbId": 61374,
     "posterUrl": "https://image.tmdb.org/t/p/w500/5XBk7T4NsGeN9RG39y2nU6gRWQl.jpg",
     "backdropUrl": "https://image.tmdb.org/t/p/w1280/jnwRlthXIgJB75Mt9GEl93Dczki.jpg",
@@ -3088,6 +3099,17 @@
       "Drama",
       "Sci-Fi & Fantasy"
     ],
+    "vimeoParts": [
+      {
+        "part": 1,
+        "url": "https://player.vimeo.com/video/1258036497"
+      },
+      {
+        "part": 2,
+        "url": "https://player.vimeo.com/video/1258036495"
+      }
+    ],
+    "vimeoUrl": "https://player.vimeo.com/video/1258036497",
     "tmdbId": 61374,
     "posterUrl": "https://image.tmdb.org/t/p/w500/5XBk7T4NsGeN9RG39y2nU6gRWQl.jpg",
     "backdropUrl": "https://image.tmdb.org/t/p/w1280/jnwRlthXIgJB75Mt9GEl93Dczki.jpg",
@@ -3134,6 +3156,17 @@
       "Drama",
       "Sci-Fi & Fantasy"
     ],
+    "vimeoParts": [
+      {
+        "part": 1,
+        "url": "https://player.vimeo.com/video/1258036494"
+      },
+      {
+        "part": 2,
+        "url": "https://player.vimeo.com/video/1258036496"
+      }
+    ],
+    "vimeoUrl": "https://player.vimeo.com/video/1258036494",
     "tmdbId": 61374,
     "posterUrl": "https://image.tmdb.org/t/p/w500/5XBk7T4NsGeN9RG39y2nU6gRWQl.jpg",
     "backdropUrl": "https://image.tmdb.org/t/p/w1280/jnwRlthXIgJB75Mt9GEl93Dczki.jpg",
