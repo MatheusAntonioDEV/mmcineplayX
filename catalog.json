@@ -22,7 +22,13 @@
     "tmdbType": "movie",
     "featured": false,
     "mediaUrl": "https://stream.mux.com/meOF39LFEXifHHH5Tc022MbHbNPYLvjyfqNjv8kLZ6Bs.m3u8",
-    "driveId": "1QOugnSUiN-lNfhMSb18s1HjxHj42ia5_"
+    "driveId": "1QOugnSUiN-lNfhMSb18s1HjxHj42ia5_",
+    "mediaParts": [
+      {
+        "part": 1,
+        "url": "https://stream.mux.com/meOF39LFEXifHHH5Tc022MbHbNPYLvjyfqNjv8kLZ6Bs.m3u8"
+      }
+    ]
   },
   {
     "id": "mov-o-espetacular-homem-aranha-mxv3zkq2",
@@ -224,7 +230,13 @@
     "posterUrl": "https://image.tmdb.org/t/p/w500/x0nvYzQpyJc5pdT9lMnkMuYAg0O.jpg",
     "backdropUrl": "https://image.tmdb.org/t/p/w1280/dzeCorl61ZdxbzfnciUkrc8JSZj.jpg",
     "releaseYear": "2026",
-    "mediaUrl": "https://mm-cine-media.nagatrixstudios.workers.dev/Homem-Aranha%20Um%20Novo%20Dia%20(2026)%20%5BDublado%5D.mp4"
+    "mediaUrl": "https://mm-cine-media.nagatrixstudios.workers.dev/Homem-Aranha%20Um%20Novo%20Dia%20(2026)%20%5BDublado%5D.mp4",
+    "mediaParts": [
+      {
+        "part": 1,
+        "url": "https://mm-cine-media.nagatrixstudios.workers.dev/Homem-Aranha%20Um%20Novo%20Dia%20(2026)%20%5BDublado%5D.mp4"
+      }
+    ]
   },
   {
     "id": "mov-tmdb-4424",
@@ -242,7 +254,13 @@
     "voteAverage": 7.899,
     "posterUrl": "https://image.tmdb.org/t/p/w500/8GvhqilazqYzMXhpOGKIbYOb0xt.jpg",
     "backdropUrl": "https://image.tmdb.org/t/p/w1280/o8lwVSOsDpSrnxPi3C10lx1bPj3.jpg",
-    "releaseYear": "2026"
+    "releaseYear": "2026",
+    "mediaParts": [
+      {
+        "part": 1,
+        "url": "https://mmcineplay-telegram.nagatrixstudios.workers.dev/hls/4424/master.m3u8"
+      }
+    ]
   },
   {
     "id": "ep-os-cavaleiros-do-zodiaco-s01-e001",
@@ -2122,6 +2140,12 @@
       "Ação",
       "Aventura",
       "Ficção científica"
+    ],
+    "mediaParts": [
+      {
+        "part": 1,
+        "url": "https://mm-cine-media.nagatrixstudios.workers.dev/Homem-Aranha%20Sem%20Volta%20Para%20Casa%20(2021)%20%5BDublado%5D.mp4"
+      }
     ]
   },
   {
@@ -2146,7 +2170,13 @@
       "Ação",
       "Ficção científica"
     ],
-    "mediaUrl": "https://mm-cine-media.nagatrixstudios.workers.dev/Homem-Aranha%20(2002)%20%5BDublado%5D.mp4"
+    "mediaUrl": "https://mm-cine-media.nagatrixstudios.workers.dev/Homem-Aranha%20(2002)%20%5BDublado%5D.mp4",
+    "mediaParts": [
+      {
+        "part": 1,
+        "url": "https://mm-cine-media.nagatrixstudios.workers.dev/Homem-Aranha%20(2002)%20%5BDublado%5D.mp4"
+      }
+    ]
   },
   {
     "id": "mov-tmdb-559",
@@ -2219,7 +2249,13 @@
       "Ficção científica"
     ],
     "featured": false,
-    "mediaUrl": "https://mmcineplay-telegram.nagatrixstudios.workers.dev/hls/4524/master.m3u8"
+    "mediaUrl": "https://mmcineplay-telegram.nagatrixstudios.workers.dev/hls/4524/master.m3u8",
+    "mediaParts": [
+      {
+        "part": 1,
+        "url": "https://mmcineplay-telegram.nagatrixstudios.workers.dev/hls/4524/master.m3u8"
+      }
+    ]
   },
   {
     "id": "mov-tmdb-26802",
@@ -2243,6 +2279,12 @@
       "Ação",
       "Animação",
       "Aventura"
+    ],
+    "mediaParts": [
+      {
+        "part": 1,
+        "url": "https://mmcineplay-telegram.nagatrixstudios.workers.dev/hls/26802/master.m3u8"
+      }
     ]
   },
   {
@@ -2261,7 +2303,13 @@
     "voteAverage": 8.404,
     "posterUrl": "https://image.tmdb.org/t/p/w500/ybQSBSrINtjWsJQ6Ih8sva8HlEZ.jpg",
     "backdropUrl": "https://image.tmdb.org/t/p/w1280/1ntePsIqeklfmrQJqZPncCydsqY.jpg",
-    "releaseYear": "2018"
+    "releaseYear": "2018",
+    "mediaParts": [
+      {
+        "part": 1,
+        "url": "https://mm-cine-media.nagatrixstudios.workers.dev/Homem-Aranha%20No%20Aranhaverso%20(2018)%20%5BDublado%5D.mp4"
+      }
+    ]
   },
   {
     "id": "mov-homem-aranha-atraves-do-aranhaverso-2023",
@@ -2279,7 +2327,13 @@
     "voteAverage": 8.342,
     "posterUrl": "https://image.tmdb.org/t/p/w500/fBS6y0LYX4kU6pPSBYMdQy6SIHX.jpg",
     "backdropUrl": "https://image.tmdb.org/t/p/w1280/kVd3a9YeLGkoeR50jGEXM6EqseS.jpg",
-    "releaseYear": "2023"
+    "releaseYear": "2023",
+    "mediaParts": [
+      {
+        "part": 1,
+        "url": "https://mm-cine-media.nagatrixstudios.workers.dev/Homem-Aranha%20Atrav%C3%A9s%20do%20Aranhaverso%20(2023)%20%5BDublado%5D.mp4"
+      }
+    ]
   },
   {
     "id": "mov-tmdb-22",
@@ -2304,7 +2358,13 @@
     ],
     "featured": false,
     "mediaUrl": "https://1126841.gvideo.io/videos/1126841_jI81xlouWv1qI1Ly/master.m3u8",
-    "driveId": "1OZZHr44E2O224_cgiIX_ZxntsQIrq53D"
+    "driveId": "1OZZHr44E2O224_cgiIX_ZxntsQIrq53D",
+    "mediaParts": [
+      {
+        "part": 1,
+        "url": "https://1126841.gvideo.io/videos/1126841_jI81xlouWv1qI1Ly/master.m3u8"
+      }
+    ]
   },
   {
     "id": "mov-tmdb-166426",
@@ -2329,7 +2389,13 @@
     ],
     "featured": false,
     "mediaUrl": "https://1126862.gvideo.io/videos/1126862_V5y5vUg6IoRze5y/master.m3u8",
-    "driveId": "1Q1PHiD7JLhjzHgkU4TBlPYNJKkeUci1C"
+    "driveId": "1Q1PHiD7JLhjzHgkU4TBlPYNJKkeUci1C",
+    "mediaParts": [
+      {
+        "part": 1,
+        "url": "https://1126862.gvideo.io/videos/1126862_V5y5vUg6IoRze5y/master.m3u8"
+      }
+    ]
   },
   {
     "id": "mov-tmdb-1865",
@@ -2354,7 +2420,13 @@
     ],
     "featured": false,
     "mediaUrl": "https://1126862.gvideo.io/videos/1126862_Zv2W0y1dVgCelb9w/master.m3u8",
-    "driveId": "1SsObkLqtd0jM8HEwOsjY1vKO_-S1sv5O"
+    "driveId": "1SsObkLqtd0jM8HEwOsjY1vKO_-S1sv5O",
+    "mediaParts": [
+      {
+        "part": 1,
+        "url": "https://1126862.gvideo.io/videos/1126862_Zv2W0y1dVgCelb9w/master.m3u8"
+      }
+    ]
   },
   {
     "id": "mov-tmdb-285",
@@ -2379,7 +2451,13 @@
     ],
     "featured": false,
     "mediaUrl": "https://1126862.gvideo.io/videos/1126862_ybZ5DQSpPr37YeR/master.m3u8",
-    "driveId": "1cAWj5uxqsaZ1nuMzELMss3Z96exZqOYO"
+    "driveId": "1cAWj5uxqsaZ1nuMzELMss3Z96exZqOYO",
+    "mediaParts": [
+      {
+        "part": 1,
+        "url": "https://1126862.gvideo.io/videos/1126862_ybZ5DQSpPr37YeR/master.m3u8"
+      }
+    ]
   },
   {
     "id": "mov-tmdb-58",
@@ -2404,7 +2482,13 @@
     ],
     "featured": false,
     "mediaUrl": "https://1126862.gvideo.io/videos/1126862_VYhC3pV9Vk2t5SSm/master.m3u8",
-    "driveId": "1cu9DqSkQpd2C-Xunf_-iuG6EjD82Suvt"
+    "driveId": "1cu9DqSkQpd2C-Xunf_-iuG6EjD82Suvt",
+    "mediaParts": [
+      {
+        "part": 1,
+        "url": "https://1126862.gvideo.io/videos/1126862_VYhC3pV9Vk2t5SSm/master.m3u8"
+      }
+    ]
   },
   {
     "id": "mov-tmdb-225938",
@@ -2486,7 +2570,13 @@
     "episode": 0,
     "year": 2015,
     "tmdbType": "movie",
-    "mediaUrl": "https://mmcineplay-telegram.nagatrixstudios.workers.dev/hls/67091/master.m3u8"
+    "mediaUrl": "https://mmcineplay-telegram.nagatrixstudios.workers.dev/hls/67091/master.m3u8",
+    "mediaParts": [
+      {
+        "part": 1,
+        "url": "https://mmcineplay-telegram.nagatrixstudios.workers.dev/hls/67091/master.m3u8"
+      }
+    ]
   },
   {
     "id": "mov-tmdb-6557",
@@ -2497,7 +2587,13 @@
     "episode": 0,
     "year": 2026,
     "tmdbType": "movie",
-    "mediaUrl": "https://mmcineplay-telegram.nagatrixstudios.workers.dev/hls/6557/master.m3u8"
+    "mediaUrl": "https://mmcineplay-telegram.nagatrixstudios.workers.dev/hls/6557/master.m3u8",
+    "mediaParts": [
+      {
+        "part": 1,
+        "url": "https://mmcineplay-telegram.nagatrixstudios.workers.dev/hls/6557/master.m3u8"
+      }
+    ]
   },
   {
     "id": "mov-tmdb-94198",
@@ -2508,7 +2604,13 @@
     "episode": 0,
     "year": 1995,
     "tmdbType": "movie",
-    "mediaUrl": "https://mmcineplay-telegram.nagatrixstudios.workers.dev/hls/94198/master.m3u8"
+    "mediaUrl": "https://mmcineplay-telegram.nagatrixstudios.workers.dev/hls/94198/master.m3u8",
+    "mediaParts": [
+      {
+        "part": 1,
+        "url": "https://mmcineplay-telegram.nagatrixstudios.workers.dev/hls/94198/master.m3u8"
+      }
+    ]
   },
   {
     "id": "mov-tmdb-77545",
@@ -2519,7 +2621,13 @@
     "episode": 0,
     "year": 1991,
     "tmdbType": "movie",
-    "mediaUrl": "https://mmcineplay-telegram.nagatrixstudios.workers.dev/hls/77545/master.m3u8"
+    "mediaUrl": "https://mmcineplay-telegram.nagatrixstudios.workers.dev/hls/77545/master.m3u8",
+    "mediaParts": [
+      {
+        "part": 1,
+        "url": "https://mmcineplay-telegram.nagatrixstudios.workers.dev/hls/77545/master.m3u8"
+      }
+    ]
   },
   {
     "id": "mov-tmdb-86758",
@@ -2530,7 +2638,13 @@
     "episode": 0,
     "year": 1996,
     "tmdbType": "movie",
-    "mediaUrl": "https://mmcineplay-telegram.nagatrixstudios.workers.dev/hls/86758/master.m3u8"
+    "mediaUrl": "https://mmcineplay-telegram.nagatrixstudios.workers.dev/hls/86758/master.m3u8",
+    "mediaParts": [
+      {
+        "part": 1,
+        "url": "https://mmcineplay-telegram.nagatrixstudios.workers.dev/hls/86758/master.m3u8"
+      }
+    ]
   },
   {
     "id": "mov-tmdb-51186",
@@ -2541,7 +2655,13 @@
     "episode": 0,
     "year": 1990,
     "tmdbType": "movie",
-    "mediaUrl": "https://mmcineplay-telegram.nagatrixstudios.workers.dev/hls/51186/master.m3u8"
+    "mediaUrl": "https://mmcineplay-telegram.nagatrixstudios.workers.dev/hls/51186/master.m3u8",
+    "mediaParts": [
+      {
+        "part": 1,
+        "url": "https://mmcineplay-telegram.nagatrixstudios.workers.dev/hls/51186/master.m3u8"
+      }
+    ]
   },
   {
     "id": "mov-tmdb-9530",
@@ -2552,7 +2672,13 @@
     "episode": 0,
     "year": 1990,
     "tmdbType": "movie",
-    "mediaUrl": "https://mmcineplay-telegram.nagatrixstudios.workers.dev/hls/9530/master.m3u8"
+    "mediaUrl": "https://mmcineplay-telegram.nagatrixstudios.workers.dev/hls/9530/master.m3u8",
+    "mediaParts": [
+      {
+        "part": 1,
+        "url": "https://mmcineplay-telegram.nagatrixstudios.workers.dev/hls/9530/master.m3u8"
+      }
+    ]
   },
   {
     "id": "mov-tmdb-16621",
@@ -2563,7 +2689,13 @@
     "episode": 0,
     "year": 1989,
     "tmdbType": "movie",
-    "mediaUrl": "https://mmcineplay-telegram.nagatrixstudios.workers.dev/hls/16621/master.m3u8"
+    "mediaUrl": "https://mmcineplay-telegram.nagatrixstudios.workers.dev/hls/16621/master.m3u8",
+    "mediaParts": [
+      {
+        "part": 1,
+        "url": "https://mmcineplay-telegram.nagatrixstudios.workers.dev/hls/16621/master.m3u8"
+      }
+    ]
   },
   {
     "id": "mov-tmdb-65740",
@@ -2574,7 +2706,13 @@
     "episode": 0,
     "year": 1993,
     "tmdbType": "movie",
-    "mediaUrl": "https://mmcineplay-telegram.nagatrixstudios.workers.dev/hls/65740/master.m3u8"
+    "mediaUrl": "https://mmcineplay-telegram.nagatrixstudios.workers.dev/hls/65740/master.m3u8",
+    "mediaParts": [
+      {
+        "part": 1,
+        "url": "https://mmcineplay-telegram.nagatrixstudios.workers.dev/hls/65740/master.m3u8"
+      }
+    ]
   },
   {
     "id": "mov-tmdb-68848",
@@ -2585,7 +2723,13 @@
     "episode": 0,
     "year": 1991,
     "tmdbType": "movie",
-    "mediaUrl": "https://mmcineplay-telegram.nagatrixstudios.workers.dev/hls/68848/master.m3u8"
+    "mediaUrl": "https://mmcineplay-telegram.nagatrixstudios.workers.dev/hls/68848/master.m3u8",
+    "mediaParts": [
+      {
+        "part": 1,
+        "url": "https://mmcineplay-telegram.nagatrixstudios.workers.dev/hls/68848/master.m3u8"
+      }
+    ]
   },
   {
     "id": "mov-tmdb-95939",
@@ -2596,7 +2740,13 @@
     "episode": 0,
     "year": 1990,
     "tmdbType": "movie",
-    "mediaUrl": "https://mmcineplay-telegram.nagatrixstudios.workers.dev/hls/95939/master.m3u8"
+    "mediaUrl": "https://mmcineplay-telegram.nagatrixstudios.workers.dev/hls/95939/master.m3u8",
+    "mediaParts": [
+      {
+        "part": 1,
+        "url": "https://mmcineplay-telegram.nagatrixstudios.workers.dev/hls/95939/master.m3u8"
+      }
+    ]
   },
   {
     "id": "mov-tmdb-2674",
@@ -2607,7 +2757,13 @@
     "episode": 0,
     "year": 1992,
     "tmdbType": "movie",
-    "mediaUrl": "https://mmcineplay-telegram.nagatrixstudios.workers.dev/hls/2674/master.m3u8"
+    "mediaUrl": "https://mmcineplay-telegram.nagatrixstudios.workers.dev/hls/2674/master.m3u8",
+    "mediaParts": [
+      {
+        "part": 1,
+        "url": "https://mmcineplay-telegram.nagatrixstudios.workers.dev/hls/2674/master.m3u8"
+      }
+    ]
   },
   {
     "id": "mov-tmdb-38026",
@@ -2618,7 +2774,13 @@
     "episode": 0,
     "year": 1994,
     "tmdbType": "movie",
-    "mediaUrl": "https://mmcineplay-telegram.nagatrixstudios.workers.dev/hls/38026/master.m3u8"
+    "mediaUrl": "https://mmcineplay-telegram.nagatrixstudios.workers.dev/hls/38026/master.m3u8",
+    "mediaParts": [
+      {
+        "part": 1,
+        "url": "https://mmcineplay-telegram.nagatrixstudios.workers.dev/hls/38026/master.m3u8"
+      }
+    ]
   },
   {
     "id": "mov-tmdb-96991",
@@ -2629,7 +2791,13 @@
     "episode": 0,
     "year": 1994,
     "tmdbType": "movie",
-    "mediaUrl": "https://mmcineplay-telegram.nagatrixstudios.workers.dev/hls/96991/master.m3u8"
+    "mediaUrl": "https://mmcineplay-telegram.nagatrixstudios.workers.dev/hls/96991/master.m3u8",
+    "mediaParts": [
+      {
+        "part": 1,
+        "url": "https://mmcineplay-telegram.nagatrixstudios.workers.dev/hls/96991/master.m3u8"
+      }
+    ]
   },
   {
     "id": "mov-tmdb-71729",
@@ -2640,7 +2808,13 @@
     "episode": 0,
     "year": 1992,
     "tmdbType": "movie",
-    "mediaUrl": "https://mmcineplay-telegram.nagatrixstudios.workers.dev/hls/71729/master.m3u8"
+    "mediaUrl": "https://mmcineplay-telegram.nagatrixstudios.workers.dev/hls/71729/master.m3u8",
+    "mediaParts": [
+      {
+        "part": 1,
+        "url": "https://mmcineplay-telegram.nagatrixstudios.workers.dev/hls/71729/master.m3u8"
+      }
+    ]
   },
   {
     "id": "mov-tmdb-95413",
@@ -2651,7 +2825,13 @@
     "episode": 0,
     "year": 1987,
     "tmdbType": "movie",
-    "mediaUrl": "https://mmcineplay-telegram.nagatrixstudios.workers.dev/hls/95413/master.m3u8"
+    "mediaUrl": "https://mmcineplay-telegram.nagatrixstudios.workers.dev/hls/95413/master.m3u8",
+    "mediaParts": [
+      {
+        "part": 1,
+        "url": "https://mmcineplay-telegram.nagatrixstudios.workers.dev/hls/95413/master.m3u8"
+      }
+    ]
   },
   {
     "id": "mov-tmdb-23542",
@@ -2662,7 +2842,13 @@
     "episode": 0,
     "year": 2018,
     "tmdbType": "movie",
-    "mediaUrl": "https://mmcineplay-telegram.nagatrixstudios.workers.dev/hls/23542/master.m3u8"
+    "mediaUrl": "https://mmcineplay-telegram.nagatrixstudios.workers.dev/hls/23542/master.m3u8",
+    "mediaParts": [
+      {
+        "part": 1,
+        "url": "https://mmcineplay-telegram.nagatrixstudios.workers.dev/hls/23542/master.m3u8"
+      }
+    ]
   },
   {
     "id": "mov-tmdb-41643",
@@ -2673,7 +2859,13 @@
     "episode": 0,
     "year": 1993,
     "tmdbType": "movie",
-    "mediaUrl": "https://mmcineplay-telegram.nagatrixstudios.workers.dev/hls/41643/master.m3u8"
+    "mediaUrl": "https://mmcineplay-telegram.nagatrixstudios.workers.dev/hls/41643/master.m3u8",
+    "mediaParts": [
+      {
+        "part": 1,
+        "url": "https://mmcineplay-telegram.nagatrixstudios.workers.dev/hls/41643/master.m3u8"
+      }
+    ]
   },
   {
     "id": "mov-tmdb-78173",
@@ -2684,7 +2876,13 @@
     "episode": 0,
     "year": 1995,
     "tmdbType": "movie",
-    "mediaUrl": "https://mmcineplay-telegram.nagatrixstudios.workers.dev/hls/78173/master.m3u8"
+    "mediaUrl": "https://mmcineplay-telegram.nagatrixstudios.workers.dev/hls/78173/master.m3u8",
+    "mediaParts": [
+      {
+        "part": 1,
+        "url": "https://mmcineplay-telegram.nagatrixstudios.workers.dev/hls/78173/master.m3u8"
+      }
+    ]
   },
   {
     "id": "ep-harry-potter-s01-e001",
@@ -2705,7 +2903,13 @@
     "backdropUrl": "https://image.tmdb.org/t/p/w1280/wqN3ZqCQfVYuLFowJ0vBFijcpQH.jpg",
     "overview": "Harry Potter não tem nada de especial. Ou pelo menos é o que sua tia Petúnia lhe diz. Mas quando uma misteriosa carta de admissão para a Escola de Magia e Bruxaria de Hogwarts chega, ela abre as portas para um mundo secreto de magia, amizade e aventura. Contudo, por trás dos muros encantados de Hogwarts, escondem-se segredos sombrios. Harry precisa encontrar a coragem para provar seu valor contra o maior bruxo das trevas de todos os tempos.",
     "voteAverage": 6.804,
-    "releaseYear": "2026"
+    "releaseYear": "2026",
+    "mediaParts": [
+      {
+        "part": 1,
+        "url": "https://1126841.gvideo.io/videos/1126841_wUsfrI7jSmPeXdB/master.m3u8"
+      }
+    ]
   },
   {
     "id": "ep-harry-potter-s01-e002",
@@ -2726,12 +2930,18 @@
     "backdropUrl": "https://image.tmdb.org/t/p/w1280/wqN3ZqCQfVYuLFowJ0vBFijcpQH.jpg",
     "overview": "Harry Potter não tem nada de especial. Ou pelo menos é o que sua tia Petúnia lhe diz. Mas quando uma misteriosa carta de admissão para a Escola de Magia e Bruxaria de Hogwarts chega, ela abre as portas para um mundo secreto de magia, amizade e aventura. Contudo, por trás dos muros encantados de Hogwarts, escondem-se segredos sombrios. Harry precisa encontrar a coragem para provar seu valor contra o maior bruxo das trevas de todos os tempos.",
     "voteAverage": 6.804,
-    "releaseYear": "2026"
+    "releaseYear": "2026",
+    "mediaParts": [
+      {
+        "part": 1,
+        "url": "https://1126841.gvideo.io/videos/1126841_6nZlrZp0O4XLh3RJ/master.m3u8"
+      }
+    ]
   },
   {
     "id": "ep-tokyo-ghoul-s01-e001",
     "type": "series",
-    "title": "Episódio 1",
+    "title": "Tragédia",
     "series": "Tokyo Ghoul",
     "tmdbTitle": "Tokyo Ghoul",
     "season": 1,
@@ -2763,7 +2973,7 @@
   {
     "id": "ep-tokyo-ghoul-s01-e002",
     "type": "series",
-    "title": "S01E02 P1",
+    "title": "Incubação",
     "series": "Tokyo Ghoul",
     "tmdbTitle": "Tokyo Ghoul",
     "season": 1,
@@ -2780,12 +2990,13 @@
     "backdropUrl": "https://image.tmdb.org/t/p/w1280/jnwRlthXIgJB75Mt9GEl93Dczki.jpg",
     "overview": "Em Tóquio, criaturas conhecidas como \"Ghouls\" vivem entre os humanos e os devoram para sobreviver. Alheio a eles, o jovem universitário Ken Kaneki leva uma vida pacata entre livros, até que um trágico encontro o coloca diante desses seres e o obriga a lutar por sua humanidade.",
     "voteAverage": 8.2,
-    "releaseYear": "2014"
+    "releaseYear": "2014",
+    "bloggerParts": []
   },
   {
     "id": "ep-tokyo-ghoul-s01-e003",
     "type": "series",
-    "title": "S01E03 P1",
+    "title": "Pombo",
     "series": "Tokyo Ghoul",
     "tmdbTitle": "Tokyo Ghoul",
     "season": 1,
@@ -2802,12 +3013,13 @@
     "backdropUrl": "https://image.tmdb.org/t/p/w1280/jnwRlthXIgJB75Mt9GEl93Dczki.jpg",
     "overview": "Em Tóquio, criaturas conhecidas como \"Ghouls\" vivem entre os humanos e os devoram para sobreviver. Alheio a eles, o jovem universitário Ken Kaneki leva uma vida pacata entre livros, até que um trágico encontro o coloca diante desses seres e o obriga a lutar por sua humanidade.",
     "voteAverage": 8.2,
-    "releaseYear": "2014"
+    "releaseYear": "2014",
+    "bloggerParts": []
   },
   {
     "id": "ep-tokyo-ghoul-s01-e004",
     "type": "series",
-    "title": "S01E04 P1",
+    "title": "Jantar",
     "series": "Tokyo Ghoul",
     "tmdbTitle": "Tokyo Ghoul",
     "season": 1,
@@ -2824,12 +3036,13 @@
     "backdropUrl": "https://image.tmdb.org/t/p/w1280/jnwRlthXIgJB75Mt9GEl93Dczki.jpg",
     "overview": "Em Tóquio, criaturas conhecidas como \"Ghouls\" vivem entre os humanos e os devoram para sobreviver. Alheio a eles, o jovem universitário Ken Kaneki leva uma vida pacata entre livros, até que um trágico encontro o coloca diante desses seres e o obriga a lutar por sua humanidade.",
     "voteAverage": 8.2,
-    "releaseYear": "2014"
+    "releaseYear": "2014",
+    "bloggerParts": []
   },
   {
     "id": "ep-tokyo-ghoul-s01-e005",
     "type": "series",
-    "title": "S01E05 P1",
+    "title": "Cicatrizes",
     "series": "Tokyo Ghoul",
     "tmdbTitle": "Tokyo Ghoul",
     "season": 1,
@@ -2846,12 +3059,13 @@
     "backdropUrl": "https://image.tmdb.org/t/p/w1280/jnwRlthXIgJB75Mt9GEl93Dczki.jpg",
     "overview": "Em Tóquio, criaturas conhecidas como \"Ghouls\" vivem entre os humanos e os devoram para sobreviver. Alheio a eles, o jovem universitário Ken Kaneki leva uma vida pacata entre livros, até que um trágico encontro o coloca diante desses seres e o obriga a lutar por sua humanidade.",
     "voteAverage": 8.2,
-    "releaseYear": "2014"
+    "releaseYear": "2014",
+    "bloggerParts": []
   },
   {
     "id": "ep-tokyo-ghoul-s01-e006",
     "type": "series",
-    "title": "S01E06 P1",
+    "title": "Tempestade",
     "series": "Tokyo Ghoul",
     "tmdbTitle": "Tokyo Ghoul",
     "season": 1,
@@ -2868,12 +3082,13 @@
     "backdropUrl": "https://image.tmdb.org/t/p/w1280/jnwRlthXIgJB75Mt9GEl93Dczki.jpg",
     "overview": "Em Tóquio, criaturas conhecidas como \"Ghouls\" vivem entre os humanos e os devoram para sobreviver. Alheio a eles, o jovem universitário Ken Kaneki leva uma vida pacata entre livros, até que um trágico encontro o coloca diante desses seres e o obriga a lutar por sua humanidade.",
     "voteAverage": 8.2,
-    "releaseYear": "2014"
+    "releaseYear": "2014",
+    "bloggerParts": []
   },
   {
     "id": "ep-tokyo-ghoul-s01-e007",
     "type": "series",
-    "title": "S01E07 P1",
+    "title": "Cativeiro",
     "series": "Tokyo Ghoul",
     "tmdbTitle": "Tokyo Ghoul",
     "season": 1,
@@ -2890,12 +3105,13 @@
     "backdropUrl": "https://image.tmdb.org/t/p/w1280/jnwRlthXIgJB75Mt9GEl93Dczki.jpg",
     "overview": "Em Tóquio, criaturas conhecidas como \"Ghouls\" vivem entre os humanos e os devoram para sobreviver. Alheio a eles, o jovem universitário Ken Kaneki leva uma vida pacata entre livros, até que um trágico encontro o coloca diante desses seres e o obriga a lutar por sua humanidade.",
     "voteAverage": 8.2,
-    "releaseYear": "2014"
+    "releaseYear": "2014",
+    "bloggerParts": []
   },
   {
     "id": "ep-tokyo-ghoul-s01-e008",
     "type": "series",
-    "title": "S01E08 P1",
+    "title": "Circular",
     "series": "Tokyo Ghoul",
     "tmdbTitle": "Tokyo Ghoul",
     "season": 1,
@@ -2912,12 +3128,13 @@
     "backdropUrl": "https://image.tmdb.org/t/p/w1280/jnwRlthXIgJB75Mt9GEl93Dczki.jpg",
     "overview": "Em Tóquio, criaturas conhecidas como \"Ghouls\" vivem entre os humanos e os devoram para sobreviver. Alheio a eles, o jovem universitário Ken Kaneki leva uma vida pacata entre livros, até que um trágico encontro o coloca diante desses seres e o obriga a lutar por sua humanidade.",
     "voteAverage": 8.2,
-    "releaseYear": "2014"
+    "releaseYear": "2014",
+    "bloggerParts": []
   },
   {
     "id": "ep-tokyo-ghoul-s01-e009",
     "type": "series",
-    "title": "S01E09 P1",
+    "title": "Gaiola",
     "series": "Tokyo Ghoul",
     "tmdbTitle": "Tokyo Ghoul",
     "season": 1,
@@ -2934,12 +3151,13 @@
     "backdropUrl": "https://image.tmdb.org/t/p/w1280/jnwRlthXIgJB75Mt9GEl93Dczki.jpg",
     "overview": "Em Tóquio, criaturas conhecidas como \"Ghouls\" vivem entre os humanos e os devoram para sobreviver. Alheio a eles, o jovem universitário Ken Kaneki leva uma vida pacata entre livros, até que um trágico encontro o coloca diante desses seres e o obriga a lutar por sua humanidade.",
     "voteAverage": 8.2,
-    "releaseYear": "2014"
+    "releaseYear": "2014",
+    "bloggerParts": []
   },
   {
     "id": "ep-tokyo-ghoul-s01-e010",
     "type": "series",
-    "title": "S01E10 P1",
+    "title": "Aogiri",
     "series": "Tokyo Ghoul",
     "tmdbTitle": "Tokyo Ghoul",
     "season": 1,
@@ -2956,12 +3174,13 @@
     "backdropUrl": "https://image.tmdb.org/t/p/w1280/jnwRlthXIgJB75Mt9GEl93Dczki.jpg",
     "overview": "Em Tóquio, criaturas conhecidas como \"Ghouls\" vivem entre os humanos e os devoram para sobreviver. Alheio a eles, o jovem universitário Ken Kaneki leva uma vida pacata entre livros, até que um trágico encontro o coloca diante desses seres e o obriga a lutar por sua humanidade.",
     "voteAverage": 8.2,
-    "releaseYear": "2014"
+    "releaseYear": "2014",
+    "bloggerParts": []
   },
   {
     "id": "ep-tokyo-ghoul-s01-e011",
     "type": "series",
-    "title": "S01E11 P1",
+    "title": "Euforia",
     "series": "Tokyo Ghoul",
     "tmdbTitle": "Tokyo Ghoul",
     "season": 1,
@@ -2978,12 +3197,13 @@
     "backdropUrl": "https://image.tmdb.org/t/p/w1280/jnwRlthXIgJB75Mt9GEl93Dczki.jpg",
     "overview": "Em Tóquio, criaturas conhecidas como \"Ghouls\" vivem entre os humanos e os devoram para sobreviver. Alheio a eles, o jovem universitário Ken Kaneki leva uma vida pacata entre livros, até que um trágico encontro o coloca diante desses seres e o obriga a lutar por sua humanidade.",
     "voteAverage": 8.2,
-    "releaseYear": "2014"
+    "releaseYear": "2014",
+    "bloggerParts": []
   },
   {
     "id": "ep-tokyo-ghoul-s01-e012",
     "type": "series",
-    "title": "S01E12 P1",
+    "title": "Ghoul",
     "series": "Tokyo Ghoul",
     "tmdbTitle": "Tokyo Ghoul",
     "season": 1,
@@ -2995,12 +3215,23 @@
       "Drama",
       "Sci-Fi & Fantasy"
     ],
+    "odyseeParts": [
+      {
+        "part": 1,
+        "url": "https://odysee.com/EEF0D0BE_S01E12_P01:9"
+      },
+      {
+        "part": 2,
+        "url": "https://odysee.com/EEF0D0BE_S01E12_P02:4"
+      }
+    ],
     "odyseeUrl": "https://odysee.com/EEF0D0BE_S01E12_P01:9",
     "tmdbId": 61374,
     "posterUrl": "https://image.tmdb.org/t/p/w500/5XBk7T4NsGeN9RG39y2nU6gRWQl.jpg",
     "backdropUrl": "https://image.tmdb.org/t/p/w1280/jnwRlthXIgJB75Mt9GEl93Dczki.jpg",
     "overview": "Em Tóquio, criaturas conhecidas como \"Ghouls\" vivem entre os humanos e os devoram para sobreviver. Alheio a eles, o jovem universitário Ken Kaneki leva uma vida pacata entre livros, até que um trágico encontro o coloca diante desses seres e o obriga a lutar por sua humanidade.",
     "voteAverage": 8.2,
-    "releaseYear": "2014"
+    "releaseYear": "2014",
+    "bloggerParts": []
   }
 ]
