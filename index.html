@@ -2,16 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8" />
-<meta name="viewport" id="mmViewport" content="width=device-width, initial-scale=1" />
-<script>
-  // Preferência experimental: somente viewport, não altera User-Agent.
-  try {
-    if (localStorage.getItem('mmcineplay_desktop_view_v1') === '1') {
-      document.getElementById('mmViewport').content = 'width=1024';
-      document.documentElement.classList.add('desktop-view');
-    }
-  } catch (_) {}
-</script>
+<meta name="viewport" content="width=device-width, initial-scale=1" />
 <meta name="theme-color" content="#070b12" />
 <title>MMCinePlay</title>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%2300d9e0'/%3E%3Cstop offset='1' stop-color='%23a855f7'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='14' fill='url(%23g)'/%3E%3Ctext x='32' y='44' font-family='system-ui,Arial,sans-serif' font-size='28' font-weight='900' fill='%23070b12' text-anchor='middle'%3EMM%3C/text%3E%3C/svg%3E" />
@@ -790,30 +781,6 @@
     .grid-list { padding: 0 16px 30px; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 18px 10px; }
     .ep-thumb { display: none; }
   }
-  /* Desktop experimental: mantém os controles acessíveis e adapta só a área útil. */
-  .desktop-toggle { flex:0 0 auto; display:inline-flex; align-items:center; gap:6px; }
-  .desktop-toggle svg { width:16px;height:16px;flex-shrink:0; }
-  .desktop-toggle[aria-pressed="true"] { color:var(--cyan); border-color:rgba(0,217,224,.5); background:rgba(0,217,224,.12); }
-  .blogger-tools { flex-wrap:wrap; }
-  .desktop-player-toggle { min-height:38px; }
-  iframe.mm-desktop-frame {
-    position:absolute!important; top:0!important; left:0!important;
-    width:var(--mm-desktop-width)!important; height:var(--mm-desktop-height)!important;
-    max-width:none!important; max-height:none!important;
-    transform:scale(var(--mm-desktop-scale))!important; transform-origin:top left!important;
-    border:0!important; display:block!important;
-  }
-  .mm-cast-toast { position:fixed; z-index:99990; bottom:18px; left:50%; transform:translateX(-50%); width:max-content; max-width:calc(100% - 28px); padding:12px 16px; background:#132231; color:#e8f0f7; border:1px solid #37546b; border-radius:10px; font-size:14px; box-shadow:0 5px 24px #0009; pointer-events:none; }
-  #overlayInner .mm-cast-toast { position:absolute; bottom:72px; }
-  .blogger-tools .mm-cast-button, .stream-note .mm-cast-button { background:var(--cyan); color:#071018; font-weight:800; }
-  .mm-cast-button:disabled { opacity:.55; cursor:wait; }
-  #multiCast[hidden] { display:none!important; }
-  @media(max-width:540px) {
-    nav { gap:7px; padding-inline:10px; }
-    nav .search { width:0; min-width:48px; flex:1; padding-right:6px; }
-    nav .logo-text { display:none; }
-    nav .desktop-toggle { padding:7px 8px; }
-  }
 </style>
 <script src="https://www.gstatic.com/cv/js/sender/v1/cast_sender.js?loadCastFramework=1"></script>
 </head>
@@ -835,7 +802,6 @@
   </div>
   <input id="search" class="search" type="search" placeholder="Buscar títulos..." autocomplete="off" />
   <button id="tvToggle" class="tv-toggle" type="button" aria-pressed="false" title="Ativar/desativar Modo TV">Modo TV</button>
-  <button id="desktopToggle" data-desktop-toggle class="tv-toggle desktop-toggle" type="button" aria-pressed="false" title="Versão desktop experimental" aria-label="Versão desktop experimental"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8m-4-4v4"/></svg><span data-desktop-label>Desktop</span></button>
 </nav>
 
 <section class="hero" id="hero">
@@ -995,114 +961,6 @@
   let activeVimeo = null;
   let vimeoSdkPromise = null;
   let activeHls = null;
-
-  // A preferência não muda o User-Agent nem força o modo nativo do Chrome.
-  const DESKTOP_VIEW_KEY = 'mmcineplay_desktop_view_v1';
-  let desktopView = document.documentElement.classList.contains('desktop-view');
-  let embedView = null;
-  let castToastTimer = null;
-  const EMBED_CAST_ALLOW = 'autoplay; fullscreen; encrypted-media; picture-in-picture; remote-playback; presentation';
-  function showCastNotice(message) {
-    document.querySelectorAll('.mm-cast-toast').forEach(n => n.remove());
-    clearTimeout(castToastTimer);
-    const toast = document.createElement('div');
-    toast.className = 'mm-cast-toast'; toast.setAttribute('role','status'); toast.textContent = message;
-    const target = overlay.classList.contains('open') && overlayInner.isConnected ? overlayInner : document.body;
-    target.append(toast);
-    castToastTimer = setTimeout(() => toast.remove(), 5500);
-  }
-  function desktopButton() {
-    return '<button class="secondary desktop-player-toggle" data-desktop-toggle type="button" aria-pressed="'+desktopView+'" title="Ajusta a área do player; não altera o modo nativo do Chrome"><span data-desktop-label>'+(desktopView?'Voltar ao mobile':'Versão desktop')+'</span></button>';
-  }
-  function syncDesktopButtons() {
-    document.querySelectorAll('[data-desktop-toggle]').forEach(btn => {
-      btn.setAttribute('aria-pressed', String(desktopView));
-      const label=btn.querySelector('[data-desktop-label]');
-      if(label)label.textContent=btn.id==='desktopToggle'?(desktopView?'Mobile':'Desktop'):(desktopView?'Voltar ao mobile':'Versão desktop');
-    });
-  }
-  function updateEmbedViewport() {
-    if(!embedView || !embedView.frame.isConnected)return;
-    const {frame,host}=embedView;
-    if(!desktopView) {
-      frame.classList.remove('mm-desktop-frame');
-      ['--mm-desktop-width','--mm-desktop-height','--mm-desktop-scale'].forEach(k=>frame.style.removeProperty(k));
-      return;
-    }
-    const w=host.clientWidth,h=host.clientHeight;
-    if(w<1||h<1)return;
-    const virtualWidth=Math.max(1024,w);
-    const scale=w/virtualWidth;
-    frame.style.setProperty('--mm-desktop-width',virtualWidth+'px');
-    frame.style.setProperty('--mm-desktop-height',(h/scale)+'px');
-    frame.style.setProperty('--mm-desktop-scale',String(scale));
-    frame.classList.add('mm-desktop-frame');
-  }
-  function detachEmbedViewport() {
-    if(embedView?.observer)embedView.observer.disconnect();
-    embedView=null;
-  }
-  function bindEmbedViewport(frame,host) {
-    detachEmbedViewport();
-    embedView={frame,host,observer:null};
-    if(typeof ResizeObserver==='function') {
-      embedView.observer=new ResizeObserver(updateEmbedViewport);
-      embedView.observer.observe(host);
-    }
-    updateEmbedViewport();
-    requestAnimationFrame(updateEmbedViewport);
-  }
-  function setDesktopView(value) {
-    desktopView=!!value;
-    document.documentElement.classList.toggle('desktop-view',desktopView);
-    document.getElementById('mmViewport').content=desktopView?'width=1024':'width=device-width, initial-scale=1';
-    try{localStorage.setItem(DESKTOP_VIEW_KEY,desktopView?'1':'0');}catch(_){}
-    syncDesktopButtons();
-    updateEmbedViewport();
-    requestAnimationFrame(updateEmbedViewport);
-    showCastNotice(desktopView?'Versão desktop experimental ativada. Se o Cast não aparecer, reabra o vídeo.':'Visualização mobile restaurada.');
-  }
-  document.addEventListener('click',e=>{
-    const btn=e.target.closest?.('[data-desktop-toggle]');
-    if(btn){e.preventDefault();setDesktopView(!desktopView);}
-  });
-  window.addEventListener('resize',updateEmbedViewport);
-  syncDesktopButtons();
-
-  function bindVimeoCast(button,player,current) {
-    if(!button)return;
-    button.disabled=true;
-    player.ready().then(()=>{
-      if(current() && button.isConnected && typeof player.remotePlaybackPrompt==='function')button.disabled=false;
-    }).catch(()=>{});
-    button.onclick=()=>{
-      if(!current())return;
-      // A chamada precisa ocorrer no gesto do usuário.
-      try {
-        Promise.resolve(player.remotePlaybackPrompt()).catch(()=>{
-          if(current())showCastNotice('Não foi possível transmitir pelo Vimeo. Inicie o vídeo e tente novamente; verifique a TV e o suporte do navegador.');
-        });
-      } catch (_) {
-        if(current())showCastNotice('Transmissão remota indisponível neste navegador.');
-      }
-    };
-  }
-  function castExistingDirect(ep,url) {
-    initCastIfAvailable();
-    if(canCast()) {
-      castMedia(ep,url).catch(()=>showCastNotice('Não foi possível transmitir. Confira a TV e a conexão.'));
-      return;
-    }
-    const video=activeDirectVideo;
-    try {
-      if(video?.remote && typeof video.remote.prompt==='function') {
-        video.remote.prompt().catch(()=>showCastNotice('Nenhum dispositivo de transmissão disponível.'));
-        return;
-      }
-      if(canAirPlay(video)){triggerAirPlay(video);return;}
-    }catch(_){}
-    showCastNotice('O navegador não disponibilizou transmissão para esta fonte.');
-  }
 
   function hasDriveAck() {
     try { return localStorage.getItem(DRIVE_ACK_KEY) === '1'; }
@@ -2963,7 +2821,6 @@ function bloggerPartsOf(ep) {
 
   // ---------- Player ----------
   function stopActiveVideo() {
-    detachEmbedViewport();
     if (activeVimeo) { const player = activeVimeo; activeVimeo = null; try { player.destroy().catch(() => {}); } catch (_) {} }
     if (activeHls) { try { activeHls.destroy(); } catch (_) {} activeHls = null; }
     if (activeDirectVideo) {
@@ -3070,8 +2927,6 @@ function bloggerPartsOf(ep) {
       <div class="blogger-toolbar" role="group" aria-label="Controles de reprodução">
         <div class="blogger-status"><strong id="vimeoStatus" aria-live="polite">Vídeo completo</strong></div>
         <div class="blogger-tools">
-          <button id="vimeoCast" class="mm-cast-button" type="button" disabled>Transmitir para TV</button>
-          ${desktopButton()}
           <a id="vimeoExternal" target="_blank" rel="noopener noreferrer" title="Abrir fonte original">Fonte ↗</a>
           <button id="vimeoBack" type="button">${group ? 'Voltar à série' : 'Voltar ao filme'}</button>
         </div>
@@ -3081,10 +2936,9 @@ function bloggerPartsOf(ep) {
     const iframe = document.createElement('iframe');
     iframe.src = embed.href;
     iframe.title = 'Player Vimeo — ' + (ep.title || 'Vídeo');
-    iframe.allow = EMBED_CAST_ALLOW;
+    iframe.allow = 'autoplay; fullscreen; picture-in-picture; encrypted-media';
     iframe.allowFullscreen = true;
     host.replaceChildren(iframe);
-    bindEmbedViewport(iframe,host);
     document.getElementById('vimeoExternal').href = source;
     document.getElementById('vimeoBack').addEventListener('click', () => group ? openSeries(group, ep.season) : openCinema(ep));
     prepareOverlayOpen();
@@ -3102,7 +2956,6 @@ function bloggerPartsOf(ep) {
       const player = new Player(iframe);
       activeVimeo = player;
       const current = () => activeVimeo === player && iframe.isConnected;
-      bindVimeoCast(document.getElementById('vimeoCast'),player,current);
       player.on('play', () => { if (current()) record(); });
       player.on('ended', () => {
         if (!current()) return;
@@ -3136,9 +2989,7 @@ function bloggerPartsOf(ep) {
           <button class="blogger-next" id="bloggerNext" type="button">Próxima parte →</button>
         </div>
         <div class="blogger-tools">
-          ${kind==='vimeo'?'<button id="multiVimeoCast" type="button" class="mm-cast-button" disabled>Transmitir para TV</button>':''}
-          ${kind==='media'||kind==='odysee'?'<button id="multiCast" type="button" class="mm-cast-button" hidden>Transmitir para TV</button>':''}
-          ${kind==='vimeo'||kind==='odysee'?desktopButton():''}
+          ${kind==='media'&&canCast()?'<button id="multiCast" type="button" class="secondary">Transmitir</button>':''}
           ${group?'<button id="multiDone" type="button" hidden>Marcar assistido</button>':''}
           <a id="multiExternal" target="_blank" rel="noopener noreferrer">Fonte ↗</a>
           <button id="bloggerBack" type="button">${group?'Voltar à série':'Voltar ao filme'}</button>
@@ -3183,10 +3034,6 @@ function bloggerPartsOf(ep) {
       };
       const error=()=>{if(current())label.textContent='Não foi possível reproduzir a parte '+part.part;};
       const raw=kind==='media'?rewriteArchiveUrl(part.url):part.url;
-      const multiCast=document.getElementById('multiCast');
-      if(multiCast)multiCast.hidden=!(kind==='media'||(kind==='odysee'&&isOdyseeDirectUrl(raw)));
-      const multiVimeoCast=document.getElementById('multiVimeoCast');
-      if(multiVimeoCast){multiVimeoCast.disabled=true;multiVimeoCast.onclick=null;}
       if(kind==='media'||(kind==='odysee'&&isOdyseeDirectUrl(raw))){
         const video=document.createElement('video');
         video.controls=true;video.autoplay=true;video.playsInline=true;video.preload='metadata';
@@ -3217,13 +3064,11 @@ function bloggerPartsOf(ep) {
         }
         if(kind==='vimeo'){embed.searchParams.set('autoplay','1');embed.searchParams.set('playsinline','1');}
         const frame=document.createElement('iframe');frame.src=String(embed);frame.title=provider+' — Parte '+part.part;
-        frame.allow=EMBED_CAST_ALLOW;frame.allowFullscreen=true;
+        frame.allow='autoplay; fullscreen; encrypted-media; picture-in-picture';frame.allowFullscreen=true;
         host.append(frame);
-        bindEmbedViewport(frame,host);
         if(kind==='vimeo')loadVimeoSdk().then(Player=>{
           if(!current()||!frame.isConnected)return;
           const player=new Player(frame);activeVimeo=player;
-          bindVimeoCast(multiVimeoCast,player,()=>current()&&activeVimeo===player&&frame.isConnected);
           player.on('play',()=>{if(current())record();});
           player.on('ended',ended);player.on('error',error);
           player.ready().catch(error);
@@ -3237,7 +3082,7 @@ function bloggerPartsOf(ep) {
     prev.addEventListener('click',()=>setPart(selected-1));next.addEventListener('click',()=>setPart(selected+1));
     if(done)done.addEventListener('click',finishEpisode);
     document.getElementById('bloggerBack').addEventListener('click',()=>group?openSeries(group,ep.season):openCinema(ep));
-    document.getElementById('multiCast')?.addEventListener('click',()=>{const raw=parts[selected].url;if(kind==='media')castExistingDirect(ep,rewriteArchiveUrl(raw));else if(kind==='odysee'&&isOdyseeDirectUrl(raw))castExistingDirect(ep,raw);});
+    document.getElementById('multiCast')?.addEventListener('click',()=>castMedia(ep,rewriteArchiveUrl(parts[selected].url)).catch(()=>{label.textContent='Não foi possível transmitir esta parte';}));
     prepareOverlayOpen();setPart(0);requestOverlayFullscreen();focusOverlayPrimary();
   }
 
@@ -3514,8 +3359,6 @@ function bloggerPartsOf(ep) {
     const page = odyseePageUrl(ep);
 
     const extras = [];
-    if(!direct&&embed&&!short)extras.push(desktopButton());
-    if(direct)extras.push('<button id="odyseeCast" type="button" class="mm-cast-button">Transmitir para TV</button>');
     if (opts && opts.returnToSeries) extras.push(`<button id="overlayBackSeries" class="secondary">Voltar à série</button>`);
     if (direct) {
       extras.push(`<button id="odyseeDownloadBtn">${downloadIcon()} Baixar MP4</button>`);
@@ -3558,14 +3401,12 @@ function bloggerPartsOf(ep) {
       } else {
         const iframe = document.createElement('iframe');
         iframe.src = embed;
-        iframe.allow = EMBED_CAST_ALLOW;
+        iframe.allow = 'autoplay; fullscreen; encrypted-media; picture-in-picture';
         iframe.allowFullscreen = true;
         iframe.style.width = '100%'; iframe.style.height = '100%'; iframe.style.border = '0'; iframe.style.display = 'block';
         host.appendChild(iframe);
-        bindEmbedViewport(iframe,host);
       }
     }
-    document.getElementById('odyseeCast')?.addEventListener('click',()=>castExistingDirect(ep,raw));
 
     const back = document.getElementById('overlayBackSeries');
     if (back && opts && opts.returnToSeries) back.addEventListener('click', () => openSeries(opts.returnToSeries));
