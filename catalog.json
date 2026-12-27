@@ -3502,36 +3502,6 @@
     ]
   },
   {
-    "id": "ep-death-note-s01-e001",
-    "type": "series",
-    "title": "S01P01",
-    "series": "Death Note",
-    "tmdbTitle": "Death Note",
-    "season": 1,
-    "episode": 1,
-    "year": 2006,
-    "tmdbType": "tv",
-    "genres": [
-      "Animação",
-      "Mistério",
-      "Sci-Fi & Fantasy"
-    ],
-    "vimeoParts": [
-      {
-        "part": 1,
-        "url": "https://player.vimeo.com/video/1258095517"
-      }
-    ],
-    "vimeoUrl": "https://player.vimeo.com/video/1258095517",
-    "tmdbId": 13916,
-    "posterUrl": "https://image.tmdb.org/t/p/w500/mQABf5KFAMD0hLOdpFrthy00BCh.jpg",
-    "backdropUrl": "https://image.tmdb.org/t/p/w1280/z8IPicmEKXUO4I2UDdMEqw7RqOE.jpg",
-    "overview": "O jovem estudante Light Yagami acha um caderno com poderes sobrenaturais, chamado Death Note, no qual é possível matar uma pessoa apenas escrevendo seu nome no caderno. Quando o descobre, Light tenta eliminar todos os criminosos do mundo e dar à sociedade um mundo livre do mal. Mas seus planos começam a sair de rumo quando o detetive L resolve contrariar Light.",
-    "voteAverage": 8.612,
-    "releaseYear": "2006",
-    "bloggerParts": []
-  },
-  {
     "id": "seasonpart-death-note-s1-p1",
     "seasonPart": 1,
     "firstEpisode": 1,
