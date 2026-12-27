@@ -913,6 +913,24 @@ body.tv-mode .more-genres summary,body.tv-mode .more-genres-menu .chip{font-size
 }
 @media(max-width:390px){nav#nav{gap:6px;padding-left:12px;padding-right:12px}nav#nav .search{width:95px}.hero-content{max-width:100%}.hero-actions .hero-download{padding:8px}.hero-title{font-size:29px}}
 
+/* Abrir o endereço do próprio site em aplicativo compatível. */
+nav#nav .share-tv{display:inline-flex;align-items:center;justify-content:center;gap:7px;flex:none;min-height:36px;border:1px solid #23737b;border-radius:8px;background:#0b303c;color:#9bf2f2;padding:8px 11px;font-size:12px;font-weight:750;cursor:pointer;white-space:nowrap}
+nav#nav .share-tv:hover{background:#12434c;border-color:var(--cyan);color:#fff}
+nav#nav .share-tv:focus-visible,#shareTvDialog :is(button,a):focus-visible{outline:3px solid var(--cyan);outline-offset:3px}
+nav#nav .share-tv svg{width:17px;height:17px;flex:none}
+#shareTvDialog{background:#111b28;color:#e9f0f8;border:1px solid #344659;border-radius:15px;padding:22px;width:min(400px,calc(100vw - 32px));box-sizing:border-box;box-shadow:0 22px 70px #000b}
+#shareTvDialog::backdrop{background:#030810cc;backdrop-filter:blur(3px)}
+#shareTvDialog h2{font-size:22px;margin:0 0 8px}
+#shareTvDialog p{font-size:14px;line-height:1.5;color:#b8c6d4;margin:0 0 17px}
+#shareTvDialog .share-tv-actions{display:grid;gap:10px}
+#shareTvDialog .share-tv-actions :is(a,button){display:flex;justify-content:center;align-items:center;min-height:44px;box-sizing:border-box;text-align:center;font-size:14px;font-weight:700;padding:11px 15px;border-radius:8px;cursor:pointer;text-decoration:none}
+#shareTvDialog .share-app{background:var(--cyan);color:#071018;border:1px solid var(--cyan)}
+#shareTvDialog .share-secondary{background:#1b2938;border:1px solid #394b5d;color:#e4edf6}
+#shareTvDialog .share-close{background:transparent;color:#b8c6d4;border:1px solid #394b5d}
+@media(max-width:720px){nav#nav .share-tv{padding:8px;font-size:11px;gap:5px;min-height:36px}nav#nav .share-tv .share-label-full{display:none}nav#nav .share-tv .share-label-short{display:inline}nav#nav .search{flex:1;min-width:52px}}
+@media(min-width:721px){nav#nav .share-tv .share-label-short{display:none}}
+@media(max-width:390px){nav#nav .share-tv{padding:8px;min-width:36px}nav#nav .share-tv .share-label-short{display:none}}
+body.tv-mode nav#nav .share-tv{font-size:14px;padding:10px 13px}
 </style>
 <script src="https://www.gstatic.com/cv/js/sender/v1/cast_sender.js?loadCastFramework=1"></script>
 </head>
@@ -939,8 +957,22 @@ body.tv-mode .more-genres summary,body.tv-mode .more-genres-menu .chip{font-size
     <button type="button" data-page="favorites"><span aria-hidden="true">♡</span> Minha lista</button>
   </div>
   <input id="search" class="search" type="search" placeholder="Buscar títulos..." autocomplete="off" />
+  <button id="shareTvBtn" class="share-tv" type="button" aria-label="Transmitir para TV: abrir com outro aplicativo" title="Transmitir para TV">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7V5h18v14h-7M3 11a8 8 0 0 1 8 8M3 15a4 4 0 0 1 4 4M3 19h.01"/></svg>
+    <span class="share-label-full">Transmitir para TV</span><span class="share-label-short">Transmitir</span>
+  </button>
   <button id="tvToggle" class="tv-toggle" type="button" aria-pressed="false" title="Ativar/desativar Modo TV">Modo TV</button>
 </nav>
+
+<dialog id="shareTvDialog" aria-labelledby="shareTvTitle">
+  <h2 id="shareTvTitle">Abrir com</h2>
+  <p id="shareTvMessage">Abra o endereço do MMCinePlay em um aplicativo compatível com a sua TV.</p>
+  <div class="share-tv-actions">
+    <a id="shareTvWvc" class="share-app" href="#">Abrir no Web Video Caster</a>
+    <a class="share-secondary" href="https://www.webvideocaster.com/" target="_blank" rel="noopener noreferrer">Instalar aplicativo oficial</a>
+    <button id="shareTvCancel" class="share-close" type="button">Cancelar</button>
+  </div>
+</dialog>
 
 <section class="hero" id="hero">
   <div class="hero-bg-wrap" id="heroBgWrap">
@@ -1142,6 +1174,52 @@ body.tv-mode .more-genres summary,body.tv-mode .more-genres-menu .chip{font-size
     }
   });
 
+  // ---------- Transmitir para TV (compartilhar a página) ----------
+  // Compartilha apenas o endereço público deste site, sem manipular
+  // URLs de mídia, cabeçalhos, tokens ou sessões de terceiros.
+  function publicSiteAddress(locationLike=window.location) {
+    const url=new URL(locationLike.href);
+    if(url.protocol!=='https:'&&url.protocol!=='http:')return '';
+    url.search='';url.hash='';url.username='';url.password='';
+    return url.href;
+  }
+  function webVideoCasterAddress(pageUrl) {
+    return 'wvc-x-callback://open?url='+encodeURIComponent(pageUrl);
+  }
+  const shareTvBtn=document.getElementById('shareTvBtn');
+  const shareTvDialog=document.getElementById('shareTvDialog');
+  const shareTvWvc=document.getElementById('shareTvWvc');
+  const shareTvCancel=document.getElementById('shareTvCancel');
+  const shareTvMessage=document.getElementById('shareTvMessage');
+  function showShareTvFallback(pageUrl) {
+    shareTvWvc.href=webVideoCasterAddress(pageUrl);
+    shareTvMessage.textContent='O menu de compartilhamento não está disponível neste navegador. Você pode tentar abrir o endereço do MMCinePlay diretamente no Web Video Caster, se estiver instalado.';
+    if(!shareTvDialog.open)shareTvDialog.showModal();
+  }
+  async function shareTvPage() {
+    const pageUrl=publicSiteAddress();
+    if(!pageUrl){alert('Abra o MMCinePlay publicado em um navegador para usar esta função.');return;}
+    const data={title:'MMCinePlay',url:pageUrl};
+    if(typeof navigator.share==='function'){
+      try{
+        if(typeof navigator.canShare==='function'&&!navigator.canShare(data)){showShareTvFallback(pageUrl);return;}
+        await navigator.share(data);
+        return;
+      }catch(err){
+        if(err?.name==='AbortError')return;
+      }
+    }
+    showShareTvFallback(pageUrl);
+  }
+  shareTvBtn.addEventListener('click',shareTvPage);
+  shareTvCancel.addEventListener('click',()=>shareTvDialog.close());
+  shareTvDialog.addEventListener('keydown',e=>{if(e.key==='Escape')e.stopPropagation();});
+  shareTvDialog.addEventListener('click',e=>{if(e.target===shareTvDialog)shareTvDialog.close();});
+  shareTvWvc.addEventListener('click',()=>{
+    // Navegação iniciada pelo usuário; a abertura depende da instalação do app.
+    shareTvMessage.textContent='Se o aplicativo não abrir, confirme se o Web Video Caster oficial está instalado no celular.';
+  });
+
   // ---------- Modo TV ----------
   function readTvModePreference() {
     try {
@@ -1195,6 +1273,7 @@ body.tv-mode .more-genres summary,body.tv-mode .more-genres-menu .chip{font-size
   });
 
   function navLayerRoot() {
+    if (shareTvDialog.open) return shareTvDialog;
     if (tvNotice.classList.contains('open')) return tvNotice;
     if (driveModal.classList.contains('open')) return driveModal;
     if (overlay.classList.contains('open')) return overlay;
