@@ -3770,5 +3770,42 @@
     "overview": "O jovem estudante Light Yagami acha um caderno com poderes sobrenaturais, chamado Death Note, no qual é possível matar uma pessoa apenas escrevendo seu nome no caderno. Quando o descobre, Light tenta eliminar todos os criminosos do mundo e dar à sociedade um mundo livre do mal. Mas seus planos começam a sair de rumo quando o detetive L resolve contrariar Light.",
     "voteAverage": 8.613,
     "releaseYear": "2006"
+  },
+  {
+    "id": "mov-tmdb-597",
+    "type": "movie",
+    "title": "Titanic",
+    "series": "",
+    "season": 0,
+    "episode": 0,
+    "year": 1997,
+    "tmdbType": "movie",
+    "odyseeParts": [
+      {
+        "part": 1,
+        "url": "https://odysee.com/KOLZP33214bNzC:a"
+      }
+    ],
+    "odyseeUrl": "https://odysee.com/KOLZP33214bNzC:a",
+    "alternativeSources": [
+      {
+        "option": 2,
+        "kind": "odysee",
+        "part": 1,
+        "url": "https://odysee.com/eqOpxzZL214zbg:f"
+      }
+    ],
+    "primarySourceKind": "odysee",
+    "tmdbId": 597,
+    "tmdbTitle": "Titanic",
+    "overview": "Um artista pobre e uma jovem rica se conhecem e se apaixonam na fatídica jornada do Titanic, em 1912. Embora esteja noiva do arrogante herdeiro de uma siderúrgica, a jovem desafia sua família e amigos em busca do verdadeiro amor.",
+    "voteAverage": 7.9,
+    "posterUrl": "https://image.tmdb.org/t/p/w500/As0zX43h3w6kD2NS4uVHu9HKdEh.jpg",
+    "backdropUrl": "https://image.tmdb.org/t/p/w1280/sCzcYW9h55WcesOqA12cgEr9Exw.jpg",
+    "releaseYear": "1997",
+    "genres": [
+      "Drama",
+      "Romance"
+    ]
   }
 ]
