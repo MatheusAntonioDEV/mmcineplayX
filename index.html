@@ -781,7 +781,7 @@
     .grid-list { padding: 0 16px 30px; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 18px 10px; }
     .ep-thumb { display: none; }
   }
-</style>
+.stream-note.season-part-note{position:relative;left:auto;right:auto;bottom:auto;flex:0 0 auto;max-height:40%;overflow:auto;border-radius:0;animation:none;margin:0;background:#111b2a;justify-content:center} #seasonPrev,#seasonNext{min-height:44px;padding:10px 16px;font-size:14px;font-weight:700} #seasonNext:not(:disabled){background:#00ced9;color:#00171a;border-color:#00ced9} #seasonNext:disabled,#seasonPrev:disabled{opacity:.4} </style>
 <script src="https://www.gstatic.com/cv/js/sender/v1/cast_sender.js?loadCastFramework=1"></script>
 </head>
 <body>
@@ -1179,7 +1179,7 @@
   function markWatched(groupKey, ep) {
     try {
       const w = readWatched();
-      w[`${groupKey}|s${ep.season || 1}e${ep.episode || 0}`] = Date.now();
+      w[`${groupKey}|s${ep.season || 1}${ep.seasonPart ? "p"+ep.seasonPart : "e"+(ep.episode||0)}`] = Date.now();
       const keys = Object.keys(w);
       if (keys.length > 400) {
         keys.sort((a, b) => w[a] - w[b]);
@@ -1432,6 +1432,7 @@ function bloggerPartsOf(ep) {
 
   function normalizeCatalogItem(ep) {
     const fixed = normalizeVimeoFields(ep);
+    if (Number.isInteger(Number(fixed.seasonPart)) && Number(fixed.seasonPart)>0) { fixed.seasonPart=Number(fixed.seasonPart); fixed.season=Number(fixed.season)||1; fixed.episode=0; }
 
     if (typeof fixed.title === 'string' && /<iframe/i.test(fixed.title)) {
       const src = extractIframeSrc(fixed.title);
@@ -1472,11 +1473,11 @@ function bloggerPartsOf(ep) {
       return `movie:${normText(ep.title)}:${ep.year || ''}`;
     }
     const seriesPart = ep.tmdbId ? `tmdb:${ep.tmdbId}` : normText(ep.series || ep.title);
-    return `series:${seriesPart}:s${ep.season || 1}:e${ep.episode || 0}`;
+    return `series:${seriesPart}:s${ep.season || 1}:${ep.seasonPart?"p"+ep.seasonPart:"e"+(ep.episode||0)}`;
   }
   function mergeCatalogItem(base, incoming) {
     const out = { ...base };
-    ['tmdbId','tmdbType','tmdbTitle','overview','voteAverage','posterUrl','backdropUrl','releaseYear','mediaUrl','videoId','driveId','odyseeUrl','vimeoUrl','title','series','year','season','episode','telegram'].forEach(k => {
+    ['tmdbId','tmdbType','tmdbTitle','overview','voteAverage','posterUrl','backdropUrl','releaseYear','mediaUrl','videoId','driveId','odyseeUrl','vimeoUrl','title','series','year','season','episode','telegram','seasonPart','firstEpisode','lastEpisode','partDuration','chapters'].forEach(k => {
       if (!out[k] && incoming[k]) out[k] = incoming[k];
     });
     if ((!out.genres || !out.genres.length) && Array.isArray(incoming.genres) && incoming.genres.length) {
@@ -1956,14 +1957,14 @@ function bloggerPartsOf(ep) {
     });
     const groups = Array.from(map.values());
     groups.forEach(g => {
-      g.episodes.sort((a, b) => (a.season || 1) - (b.season || 1) || (a.episode || 0) - (b.episode || 0));
-      const numbered = g.episodes.filter(ep => (ep.episode || 0) > 0);
-      g.seasons = numbered.length
-        ? Array.from(new Set(numbered.map(ep => ep.season || 1))).sort((a, b) => a - b)
-        : [1];
+      g.episodes.sort((a, b) => (a.season || 1) - (b.season || 1) || (a.episode || 0) - (b.episode || 0) || (a.seasonPart||0)-(b.seasonPart||0));
+      const numbered = g.episodes.filter(ep => !ep.seasonPart && (ep.episode || 0) > 0);
+      const playable=g.episodes.filter(ep=>ep.seasonPart||ep.episode>0);
+      g.seasons=playable.length?Array.from(new Set(playable.map(ep=>ep.season||1))).sort((a,b)=>a-b):[1];
       g.numberedCount = numbered.length;
+      g.partCount=g.episodes.filter(e=>e.seasonPart).length;
       g.hasAnySource = g.episodes.some(e => sourceCount(e) > 0);
-      g.lone = g.episodes.find(ep => (ep.episode || 0) === 0) || null;
+      g.lone = g.episodes.find(ep => (ep.episode || 0) === 0 && !ep.seasonPart) || null;
     });
     return groups;
   }
@@ -2026,7 +2027,7 @@ function bloggerPartsOf(ep) {
         seen.add('s' + r.key);
         units.push({
           kind: 'seriesRecent', group: g,
-          season: r.season || 1, episode: r.episode || 0,
+          season: r.season || 1, episode: r.episode || 0, seasonPart:r.seasonPart||0,
           title: g.tmdbTitle || g.series || '',
           year: parseInt(g.year, 10) || 0,
           score: Number(g.voteAverage) || 0,
@@ -2704,7 +2705,7 @@ function bloggerPartsOf(ep) {
     if (g.year) subParts.push(g.year);
     if (seasonCount > 1) subParts.push(`${seasonCount} temporadas`);
     else subParts.push(`T${g.seasons[0] || 1}`);
-    subParts.push(numberedCount ? `${numberedCount} ep${numberedCount === 1 ? '' : 's'}` : 'sem episódios');
+    subParts.push([numberedCount?numberedCount+" ep(s)":"",g.partCount?g.partCount+" parte(s)":""] .filter(Boolean).join(" · ")||"sem episódios");
     const delay = Math.min((idx || 0) * 45, 360);
     return `
       <div class="card kind-series ${hasAny ? '' : 'unavailable'}" data-series="${escHtml(g.key)}" style="animation-delay:${delay}ms">
@@ -2736,9 +2737,9 @@ function bloggerPartsOf(ep) {
     const g = u.group;
     const posterUrl = g.posterUrl || fallbackThumb(g.episodes[0]) || '';
     const title = g.tmdbTitle || g.series;
-    const ep = g.episodes.find(e => (e.season || 1) === u.season && (e.episode || 0) === u.episode);
-    const subBase = `T${u.season} E${String(u.episode || 0).padStart(2, '0')}`;
-    const sub = ep && ep.title ? `${subBase} · ${ep.title}` : subBase;
+    const ep = g.episodes.find(e => (e.season || 1) === u.season && (u.seasonPart?e.seasonPart===u.seasonPart:!e.seasonPart&&(e.episode||0)===u.episode));
+    const subBase = `T${u.season} ${u.seasonPart?"Parte "+u.seasonPart:"E"+String(u.episode||0).padStart(2,"0")}`;
+    const sub = !u.seasonPart && ep && ep.title ? `${subBase} · ${ep.title}` : subBase;
     const delay = Math.min((idx || 0) * 45, 360);
     return `
       <div class="card kind-series" data-recent-series="${escHtml(g.key)}" data-recent-season="${u.season}" style="animation-delay:${delay}ms">
@@ -2853,9 +2854,32 @@ function bloggerPartsOf(ep) {
     return numbered[idx + 1] || null;
   }
 
+  function adjacentSeasonPart(groupKey,ep,delta){
+    const parts=(buildSeriesGroups().find(g=>g.key===groupKey)?.episodes||[]).filter(e=>e.seasonPart&&e.season===ep.season).sort((a,b)=>a.seasonPart-b.seasonPart);
+    return parts[parts.findIndex(e=>e.seasonPart===ep.seasonPart)+delta]||null;
+  }
+  function attachSeasonPartControls(ep,opts){
+    if(!ep.seasonPart)return;
+    const key=opts?.returnToSeries||seriesKey(ep);
+    const toolbar=overlayInner.querySelector('.blogger-toolbar,.stream-note');
+    if(!toolbar)return;
+    const nav=document.createElement('div');nav.className='blogger-navigation';
+    nav.style.cssText='display:flex;flex-wrap:wrap;align-items:center;gap:8px;width:100%';
+    const label=document.createElement('strong');label.textContent='Temporada '+ep.season+' · Parte '+ep.seasonPart;nav.append(label);
+    for(const [delta,text,cls] of [[-1,'← Parte anterior','blogger-prev'],[1,'Próxima parte →','blogger-next']]){
+      const next=adjacentSeasonPart(key,ep,delta);
+      const btn=document.createElement('button');btn.type='button';btn.className=cls;btn.textContent=text;btn.disabled=!next||!sourceCount(next);
+      if(next)btn.addEventListener('click',()=>playEpisode(next,{returnToSeries:key}));
+      nav.append(btn);
+    }
+    const done=document.createElement('button');done.type='button';done.className='secondary';
+    const refresh=()=>{const watched=!!readWatched()[key+'|s'+ep.season+'p'+ep.seasonPart];done.textContent=watched?'✓ Assistido':'Marcar parte assistida';done.disabled=watched;};
+    refresh();done.addEventListener('click',()=>{markWatched(key,ep);refresh();});nav.append(done);
+    toolbar.append(nav);
+  }
   function showNextEpisode(host, groupKey, ep) {
     stopActiveVideo();
-    const next = findNextEpisode(groupKey, ep);
+    const next = ep.seasonPart ? adjacentSeasonPart(groupKey,ep,1) : findNextEpisode(groupKey, ep);
     if (!next) {
       host.className = 'stream-loading';
       host.innerHTML = `
@@ -2871,7 +2895,7 @@ function bloggerPartsOf(ep) {
     host.innerHTML = `
       <div class="next-ep">
         <div class="next-ep-kicker">A seguir</div>
-        <div class="next-ep-title">T${next.season} E${String(next.episode || 0).padStart(2, '0')} — ${escHtml(next.title || '')}</div>
+        <div class="next-ep-title">T${next.season} ${next.seasonPart?"Parte "+next.seasonPart:"E"+String(next.episode||0).padStart(2,"0")+" — "+escHtml(next.title||"")}</div>
         <div class="next-ep-actions">
           <button class="btn btn-primary" id="nextEpPlay">${playIcon()} Reproduzir próximo</button>
           <button class="btn btn-ghost" id="nextEpBack">Voltar à série</button>
@@ -2941,6 +2965,7 @@ function bloggerPartsOf(ep) {
     host.replaceChildren(iframe);
     document.getElementById('vimeoExternal').href = source;
     document.getElementById('vimeoBack').addEventListener('click', () => group ? openSeries(group, ep.season) : openCinema(ep));
+    attachSeasonPartControls(ep,opts);
     prepareOverlayOpen();
     requestOverlayFullscreen();
     focusOverlayPrimary();
@@ -2948,7 +2973,7 @@ function bloggerPartsOf(ep) {
     const record = () => {
       if (recorded || !iframe.isConnected) return;
       recorded = true;
-      if (group) recordRecent({kind:'series',key:group,season:ep.season || 1,episode:ep.episode || 0});
+      if (group) recordRecent({kind:'series',key:group,season:ep.season || 1,episode:ep.episode || 0,seasonPart:ep.seasonPart||0});
       else recordRecent({kind:'movie',id:ep.id});
     };
     loadVimeoSdk().then(Player => {
@@ -3005,7 +3030,7 @@ function bloggerPartsOf(ep) {
     function record(){
       if(recorded)return;
       recorded=true;
-      if(group)recordRecent({kind:'series',key:group,season:ep.season||1,episode:ep.episode||0});
+      if(group)recordRecent({kind:'series',key:group,season:ep.season||1,episode:ep.episode||0,seasonPart:ep.seasonPart||0});
       else recordRecent({kind:'movie',id:ep.id});
     }
     function finishEpisode(){
@@ -3083,6 +3108,7 @@ function bloggerPartsOf(ep) {
     if(done)done.addEventListener('click',finishEpisode);
     document.getElementById('bloggerBack').addEventListener('click',()=>group?openSeries(group,ep.season):openCinema(ep));
     document.getElementById('multiCast')?.addEventListener('click',()=>castMedia(ep,rewriteArchiveUrl(parts[selected].url)).catch(()=>{label.textContent='Não foi possível transmitir esta parte';}));
+    attachSeasonPartControls(ep,opts);
     prepareOverlayOpen();setPart(0);requestOverlayFullscreen();focusOverlayPrimary();
   }
 
@@ -3094,8 +3120,8 @@ function bloggerPartsOf(ep) {
     if (ep.type === 'movie') recordRecent({kind:'movie',id:ep.id});
     else {
       const group = seriesKey(ep);
-      recordRecent({kind:'series',key:group,season:ep.season || 1,episode:ep.episode || 0});
-      markWatched(group, ep);
+      recordRecent({kind:'series',key:group,season:ep.season || 1,episode:ep.episode || 0,seasonPart:ep.seasonPart||0});
+      if(!ep.seasonPart)markWatched(group, ep);
     }
     overlayInner.innerHTML = `<div class="blogger-layout">
       <div class="blogger-host" id="bloggerHost"></div>
@@ -3143,6 +3169,7 @@ function bloggerPartsOf(ep) {
       else openSeries(opts?.returnToSeries || seriesKey(ep),ep.season);
     });
     setPart(0);
+    attachSeasonPartControls(ep,opts);
     prepareOverlayOpen();
     requestOverlayFullscreen();
     focusOverlayPrimary();
@@ -3158,20 +3185,28 @@ function bloggerPartsOf(ep) {
       recordRecent({ kind: 'movie', id: ep.id });
     } else {
       const gk = seriesKey(ep);
-      recordRecent({ kind: 'series', key: gk, season: ep.season || 1, episode: ep.episode || 0 });
-      markWatched(gk, ep);
+      recordRecent({ kind: 'series', key: gk, season: ep.season || 1, episode: ep.episode||0, seasonPart:ep.seasonPart||0 });
+      if(!ep.seasonPart)markWatched(gk, ep);
     }
     const castUrl = resolvePlaybackUrl(ep);
     overlayInner.innerHTML = `
       <div id="streamHost" style="width:100%;height:100%;background:#000;position:relative;"></div>
       <div class="stream-note">
-        <span id="streamLabel">Tocando direto</span>
+        <span id="streamLabel">${ep.seasonPart?`Temporada ${Number(ep.season)} · Parte ${Number(ep.seasonPart)}`:"Tocando direto"}</span>
+        ${ep.seasonPart&&Array.isArray(ep.chapters)&&ep.chapters.length?`<select id="seasonChapter" aria-label="Ir ao episódio" style="min-height:40px;color:inherit;background:#15202e;border:1px solid #42556b;border-radius:7px;padding:6px"><option value="">Ir ao episódio</option>${ep.chapters.map(c=>`<option value="${Number(c.start)}">Episódio ${Number(c.episode)}</option>`).join("")}</select>`:""}
         ${canCast() ? `<button id="castBtn" class="secondary">📺 Transmitir para TV</button>` : ''}
         <button id="airplayBtn" class="secondary" style="display:none">AirPlay</button>
         ${opts && opts.returnToSeries ? `<button id="overlayBackSeries" class="secondary">Voltar à série</button>` : ''}
       </div>
     `;
     const host = document.getElementById('streamHost');
+    if(ep.seasonPart){
+      const toolbar=overlayInner.querySelector('.stream-note'), layout=document.createElement('div');
+      layout.className='blogger-layout';
+      host.style.height='auto';host.style.flex='1';host.style.minHeight='0';
+      toolbar.classList.add('season-part-note');
+      layout.append(host,toolbar);overlayInner.append(layout);
+    }
     const v = document.createElement('video');
     v.controls = true; v.autoplay = true; v.playsInline = true; v.preload = 'metadata';
     v.setAttribute('x-webkit-airplay', 'allow');
@@ -3187,11 +3222,24 @@ function bloggerPartsOf(ep) {
       host.innerHTML = `<div class="stream-loading" style="position:relative;width:100%;height:100%;"><span>Não foi possível carregar o vídeo.<br>Verifique a fonte (mediaUrl ou Telegram).</span></div>`;
     });
     v.addEventListener('ended', () => {
+      if (ep.seasonPart) {
+        if(opts?.returnToSeries){
+          const seen=readWatched();seen[opts.returnToSeries+'|s'+ep.season+'p'+ep.seasonPart]=Date.now();writeWatched(seen);
+          const following=adjacentSeasonPart(opts.returnToSeries,ep,1);
+          if(following)playEpisode(following,opts);else openSeries(opts.returnToSeries,ep.season);
+        }
+        return;
+      }
       if (ep.type === 'series' && opts && opts.returnToSeries) {
         markWatched(opts.returnToSeries, ep);
         showNextEpisode(host, opts.returnToSeries, ep);
       }
     });
+    if(ep.seasonPart){
+      const group=buildSeriesGroups().find(g=>g.key===seriesKey(ep));
+      const chapter=document.getElementById('seasonChapter');
+      if(chapter)chapter.addEventListener('change',()=>{if(chapter.value!==''&&Number.isFinite(+chapter.value)){const time=+chapter.value;if(v.readyState>=1)v.currentTime=time;else v.addEventListener('loadedmetadata',()=>{v.currentTime=time;},{once:true});}});
+    }
     host.appendChild(v);
     activeDirectVideo = v;
     const castBtn = document.getElementById('castBtn');
@@ -3240,7 +3288,8 @@ function bloggerPartsOf(ep) {
       })();
     }
     const back = document.getElementById('overlayBackSeries');
-    if (back && opts && opts.returnToSeries) back.addEventListener('click', () => openSeries(opts.returnToSeries));
+    if (back && opts && opts.returnToSeries) back.addEventListener('click', () => openSeries(opts.returnToSeries,ep.season));
+    attachSeasonPartControls(ep,opts);
     prepareOverlayOpen();
     if (tvMode) { setTimeout(() => { try { v.focus(); } catch (_) {} }, 80); } else focusOverlayPrimary();
   }
@@ -3302,8 +3351,8 @@ function bloggerPartsOf(ep) {
       recordRecent({ kind: 'movie', id: ep.id });
     } else {
       const gk = seriesKey(ep);
-      recordRecent({ kind: 'series', key: gk, season: ep.season || 1, episode: ep.episode || 0 });
-      markWatched(gk, ep);
+      recordRecent({ kind: 'series', key: gk, season: ep.season || 1, episode: ep.episode || 0, seasonPart:ep.seasonPart||0 });
+      if(!ep.seasonPart)markWatched(gk, ep);
     }
     overlayInner.innerHTML = buildStreamPanel(ep, opts);
     const back = document.getElementById('overlayBackSeries');
@@ -3314,6 +3363,7 @@ function bloggerPartsOf(ep) {
     if (ody) ody.addEventListener('click', () => openOdysee(ep, opts));
     const forceYt = document.getElementById('forceYoutubeBtn');
     if (forceYt) forceYt.addEventListener('click', () => renderYoutubeFallback(ep, opts, 'Tocando no YouTube (com anúncios)'));
+    attachSeasonPartControls(ep,opts);
     prepareOverlayOpen();
     initStream(ep, opts);
     focusOverlayPrimary();
@@ -3348,8 +3398,8 @@ function bloggerPartsOf(ep) {
       recordRecent({ kind: 'movie', id: ep.id });
     } else {
       const gk = seriesKey(ep);
-      recordRecent({ kind: 'series', key: gk, season: ep.season || 1, episode: ep.episode || 0 });
-      markWatched(gk, ep);
+      recordRecent({ kind: 'series', key: gk, season: ep.season || 1, episode: ep.episode || 0, seasonPart:ep.seasonPart||0 });
+      if(!ep.seasonPart)markWatched(gk, ep);
     }
 
     const raw = extractOdyseeRaw(ep);
@@ -3419,6 +3469,7 @@ function bloggerPartsOf(ep) {
     const drv = document.getElementById('overlayDriveBtn');
     if (drv) drv.addEventListener('click', () => window.open(driveView(ep), '_blank', 'noopener'));
 
+    attachSeasonPartControls(ep,opts);
     prepareOverlayOpen();
     focusOverlayPrimary();
   }
@@ -3531,15 +3582,35 @@ function bloggerPartsOf(ep) {
 
     const title = g.tmdbTitle || g.series;
     const seasonCount = g.seasons.length;
-    const numbered = g.episodes.filter(ep => (ep.episode || 0) > 0);
+    const numbered = g.episodes.filter(ep => !ep.seasonPart && (ep.episode || 0) > 0);
     const metaParts = [];
     if (g.year) metaParts.push(g.year);
     metaParts.push(`${seasonCount} temporada${seasonCount === 1 ? '' : 's'}`);
-    metaParts.push(numbered.length ? `${numbered.length} episódios` : 'sem episódios');
+    metaParts.push([numbered.length?numbered.length+" episódio(s)":"",g.partCount?g.partCount+" parte(s)":""] .filter(Boolean).join(" · ")||"sem episódios");
     const scoreHtml = g.voteAverage ? `<span class="score">${starIcon()}${Number(g.voteAverage).toFixed(1)}</span>` : '';
 
     const season = selectedSeason || g.seasons[0] || 1;
     const eps = numbered.filter(ep => (ep.season || 1) === season);
+    const seasonParts=g.episodes.filter(e=>e.seasonPart&&(e.season||1)===season).sort((a,b)=>a.seasonPart-b.seasonPart);
+    const partSeen=readWatched();
+    const partRows=seasonParts.map(e=>{
+      const duration=Math.round(Number(e.partDuration||0)/60);
+      const details=['Parte '+Number(e.seasonPart)];
+      if(Number(e.firstEpisode)>0&&Number(e.lastEpisode)>=Number(e.firstEpisode)) details.push('Episódios '+e.firstEpisode+'–'+e.lastEpisode);
+      if(duration>0) details.push((duration>=60?Math.floor(duration/60)+'h ':'')+duration%60+'min');
+      const watched=!!partSeen[g.key+'|s'+season+'p'+e.seasonPart];
+      const acts=[];
+      if(watched) acts.push('<span class="ep-check">✓ Assistido</span>');
+      const sources=[['media','Direto',hasMedia(e)||hasTelegram(e)],['vimeo','Vimeo',hasVimeo(e)],['odysee','Odysee',hasOdysee(e)],['blogger','Blogger',hasBlogger(e)],['yt','YouTube',hasYoutube(e)],['drive','Drive',hasDrive(e)]].filter(x=>x[2]);
+      for(const [kind,label] of sources){
+        const text=sources.length>1?'Reproduzir via '+label:'Reproduzir';
+        const attrs='data-ep-id="'+escHtml(e.id)+'" data-ep-action="'+kind+'"';
+        acts.push(kind==='drive'?'<a class="ep-btn dr" href="'+escHtml(driveView(e))+'" target="_blank" rel="noopener" '+attrs+'>'+playIcon()+' '+text+'</a>':'<button class="ep-btn blog-play" '+attrs+'>'+playIcon()+' '+text+'</button>');
+      }
+      if(!sources.length) acts.push('<span class="badge unavailable">Indisponível</span>');
+      if(sources.length&&!watched) acts.push('<button class="ep-btn" data-seasonpart-done="'+escHtml(e.id)+'">Marcar assistido</button>');
+      return '<div class="episode-row '+(watched?'watched':'')+'"><span class="episode-num">P'+String(e.seasonPart).padStart(2,'0')+'</span><span class="episode-title">'+escHtml(details.join(' · '))+'</span><div class="episode-actions">'+acts.join('')+'</div></div>';
+    }).join('');
     const watchedMap = readWatched();
 
     const seasonOptions = g.seasons.map(s => `<option value="${s}" ${s === season ? 'selected' : ''}>Temporada ${s}</option>`).join('');
@@ -3547,7 +3618,7 @@ function bloggerPartsOf(ep) {
       <div class="season-bar">
         <span class="season-label">Temporada</span>
         <span class="season-select-wrap"><select class="season-select" id="seasonSelect" aria-label="Selecionar temporada">${seasonOptions}</select></span>
-        <span class="season-count">${eps.length} episódio${eps.length === 1 ? '' : 's'}</span>
+        <span class="season-count">${seasonParts.length?seasonParts.length+" partes"+(eps.length?" · ":""):""}${eps.length?eps.length+" episódio"+(eps.length===1?"":"s"):""}</span>
       </div>
     ` : '';
 
@@ -3597,9 +3668,9 @@ function bloggerPartsOf(ep) {
       `;
     }).join('');
 
-    const lone = g.episodes.find(ep => (ep.episode || 0) === 0);
+    const lone = g.episodes.find(ep => (ep.episode || 0) === 0 && !ep.seasonPart);
     let emptyMsg = '';
-    if (eps.length === 0) {
+    if (eps.length === 0 && !seasonParts.length) {
       if (lone && sourceCount(lone) > 0) {
         const acts = [];
         if (hasMedia(lone) || hasTelegram(lone)) {
@@ -3639,7 +3710,7 @@ function bloggerPartsOf(ep) {
             </div>
             <div class="series-episodes">
               ${seasonBar}
-              <div class="episode-list">${epRows || emptyMsg}</div>
+              <div class="episode-list">${partRows}${epRows || (partRows?"":emptyMsg)}</div>
             </div>
           </div>
         </div>
@@ -3722,6 +3793,7 @@ function bloggerPartsOf(ep) {
     const season = selectedSeason || g.seasons[0] || 1;
     overlayInner.innerHTML = buildSeriesPanel(g, season);
 
+    overlayInner.querySelectorAll('[data-seasonpart-done]').forEach(btn=>btn.addEventListener('click',()=>{const ep=g.episodes.find(e=>e.id===btn.getAttribute('data-seasonpart-done'));if(ep){markWatched(groupKey,ep);openSeries(groupKey,season);}}));
     const select = document.getElementById('seasonSelect');
     if (select) select.addEventListener('change', () => openSeries(groupKey, parseInt(select.value, 10)));
 
@@ -3741,8 +3813,8 @@ function bloggerPartsOf(ep) {
       a.addEventListener('click', () => {
         const ep = g.episodes.find(e => e.id === a.getAttribute('data-ep-id'));
         if (ep) {
-          recordRecent({ kind: 'series', key: groupKey, season: ep.season || 1, episode: ep.episode || 0 });
-          markWatched(groupKey, ep);
+          recordRecent({ kind: 'series', key: groupKey, season: ep.season || 1, episode: ep.episode || 0, seasonPart:ep.seasonPart||0 });
+          if(!ep.seasonPart)markWatched(groupKey, ep);
         }
       });
     });
@@ -3777,7 +3849,7 @@ function bloggerPartsOf(ep) {
       });
     });
 
-    const lone = g.episodes.find(e => (e.episode || 0) === 0);
+    const lone = g.episodes.find(e => (e.episode || 0) === 0 && !e.seasonPart);
     overlayInner.querySelectorAll('[data-lone-action="media"]').forEach(btn => {
       btn.addEventListener('click', () => { if (lone) openMedia(lone, { returnToSeries: groupKey }); });
     });
