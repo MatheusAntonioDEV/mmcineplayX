@@ -3530,5 +3530,101 @@
     "voteAverage": 8.612,
     "releaseYear": "2006",
     "bloggerParts": []
+  },
+  {
+    "id": "seasonpart-death-note-s1-p1",
+    "seasonPart": 1,
+    "firstEpisode": 1,
+    "lastEpisode": 5,
+    "type": "series",
+    "title": "Parte 1",
+    "series": "Death Note",
+    "tmdbTitle": "Death Note",
+    "season": 1,
+    "episode": 0,
+    "year": 2006,
+    "tmdbType": "tv",
+    "genres": [
+      "Animação",
+      "Mistério",
+      "Sci-Fi & Fantasy"
+    ],
+    "vimeoParts": [
+      {
+        "part": 1,
+        "url": "https://player.vimeo.com/video/1258095517"
+      }
+    ],
+    "vimeoUrl": "https://player.vimeo.com/video/1258095517",
+    "tmdbId": 13916,
+    "posterUrl": "https://image.tmdb.org/t/p/w500/mQABf5KFAMD0hLOdpFrthy00BCh.jpg",
+    "backdropUrl": "https://image.tmdb.org/t/p/w1280/z8IPicmEKXUO4I2UDdMEqw7RqOE.jpg",
+    "overview": "O jovem estudante Light Yagami acha um caderno com poderes sobrenaturais, chamado Death Note, no qual é possível matar uma pessoa apenas escrevendo seu nome no caderno. Quando o descobre, Light tenta eliminar todos os criminosos do mundo e dar à sociedade um mundo livre do mal. Mas seus planos começam a sair de rumo quando o detetive L resolve contrariar Light.",
+    "voteAverage": 8.612,
+    "releaseYear": "2006"
+  },
+  {
+    "id": "seasonpart-death-note-s1-p2",
+    "seasonPart": 2,
+    "firstEpisode": 6,
+    "lastEpisode": 10,
+    "type": "series",
+    "title": "Parte 2",
+    "series": "Death Note",
+    "tmdbTitle": "Death Note",
+    "season": 1,
+    "episode": 0,
+    "year": 2006,
+    "tmdbType": "tv",
+    "genres": [
+      "Animação",
+      "Mistério",
+      "Sci-Fi & Fantasy"
+    ],
+    "vimeoParts": [
+      {
+        "part": 1,
+        "url": "https://player.vimeo.com/video/1258095516"
+      }
+    ],
+    "vimeoUrl": "https://player.vimeo.com/video/1258095516",
+    "tmdbId": 13916,
+    "posterUrl": "https://image.tmdb.org/t/p/w500/mQABf5KFAMD0hLOdpFrthy00BCh.jpg",
+    "backdropUrl": "https://image.tmdb.org/t/p/w1280/z8IPicmEKXUO4I2UDdMEqw7RqOE.jpg",
+    "overview": "O jovem estudante Light Yagami acha um caderno com poderes sobrenaturais, chamado Death Note, no qual é possível matar uma pessoa apenas escrevendo seu nome no caderno. Quando o descobre, Light tenta eliminar todos os criminosos do mundo e dar à sociedade um mundo livre do mal. Mas seus planos começam a sair de rumo quando o detetive L resolve contrariar Light.",
+    "voteAverage": 8.612,
+    "releaseYear": "2006"
+  },
+  {
+    "id": "seasonpart-death-note-s1-p3",
+    "seasonPart": 3,
+    "firstEpisode": 11,
+    "lastEpisode": 15,
+    "type": "series",
+    "title": "Parte 3",
+    "series": "Death Note",
+    "tmdbTitle": "Death Note",
+    "season": 1,
+    "episode": 0,
+    "year": 2006,
+    "tmdbType": "tv",
+    "genres": [
+      "Animação",
+      "Mistério",
+      "Sci-Fi & Fantasy"
+    ],
+    "vimeoParts": [
+      {
+        "part": 1,
+        "url": "https://player.vimeo.com/video/1258096555"
+      }
+    ],
+    "vimeoUrl": "https://player.vimeo.com/video/1258096555",
+    "tmdbId": 13916,
+    "posterUrl": "https://image.tmdb.org/t/p/w500/mQABf5KFAMD0hLOdpFrthy00BCh.jpg",
+    "backdropUrl": "https://image.tmdb.org/t/p/w1280/z8IPicmEKXUO4I2UDdMEqw7RqOE.jpg",
+    "overview": "O jovem estudante Light Yagami acha um caderno com poderes sobrenaturais, chamado Death Note, no qual é possível matar uma pessoa apenas escrevendo seu nome no caderno. Quando o descobre, Light tenta eliminar todos os criminosos do mundo e dar à sociedade um mundo livre do mal. Mas seus planos começam a sair de rumo quando o detetive L resolve contrariar Light.",
+    "voteAverage": 8.612,
+    "releaseYear": "2006"
   }
 ]
