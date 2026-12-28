@@ -8244,5 +8244,37 @@
     "overview": "Criado isolado nas montanhas, Son Goku é um garoto de força extraordinária, coração puro e completo desconhecimento do mundo além de sua casa. Sua vida muda ao conhecer Bulma, uma jovem inventora à procura das sete Esferas do Dragão, artefatos capazes de invocar Shenlong e realizar qualquer desejo. O que começa como uma busca pelas esferas leva Goku a descobrir um mundo de mestres, rivais, torneios e inimigos cada vez mais perigosos. Entre amizades e batalhas que moldam seu caminho, o garoto das montanhas cresce como lutador enquanto enfrenta aqueles que desejam usar o poder das Esferas do Dragão para seus próprios fins.",
     "voteAverage": 8.3,
     "releaseYear": "1986"
+  },
+  {
+    "id": "mov-tmdb-347201",
+    "type": "movie",
+    "title": "Boruto: Naruto the Movie",
+    "series": "",
+    "season": 0,
+    "episode": 0,
+    "year": 2015,
+    "tmdbType": "movie",
+    "mediaParts": [
+      {
+        "part": 1,
+        "url": "https://cdn-sv01.maximaimg.online/stream/n/naruto-shippuden-filmes-dublado/08.mp4/index.m3u8"
+      }
+    ],
+    "mediaUrl": "https://cdn-sv01.maximaimg.online/stream/n/naruto-shippuden-filmes-dublado/08.mp4/index.m3u8",
+    "primarySourceKind": "media",
+    "tmdbId": 347201,
+    "tmdbTitle": "Boruto: Naruto O Filme",
+    "overview": "Boruto é o filho do sétimo Hokage e o rejeita completamente como pai. Além disso, ele espera superar Naruto, que é respeitado como um herói. Ele acaba por encontrar o amigo do seu pai, Sasuke, e pede para se tornar seu… aprendiz?!?",
+    "voteAverage": 7.457,
+    "posterUrl": "https://image.tmdb.org/t/p/w500/dDQKCkJk19ewY6a4PbzMNNcztAi.jpg",
+    "backdropUrl": "https://image.tmdb.org/t/p/w1280/vEiDUw5a1wDZVR3PjZaq8AXhF3r.jpg",
+    "releaseYear": "2015",
+    "genres": [
+      "Aventura",
+      "Ação",
+      "Animação",
+      "Comédia",
+      "Fantasia"
+    ]
   }
 ]
