@@ -8972,5 +8972,677 @@
     "backdropUrl": "https://image.tmdb.org/t/p/w1280/mEj5Sao5fNu23TaXwUEEraPu23s.jpg",
     "voteAverage": 7,
     "releaseYear": "2002"
+  },
+  {
+    "id": "ep-kakegurui-s01-e001",
+    "type": "series",
+    "title": "Episódio 1",
+    "series": "kakegurui",
+    "tmdbTitle": "Kakegurui",
+    "season": 1,
+    "episode": 1,
+    "year": 0,
+    "tmdbType": "tv",
+    "genres": [
+      "Drama",
+      "Mistério"
+    ],
+    "bloggerParts": [
+      {
+        "part": 1,
+        "url": "https://www.blogger.com/video.g?token=AD6v5dx_EGC7GsovipTfIsQbfcWWdqAQfz9oLynI_CAoE--N0Yf2SxQstcKUtPCx2HDq1wzOrHlc_s74zMmRntzu5nfe7EVTRNGsG2fWa4bOTMI91bBxUETIypEo2suJLUKvqHMPFPM"
+      }
+    ],
+    "primarySourceKind": "blogger",
+    "tmdbId": 76409,
+    "posterUrl": "https://image.tmdb.org/t/p/w500/2giTO8vhQUM7dchzc8ARjvEopsT.jpg",
+    "backdropUrl": "https://image.tmdb.org/t/p/w1280/6DZ6Yqr9uphYyK6RRoIaiETi5LK.jpg",
+    "overview": "Academia Privada Hyakkaou. Uma instituição para os privilegiados com um currículo muito peculiar. Não é uma proeza atlética ou inteligência recebida por livros que o mantém à frente. É ao ler seu oponente. Quer melhor maneira de aprimorar essas habilidades do que com um currículo rigoroso de apostas? Aqui, os vencedores vivem como reis e os perdedores são colocados através do espremedor.",
+    "voteAverage": 7.7,
+    "releaseYear": "2018"
+  },
+  {
+    "id": "ep-kakegurui-s01-e002",
+    "type": "series",
+    "title": "Episódio 2",
+    "series": "kakegurui",
+    "tmdbTitle": "Kakegurui",
+    "season": 1,
+    "episode": 2,
+    "year": 0,
+    "tmdbType": "tv",
+    "genres": [
+      "Drama",
+      "Mistério"
+    ],
+    "bloggerParts": [
+      {
+        "part": 1,
+        "url": "https://www.blogger.com/video.g?token=AD6v5dyyVxBzPUJJKnclYo49bDTsZOgB1AgZAVswwkvJcROarGoNO8dGSbQmLgDA1Maa82714MyEfUUn3x0fO885M0pCgh64bU40sFYtFHEBj66fkvkXc8PldEzwKGkewWGmgZAukQ"
+      }
+    ],
+    "primarySourceKind": "blogger",
+    "tmdbId": 76409,
+    "posterUrl": "https://image.tmdb.org/t/p/w500/2giTO8vhQUM7dchzc8ARjvEopsT.jpg",
+    "backdropUrl": "https://image.tmdb.org/t/p/w1280/6DZ6Yqr9uphYyK6RRoIaiETi5LK.jpg",
+    "overview": "Academia Privada Hyakkaou. Uma instituição para os privilegiados com um currículo muito peculiar. Não é uma proeza atlética ou inteligência recebida por livros que o mantém à frente. É ao ler seu oponente. Quer melhor maneira de aprimorar essas habilidades do que com um currículo rigoroso de apostas? Aqui, os vencedores vivem como reis e os perdedores são colocados através do espremedor.",
+    "voteAverage": 7.7,
+    "releaseYear": "2018"
+  },
+  {
+    "id": "ep-kakegurui-s01-e003",
+    "type": "series",
+    "title": "Episódio 3",
+    "series": "kakegurui",
+    "tmdbTitle": "Kakegurui",
+    "season": 1,
+    "episode": 3,
+    "year": 0,
+    "tmdbType": "tv",
+    "genres": [
+      "Drama",
+      "Mistério"
+    ],
+    "bloggerParts": [
+      {
+        "part": 1,
+        "url": "https://www.blogger.com/video.g?token=AD6v5dwen26CG0EfGm7TTvR9THzucUMRya-Z6Ec9VWIPYA2KF32eA8wTB2_26P_8k-2rsEBsgA2VSoLwIoCpFsqNTxkhioyISL3DwGLN-Olrzh6hAlGj0f6S5HMJH_dx1tTDS65Kio1Y"
+      }
+    ],
+    "primarySourceKind": "blogger",
+    "tmdbId": 76409,
+    "posterUrl": "https://image.tmdb.org/t/p/w500/2giTO8vhQUM7dchzc8ARjvEopsT.jpg",
+    "backdropUrl": "https://image.tmdb.org/t/p/w1280/6DZ6Yqr9uphYyK6RRoIaiETi5LK.jpg",
+    "overview": "Academia Privada Hyakkaou. Uma instituição para os privilegiados com um currículo muito peculiar. Não é uma proeza atlética ou inteligência recebida por livros que o mantém à frente. É ao ler seu oponente. Quer melhor maneira de aprimorar essas habilidades do que com um currículo rigoroso de apostas? Aqui, os vencedores vivem como reis e os perdedores são colocados através do espremedor.",
+    "voteAverage": 7.7,
+    "releaseYear": "2018"
+  },
+  {
+    "id": "ep-kakegurui-s01-e004",
+    "type": "series",
+    "title": "Episódio 4",
+    "series": "kakegurui",
+    "tmdbTitle": "Kakegurui",
+    "season": 1,
+    "episode": 4,
+    "year": 0,
+    "tmdbType": "tv",
+    "genres": [
+      "Drama",
+      "Mistério"
+    ],
+    "bloggerParts": [
+      {
+        "part": 1,
+        "url": "https://www.blogger.com/video.g?token=AD6v5dyl7PuqeBFoVzACRfMvV1UNAzsTrILx7J5wQzRzkVsMEHQsffUz88NI6s3H3Jdnou5xVMbPRuE3PTF6RQPZoOlWPvsrZ5-GUeYfwY5oZjufqZU2x1XpMTfiEEBGOvZxsIkhec8"
+      }
+    ],
+    "primarySourceKind": "blogger",
+    "tmdbId": 76409,
+    "posterUrl": "https://image.tmdb.org/t/p/w500/2giTO8vhQUM7dchzc8ARjvEopsT.jpg",
+    "backdropUrl": "https://image.tmdb.org/t/p/w1280/6DZ6Yqr9uphYyK6RRoIaiETi5LK.jpg",
+    "overview": "Academia Privada Hyakkaou. Uma instituição para os privilegiados com um currículo muito peculiar. Não é uma proeza atlética ou inteligência recebida por livros que o mantém à frente. É ao ler seu oponente. Quer melhor maneira de aprimorar essas habilidades do que com um currículo rigoroso de apostas? Aqui, os vencedores vivem como reis e os perdedores são colocados através do espremedor.",
+    "voteAverage": 7.7,
+    "releaseYear": "2018"
+  },
+  {
+    "id": "ep-kakegurui-s01-e005",
+    "type": "series",
+    "title": "Episódio 5",
+    "series": "kakegurui",
+    "tmdbTitle": "Kakegurui",
+    "season": 1,
+    "episode": 5,
+    "year": 0,
+    "tmdbType": "tv",
+    "genres": [
+      "Drama",
+      "Mistério"
+    ],
+    "bloggerParts": [
+      {
+        "part": 1,
+        "url": "https://www.blogger.com/video.g?token=AD6v5dwu8AoeYgw5ABj7Pt2fRbMXMp7rpr0CydMp5N8NXPeP2rumFIfqciOhbYVEwpecqbwtX6dz3GJFu8aWISfcDmodk9uVE7SSpdt28hflmRD-RUr6P_kw4E2KQJ_tJ-5PUpZA5gOn"
+      }
+    ],
+    "primarySourceKind": "blogger",
+    "tmdbId": 76409,
+    "posterUrl": "https://image.tmdb.org/t/p/w500/2giTO8vhQUM7dchzc8ARjvEopsT.jpg",
+    "backdropUrl": "https://image.tmdb.org/t/p/w1280/6DZ6Yqr9uphYyK6RRoIaiETi5LK.jpg",
+    "overview": "Academia Privada Hyakkaou. Uma instituição para os privilegiados com um currículo muito peculiar. Não é uma proeza atlética ou inteligência recebida por livros que o mantém à frente. É ao ler seu oponente. Quer melhor maneira de aprimorar essas habilidades do que com um currículo rigoroso de apostas? Aqui, os vencedores vivem como reis e os perdedores são colocados através do espremedor.",
+    "voteAverage": 7.7,
+    "releaseYear": "2018"
+  },
+  {
+    "id": "ep-kakegurui-s01-e006",
+    "type": "series",
+    "title": "Episódio 6",
+    "series": "kakegurui",
+    "tmdbTitle": "Kakegurui",
+    "season": 1,
+    "episode": 6,
+    "year": 0,
+    "tmdbType": "tv",
+    "genres": [
+      "Drama",
+      "Mistério"
+    ],
+    "bloggerParts": [
+      {
+        "part": 1,
+        "url": "https://www.blogger.com/video.g?token=AD6v5dxv8RJMv0S13P_hGgdZ1ISMbxUnWiAYamoflYzgMBoFXgD6TeSh9rCJGZxmTm9DFWmHmbUormv4_dtiy-kKP7NLCXWuY8Nq3R75RHAxH4Z2I2fWrRQqZhORLn90ZLISHi5xR_o"
+      }
+    ],
+    "primarySourceKind": "blogger",
+    "tmdbId": 76409,
+    "posterUrl": "https://image.tmdb.org/t/p/w500/2giTO8vhQUM7dchzc8ARjvEopsT.jpg",
+    "backdropUrl": "https://image.tmdb.org/t/p/w1280/6DZ6Yqr9uphYyK6RRoIaiETi5LK.jpg",
+    "overview": "Academia Privada Hyakkaou. Uma instituição para os privilegiados com um currículo muito peculiar. Não é uma proeza atlética ou inteligência recebida por livros que o mantém à frente. É ao ler seu oponente. Quer melhor maneira de aprimorar essas habilidades do que com um currículo rigoroso de apostas? Aqui, os vencedores vivem como reis e os perdedores são colocados através do espremedor.",
+    "voteAverage": 7.7,
+    "releaseYear": "2018"
+  },
+  {
+    "id": "ep-kakegurui-s01-e007",
+    "type": "series",
+    "title": "Episódio 7",
+    "series": "kakegurui",
+    "tmdbTitle": "Kakegurui",
+    "season": 1,
+    "episode": 7,
+    "year": 0,
+    "tmdbType": "tv",
+    "genres": [
+      "Drama",
+      "Mistério"
+    ],
+    "bloggerParts": [
+      {
+        "part": 1,
+        "url": "https://www.blogger.com/video.g?token=AD6v5dz6gG8slApNRHyD7raqJxQslmGqtd2stNIJU6MBn-Fzggm-pUfJYQKBiJyEujQdOvmMZhFcIRmRHNXG2zXSlyQgIVq0shY9fgCb_H7Y0UyKEUy7HzKeA-9NeTnMuD-ym4dwu4I"
+      }
+    ],
+    "primarySourceKind": "blogger",
+    "tmdbId": 76409,
+    "posterUrl": "https://image.tmdb.org/t/p/w500/2giTO8vhQUM7dchzc8ARjvEopsT.jpg",
+    "backdropUrl": "https://image.tmdb.org/t/p/w1280/6DZ6Yqr9uphYyK6RRoIaiETi5LK.jpg",
+    "overview": "Academia Privada Hyakkaou. Uma instituição para os privilegiados com um currículo muito peculiar. Não é uma proeza atlética ou inteligência recebida por livros que o mantém à frente. É ao ler seu oponente. Quer melhor maneira de aprimorar essas habilidades do que com um currículo rigoroso de apostas? Aqui, os vencedores vivem como reis e os perdedores são colocados através do espremedor.",
+    "voteAverage": 7.7,
+    "releaseYear": "2018"
+  },
+  {
+    "id": "ep-kakegurui-s01-e008",
+    "type": "series",
+    "title": "Episódio 8",
+    "series": "kakegurui",
+    "tmdbTitle": "Kakegurui",
+    "season": 1,
+    "episode": 8,
+    "year": 0,
+    "tmdbType": "tv",
+    "genres": [
+      "Drama",
+      "Mistério"
+    ],
+    "bloggerParts": [
+      {
+        "part": 1,
+        "url": "https://www.blogger.com/video.g?token=AD6v5dx06GRRrsnxqJX_-3b-5UFDvyY6uib1hExfFYOXWQzV-knUbVsORm5xBcpxB8tGDgnaat2DMmYtpdzrGONai6PqXMdjNPHtH8mmxfyMrvZL1r5mkvujKscX-Nk1sOuqnjL9Lhg"
+      }
+    ],
+    "primarySourceKind": "blogger",
+    "tmdbId": 76409,
+    "posterUrl": "https://image.tmdb.org/t/p/w500/2giTO8vhQUM7dchzc8ARjvEopsT.jpg",
+    "backdropUrl": "https://image.tmdb.org/t/p/w1280/6DZ6Yqr9uphYyK6RRoIaiETi5LK.jpg",
+    "overview": "Academia Privada Hyakkaou. Uma instituição para os privilegiados com um currículo muito peculiar. Não é uma proeza atlética ou inteligência recebida por livros que o mantém à frente. É ao ler seu oponente. Quer melhor maneira de aprimorar essas habilidades do que com um currículo rigoroso de apostas? Aqui, os vencedores vivem como reis e os perdedores são colocados através do espremedor.",
+    "voteAverage": 7.7,
+    "releaseYear": "2018"
+  },
+  {
+    "id": "ep-kakegurui-s01-e009",
+    "type": "series",
+    "title": "Episódio 9",
+    "series": "kakegurui",
+    "tmdbTitle": "Kakegurui",
+    "season": 1,
+    "episode": 9,
+    "year": 0,
+    "tmdbType": "tv",
+    "genres": [
+      "Drama",
+      "Mistério"
+    ],
+    "bloggerParts": [
+      {
+        "part": 1,
+        "url": "https://www.blogger.com/video.g?token=AD6v5dzpMpq_xCeI8ajX4sagaRXTs50tnxS7ajwvAkfobQS7U7ocpWo9GbqSD4iNZHCozOKZVuX4IFjoh5LjcnlS9aVjAA7EWnQ-2fGJcPhox-VQmf14gBJAC-cDiARlVpQPahyNLRE"
+      }
+    ],
+    "primarySourceKind": "blogger",
+    "tmdbId": 76409,
+    "posterUrl": "https://image.tmdb.org/t/p/w500/2giTO8vhQUM7dchzc8ARjvEopsT.jpg",
+    "backdropUrl": "https://image.tmdb.org/t/p/w1280/6DZ6Yqr9uphYyK6RRoIaiETi5LK.jpg",
+    "overview": "Academia Privada Hyakkaou. Uma instituição para os privilegiados com um currículo muito peculiar. Não é uma proeza atlética ou inteligência recebida por livros que o mantém à frente. É ao ler seu oponente. Quer melhor maneira de aprimorar essas habilidades do que com um currículo rigoroso de apostas? Aqui, os vencedores vivem como reis e os perdedores são colocados através do espremedor.",
+    "voteAverage": 7.7,
+    "releaseYear": "2018"
+  },
+  {
+    "id": "ep-kakegurui-s01-e010",
+    "type": "series",
+    "title": "Episódio 10",
+    "series": "kakegurui",
+    "tmdbTitle": "Kakegurui",
+    "season": 1,
+    "episode": 10,
+    "year": 0,
+    "tmdbType": "tv",
+    "genres": [
+      "Drama",
+      "Mistério"
+    ],
+    "bloggerParts": [
+      {
+        "part": 1,
+        "url": "https://www.blogger.com/video.g?token=AD6v5dxH44CLyENjBP0KeXueNW_y1gHLhm2TMB7K6HCzuGc3mqF9pwd1NFpD9U4MAVAIvdMsYpO_QcxVSK7LsYDTYEBhih0_BrDx_zrC4Pcs-kRnqL7EP9TT3FIz9TjNQinOs5SQbw"
+      }
+    ],
+    "primarySourceKind": "blogger",
+    "tmdbId": 76409,
+    "posterUrl": "https://image.tmdb.org/t/p/w500/2giTO8vhQUM7dchzc8ARjvEopsT.jpg",
+    "backdropUrl": "https://image.tmdb.org/t/p/w1280/6DZ6Yqr9uphYyK6RRoIaiETi5LK.jpg",
+    "overview": "Academia Privada Hyakkaou. Uma instituição para os privilegiados com um currículo muito peculiar. Não é uma proeza atlética ou inteligência recebida por livros que o mantém à frente. É ao ler seu oponente. Quer melhor maneira de aprimorar essas habilidades do que com um currículo rigoroso de apostas? Aqui, os vencedores vivem como reis e os perdedores são colocados através do espremedor.",
+    "voteAverage": 7.7,
+    "releaseYear": "2018"
+  },
+  {
+    "id": "ep-kakegurui-s01-e011",
+    "type": "series",
+    "title": "Episódio 11",
+    "series": "kakegurui",
+    "tmdbTitle": "Kakegurui",
+    "season": 1,
+    "episode": 11,
+    "year": 0,
+    "tmdbType": "tv",
+    "genres": [
+      "Drama",
+      "Mistério"
+    ],
+    "bloggerParts": [
+      {
+        "part": 1,
+        "url": "https://www.blogger.com/video.g?token=AD6v5dyHDigYiD1-HtdY39-C20j-JrvUlZnhoCcmk-DAGaBagqf-Nt-FGtT3LVpmAgvsct19S1gg9pxt5jtxshDDhjwuwTPY0IO58uts65Sw7z64teHR25ulHCKyR-Ba5yBDDl2CyRIY"
+      }
+    ],
+    "primarySourceKind": "blogger",
+    "tmdbId": 76409,
+    "posterUrl": "https://image.tmdb.org/t/p/w500/2giTO8vhQUM7dchzc8ARjvEopsT.jpg",
+    "backdropUrl": "https://image.tmdb.org/t/p/w1280/6DZ6Yqr9uphYyK6RRoIaiETi5LK.jpg",
+    "overview": "Academia Privada Hyakkaou. Uma instituição para os privilegiados com um currículo muito peculiar. Não é uma proeza atlética ou inteligência recebida por livros que o mantém à frente. É ao ler seu oponente. Quer melhor maneira de aprimorar essas habilidades do que com um currículo rigoroso de apostas? Aqui, os vencedores vivem como reis e os perdedores são colocados através do espremedor.",
+    "voteAverage": 7.7,
+    "releaseYear": "2018"
+  },
+  {
+    "id": "ep-kakegurui-s01-e012",
+    "type": "series",
+    "title": "Episódio 12",
+    "series": "kakegurui",
+    "tmdbTitle": "Kakegurui",
+    "season": 1,
+    "episode": 12,
+    "year": 0,
+    "tmdbType": "tv",
+    "genres": [
+      "Drama",
+      "Mistério"
+    ],
+    "bloggerParts": [
+      {
+        "part": 1,
+        "url": "https://www.blogger.com/video.g?token=AD6v5dwyq1RuztGL8SA5LFtjTOUXavUNYrGWUUH_FlhBM6-0ixHtR1Iw_LstlooOVWrgGPv5E08SkS0vkosSsN4pgkAfOyzgxqQS-QpSojeVtOGat258ujtX1wAmt5Qv9Olpspy-D9k"
+      }
+    ],
+    "primarySourceKind": "blogger",
+    "tmdbId": 76409,
+    "posterUrl": "https://image.tmdb.org/t/p/w500/2giTO8vhQUM7dchzc8ARjvEopsT.jpg",
+    "backdropUrl": "https://image.tmdb.org/t/p/w1280/6DZ6Yqr9uphYyK6RRoIaiETi5LK.jpg",
+    "overview": "Academia Privada Hyakkaou. Uma instituição para os privilegiados com um currículo muito peculiar. Não é uma proeza atlética ou inteligência recebida por livros que o mantém à frente. É ao ler seu oponente. Quer melhor maneira de aprimorar essas habilidades do que com um currículo rigoroso de apostas? Aqui, os vencedores vivem como reis e os perdedores são colocados através do espremedor.",
+    "voteAverage": 7.7,
+    "releaseYear": "2018"
+  },
+  {
+    "id": "ep-kakegurui-s02-e001",
+    "type": "series",
+    "title": "Episódio 1",
+    "series": "kakegurui",
+    "tmdbTitle": "Kakegurui",
+    "season": 2,
+    "episode": 1,
+    "year": 0,
+    "tmdbType": "tv",
+    "genres": [
+      "Drama",
+      "Mistério"
+    ],
+    "bloggerParts": [
+      {
+        "part": 1,
+        "url": "https://www.blogger.com/video.g?token=AD6v5dy7wtnHdiebhwlsUmngx6N4SrpdIPcvlxTswxF4Xez7lH15PLVV6-75lfjlEWyuYFOYWifneZujFObg-qBpADWK_rzssQBgAOLoB3GuajWkfa_MdhoIdKagMiyrSs0EFKWseEY"
+      }
+    ],
+    "primarySourceKind": "blogger",
+    "tmdbId": 76409,
+    "posterUrl": "https://image.tmdb.org/t/p/w500/2giTO8vhQUM7dchzc8ARjvEopsT.jpg",
+    "backdropUrl": "https://image.tmdb.org/t/p/w1280/6DZ6Yqr9uphYyK6RRoIaiETi5LK.jpg",
+    "overview": "Academia Privada Hyakkaou. Uma instituição para os privilegiados com um currículo muito peculiar. Não é uma proeza atlética ou inteligência recebida por livros que o mantém à frente. É ao ler seu oponente. Quer melhor maneira de aprimorar essas habilidades do que com um currículo rigoroso de apostas? Aqui, os vencedores vivem como reis e os perdedores são colocados através do espremedor.",
+    "voteAverage": 7.7,
+    "releaseYear": "2018"
+  },
+  {
+    "id": "ep-kakegurui-s02-e002",
+    "type": "series",
+    "title": "Episódio 2",
+    "series": "kakegurui",
+    "tmdbTitle": "Kakegurui",
+    "season": 2,
+    "episode": 2,
+    "year": 0,
+    "tmdbType": "tv",
+    "genres": [
+      "Drama",
+      "Mistério"
+    ],
+    "bloggerParts": [
+      {
+        "part": 1,
+        "url": "https://www.blogger.com/video.g?token=AD6v5dxC9eOjSzCbySzyNJLny4poacOwktAkjIIYbaOFgNIcuFSSIBM_Z8kZ2x_DvQjkgOSQp7jWJUG7o593495WpN3u91hZGoxlhapqih4q_lnFdePzSpqSC8wyPHl1Ech_USFMgc8"
+      }
+    ],
+    "primarySourceKind": "blogger",
+    "tmdbId": 76409,
+    "posterUrl": "https://image.tmdb.org/t/p/w500/2giTO8vhQUM7dchzc8ARjvEopsT.jpg",
+    "backdropUrl": "https://image.tmdb.org/t/p/w1280/6DZ6Yqr9uphYyK6RRoIaiETi5LK.jpg",
+    "overview": "Academia Privada Hyakkaou. Uma instituição para os privilegiados com um currículo muito peculiar. Não é uma proeza atlética ou inteligência recebida por livros que o mantém à frente. É ao ler seu oponente. Quer melhor maneira de aprimorar essas habilidades do que com um currículo rigoroso de apostas? Aqui, os vencedores vivem como reis e os perdedores são colocados através do espremedor.",
+    "voteAverage": 7.7,
+    "releaseYear": "2018"
+  },
+  {
+    "id": "ep-kakegurui-s02-e003",
+    "type": "series",
+    "title": "Episódio 3",
+    "series": "kakegurui",
+    "tmdbTitle": "Kakegurui",
+    "season": 2,
+    "episode": 3,
+    "year": 0,
+    "tmdbType": "tv",
+    "genres": [
+      "Drama",
+      "Mistério"
+    ],
+    "bloggerParts": [
+      {
+        "part": 1,
+        "url": "https://www.blogger.com/video.g?token=AD6v5dybYZeYaR_hPI7vz315DzSRbX299Zr4L4dzjFh0FXsbzPQMT9ubuWM8-maFt2fHQ6jqeqtoF5uW0dUup4q9rAoHYSf2yg-kklz9NWDVF6Z-4um2kJ86PtSPWVwaKqtPVtpslGk"
+      }
+    ],
+    "primarySourceKind": "blogger",
+    "tmdbId": 76409,
+    "posterUrl": "https://image.tmdb.org/t/p/w500/2giTO8vhQUM7dchzc8ARjvEopsT.jpg",
+    "backdropUrl": "https://image.tmdb.org/t/p/w1280/6DZ6Yqr9uphYyK6RRoIaiETi5LK.jpg",
+    "overview": "Academia Privada Hyakkaou. Uma instituição para os privilegiados com um currículo muito peculiar. Não é uma proeza atlética ou inteligência recebida por livros que o mantém à frente. É ao ler seu oponente. Quer melhor maneira de aprimorar essas habilidades do que com um currículo rigoroso de apostas? Aqui, os vencedores vivem como reis e os perdedores são colocados através do espremedor.",
+    "voteAverage": 7.7,
+    "releaseYear": "2018"
+  },
+  {
+    "id": "ep-kakegurui-s02-e004",
+    "type": "series",
+    "title": "Episódio 4",
+    "series": "kakegurui",
+    "tmdbTitle": "Kakegurui",
+    "season": 2,
+    "episode": 4,
+    "year": 0,
+    "tmdbType": "tv",
+    "genres": [
+      "Drama",
+      "Mistério"
+    ],
+    "bloggerParts": [
+      {
+        "part": 1,
+        "url": "https://www.blogger.com/video.g?token=AD6v5dyRUOwLz95JEOTjj0c5judKS3zEfo1Lb8rLSpUa7AYmbTKPNv-DSHyCUtn648tBsF8lDlWMfloI8ppRLsYcDQ4q1xERpVWGOI8QbdE5hOAQSA6Uo1NV8dN-cZNSKhtXXTQDGtSd"
+      }
+    ],
+    "primarySourceKind": "blogger",
+    "tmdbId": 76409,
+    "posterUrl": "https://image.tmdb.org/t/p/w500/2giTO8vhQUM7dchzc8ARjvEopsT.jpg",
+    "backdropUrl": "https://image.tmdb.org/t/p/w1280/6DZ6Yqr9uphYyK6RRoIaiETi5LK.jpg",
+    "overview": "Academia Privada Hyakkaou. Uma instituição para os privilegiados com um currículo muito peculiar. Não é uma proeza atlética ou inteligência recebida por livros que o mantém à frente. É ao ler seu oponente. Quer melhor maneira de aprimorar essas habilidades do que com um currículo rigoroso de apostas? Aqui, os vencedores vivem como reis e os perdedores são colocados através do espremedor.",
+    "voteAverage": 7.7,
+    "releaseYear": "2018"
+  },
+  {
+    "id": "ep-kakegurui-s02-e005",
+    "type": "series",
+    "title": "Episódio 5",
+    "series": "kakegurui",
+    "tmdbTitle": "Kakegurui",
+    "season": 2,
+    "episode": 5,
+    "year": 0,
+    "tmdbType": "tv",
+    "genres": [
+      "Drama",
+      "Mistério"
+    ],
+    "bloggerParts": [
+      {
+        "part": 1,
+        "url": "https://www.blogger.com/video.g?token=AD6v5dyD5lnKHDekrMfti2jVHE4xQ8jzSz26Us-x8RiUG6uZnqla7SVcQ51EsmBMIxhDtbDBySt3CRhvzd-ng6vcsGaHItkMQ8x8CiF56hH4rx0imiaX_9NKy1cxtEAgCFrNX5UgnX_D"
+      }
+    ],
+    "primarySourceKind": "blogger",
+    "tmdbId": 76409,
+    "posterUrl": "https://image.tmdb.org/t/p/w500/2giTO8vhQUM7dchzc8ARjvEopsT.jpg",
+    "backdropUrl": "https://image.tmdb.org/t/p/w1280/6DZ6Yqr9uphYyK6RRoIaiETi5LK.jpg",
+    "overview": "Academia Privada Hyakkaou. Uma instituição para os privilegiados com um currículo muito peculiar. Não é uma proeza atlética ou inteligência recebida por livros que o mantém à frente. É ao ler seu oponente. Quer melhor maneira de aprimorar essas habilidades do que com um currículo rigoroso de apostas? Aqui, os vencedores vivem como reis e os perdedores são colocados através do espremedor.",
+    "voteAverage": 7.7,
+    "releaseYear": "2018"
+  },
+  {
+    "id": "ep-kakegurui-s02-e006",
+    "type": "series",
+    "title": "Episódio 6",
+    "series": "kakegurui",
+    "tmdbTitle": "Kakegurui",
+    "season": 2,
+    "episode": 6,
+    "year": 0,
+    "tmdbType": "tv",
+    "genres": [
+      "Drama",
+      "Mistério"
+    ],
+    "bloggerParts": [
+      {
+        "part": 1,
+        "url": "https://www.blogger.com/video.g?token=AD6v5dxjvd3esJKIzp8MWgzn8p5_HDdCEFizEGJNrIegAld4IocUhgLWS1NrupDZm5gLy06L6Mabw4A9gRgAj5Po3dqtxAPwdduFFOwD8wZRPE9PhwN7YvztTsePPaxO-cGNhiyRbvs"
+      }
+    ],
+    "primarySourceKind": "blogger",
+    "tmdbId": 76409,
+    "posterUrl": "https://image.tmdb.org/t/p/w500/2giTO8vhQUM7dchzc8ARjvEopsT.jpg",
+    "backdropUrl": "https://image.tmdb.org/t/p/w1280/6DZ6Yqr9uphYyK6RRoIaiETi5LK.jpg",
+    "overview": "Academia Privada Hyakkaou. Uma instituição para os privilegiados com um currículo muito peculiar. Não é uma proeza atlética ou inteligência recebida por livros que o mantém à frente. É ao ler seu oponente. Quer melhor maneira de aprimorar essas habilidades do que com um currículo rigoroso de apostas? Aqui, os vencedores vivem como reis e os perdedores são colocados através do espremedor.",
+    "voteAverage": 7.7,
+    "releaseYear": "2018"
+  },
+  {
+    "id": "ep-kakegurui-s02-e007",
+    "type": "series",
+    "title": "Episódio 7",
+    "series": "kakegurui",
+    "tmdbTitle": "Kakegurui",
+    "season": 2,
+    "episode": 7,
+    "year": 0,
+    "tmdbType": "tv",
+    "genres": [
+      "Drama",
+      "Mistério"
+    ],
+    "bloggerParts": [
+      {
+        "part": 1,
+        "url": "https://www.blogger.com/video.g?token=AD6v5dzmnAKDOWTTONK1ngYL7TAcy1trxaklA7_iXjdk_ga0gpRbSE6ozI8zde5WMOf675WOS2FwHXjfUFWEyABSis4yUcpXk2yxz6XrYu1aOqNKbfdjWX8jCnOxhI0oOSGktTwaXx4"
+      }
+    ],
+    "primarySourceKind": "blogger",
+    "tmdbId": 76409,
+    "posterUrl": "https://image.tmdb.org/t/p/w500/2giTO8vhQUM7dchzc8ARjvEopsT.jpg",
+    "backdropUrl": "https://image.tmdb.org/t/p/w1280/6DZ6Yqr9uphYyK6RRoIaiETi5LK.jpg",
+    "overview": "Academia Privada Hyakkaou. Uma instituição para os privilegiados com um currículo muito peculiar. Não é uma proeza atlética ou inteligência recebida por livros que o mantém à frente. É ao ler seu oponente. Quer melhor maneira de aprimorar essas habilidades do que com um currículo rigoroso de apostas? Aqui, os vencedores vivem como reis e os perdedores são colocados através do espremedor.",
+    "voteAverage": 7.7,
+    "releaseYear": "2018"
+  },
+  {
+    "id": "ep-kakegurui-s02-e008",
+    "type": "series",
+    "title": "Episódio 8",
+    "series": "kakegurui",
+    "tmdbTitle": "Kakegurui",
+    "season": 2,
+    "episode": 8,
+    "year": 0,
+    "tmdbType": "tv",
+    "genres": [
+      "Drama",
+      "Mistério"
+    ],
+    "bloggerParts": [
+      {
+        "part": 1,
+        "url": "https://www.blogger.com/video.g?token=AD6v5dzkCRhdOsFpfBbufaqIgT87ZBf5PCTBCNhSJv4oK4CpW1aFfg1EgScU9Pi4g3tDdmYVvpOzq7YOcryMCWvePoGo-bMIgiwTwHvdjznu_a4Sigp63M7lSa0eSMz8zY02RuwFUsIi"
+      }
+    ],
+    "primarySourceKind": "blogger",
+    "tmdbId": 76409,
+    "posterUrl": "https://image.tmdb.org/t/p/w500/2giTO8vhQUM7dchzc8ARjvEopsT.jpg",
+    "backdropUrl": "https://image.tmdb.org/t/p/w1280/6DZ6Yqr9uphYyK6RRoIaiETi5LK.jpg",
+    "overview": "Academia Privada Hyakkaou. Uma instituição para os privilegiados com um currículo muito peculiar. Não é uma proeza atlética ou inteligência recebida por livros que o mantém à frente. É ao ler seu oponente. Quer melhor maneira de aprimorar essas habilidades do que com um currículo rigoroso de apostas? Aqui, os vencedores vivem como reis e os perdedores são colocados através do espremedor.",
+    "voteAverage": 7.7,
+    "releaseYear": "2018"
+  },
+  {
+    "id": "ep-kakegurui-s02-e009",
+    "type": "series",
+    "title": "Episódio 9",
+    "series": "kakegurui",
+    "tmdbTitle": "Kakegurui",
+    "season": 2,
+    "episode": 9,
+    "year": 0,
+    "tmdbType": "tv",
+    "genres": [
+      "Drama",
+      "Mistério"
+    ],
+    "bloggerParts": [
+      {
+        "part": 1,
+        "url": "https://www.blogger.com/video.g?token=AD6v5dwj3CH2veWUc8_4wJ1_E27toYrRUu3p_Bx3GxmjV3CET6mzuhy0PGEHxsZqCC-ckbafpzv4chIunNEeTrXW7wXnkHXozev8yY4DEHJU_Dj1ski9X52A5eAQ473RyXGheWD0Ue8"
+      }
+    ],
+    "primarySourceKind": "blogger",
+    "tmdbId": 76409,
+    "posterUrl": "https://image.tmdb.org/t/p/w500/2giTO8vhQUM7dchzc8ARjvEopsT.jpg",
+    "backdropUrl": "https://image.tmdb.org/t/p/w1280/6DZ6Yqr9uphYyK6RRoIaiETi5LK.jpg",
+    "overview": "Academia Privada Hyakkaou. Uma instituição para os privilegiados com um currículo muito peculiar. Não é uma proeza atlética ou inteligência recebida por livros que o mantém à frente. É ao ler seu oponente. Quer melhor maneira de aprimorar essas habilidades do que com um currículo rigoroso de apostas? Aqui, os vencedores vivem como reis e os perdedores são colocados através do espremedor.",
+    "voteAverage": 7.7,
+    "releaseYear": "2018"
+  },
+  {
+    "id": "ep-kakegurui-s02-e010",
+    "type": "series",
+    "title": "Episódio 10",
+    "series": "kakegurui",
+    "tmdbTitle": "Kakegurui",
+    "season": 2,
+    "episode": 10,
+    "year": 0,
+    "tmdbType": "tv",
+    "genres": [
+      "Drama",
+      "Mistério"
+    ],
+    "bloggerParts": [
+      {
+        "part": 1,
+        "url": "https://www.blogger.com/video.g?token=AD6v5dzfiD25M7vExZjfLwE-cPPP2LPOVGHIkydmdlNZigIBhHH4i9dIXOjNYUFkdzCwSk04nyuamxNUiOWh0uiDHWb-9kSxXF_5K8_GJW7gI7ysAaEWPnFkcGUqHyH9_dR-K-Ivc4DL"
+      }
+    ],
+    "primarySourceKind": "blogger",
+    "tmdbId": 76409,
+    "posterUrl": "https://image.tmdb.org/t/p/w500/2giTO8vhQUM7dchzc8ARjvEopsT.jpg",
+    "backdropUrl": "https://image.tmdb.org/t/p/w1280/6DZ6Yqr9uphYyK6RRoIaiETi5LK.jpg",
+    "overview": "Academia Privada Hyakkaou. Uma instituição para os privilegiados com um currículo muito peculiar. Não é uma proeza atlética ou inteligência recebida por livros que o mantém à frente. É ao ler seu oponente. Quer melhor maneira de aprimorar essas habilidades do que com um currículo rigoroso de apostas? Aqui, os vencedores vivem como reis e os perdedores são colocados através do espremedor.",
+    "voteAverage": 7.7,
+    "releaseYear": "2018"
+  },
+  {
+    "id": "ep-kakegurui-s02-e011",
+    "type": "series",
+    "title": "Episódio 11",
+    "series": "kakegurui",
+    "tmdbTitle": "Kakegurui",
+    "season": 2,
+    "episode": 11,
+    "year": 0,
+    "tmdbType": "tv",
+    "genres": [
+      "Drama",
+      "Mistério"
+    ],
+    "bloggerParts": [
+      {
+        "part": 1,
+        "url": "https://www.blogger.com/video.g?token=AD6v5dyn20jm6n3S_F0aTb3Z2i8A-JTqBsNJFQ6KXgPk3djSq68iw4B6t6eaUQvc7uG0KPOWOGtU23FQLYvMhZZp8bCTB3oXuem0E9jadDItvkIbi4iC5Q-Mb-wg2uPUdQspMTGhkVSA"
+      }
+    ],
+    "primarySourceKind": "blogger",
+    "tmdbId": 76409,
+    "posterUrl": "https://image.tmdb.org/t/p/w500/2giTO8vhQUM7dchzc8ARjvEopsT.jpg",
+    "backdropUrl": "https://image.tmdb.org/t/p/w1280/6DZ6Yqr9uphYyK6RRoIaiETi5LK.jpg",
+    "overview": "Academia Privada Hyakkaou. Uma instituição para os privilegiados com um currículo muito peculiar. Não é uma proeza atlética ou inteligência recebida por livros que o mantém à frente. É ao ler seu oponente. Quer melhor maneira de aprimorar essas habilidades do que com um currículo rigoroso de apostas? Aqui, os vencedores vivem como reis e os perdedores são colocados através do espremedor.",
+    "voteAverage": 7.7,
+    "releaseYear": "2018"
+  },
+  {
+    "id": "ep-kakegurui-s02-e012",
+    "type": "series",
+    "title": "Episódio 12",
+    "series": "kakegurui",
+    "tmdbTitle": "Kakegurui",
+    "season": 2,
+    "episode": 12,
+    "year": 0,
+    "tmdbType": "tv",
+    "genres": [
+      "Drama",
+      "Mistério"
+    ],
+    "bloggerParts": [
+      {
+        "part": 1,
+        "url": "https://www.blogger.com/video.g?token=AD6v5dwoIcohuC4_x4jbiY4cw3WRpbK2Wbgq2Uk4I0Uc4I3WKPxolgMJEM4QEVuD33vwlOaGfmXbp7SelCh7HlFKmca_udZcN-OF24nqmabYvQxtSSjCv7HtKnMqYLS1xJ1quL_Gw7I"
+      }
+    ],
+    "primarySourceKind": "blogger",
+    "tmdbId": 76409,
+    "posterUrl": "https://image.tmdb.org/t/p/w500/2giTO8vhQUM7dchzc8ARjvEopsT.jpg",
+    "backdropUrl": "https://image.tmdb.org/t/p/w1280/6DZ6Yqr9uphYyK6RRoIaiETi5LK.jpg",
+    "overview": "Academia Privada Hyakkaou. Uma instituição para os privilegiados com um currículo muito peculiar. Não é uma proeza atlética ou inteligência recebida por livros que o mantém à frente. É ao ler seu oponente. Quer melhor maneira de aprimorar essas habilidades do que com um currículo rigoroso de apostas? Aqui, os vencedores vivem como reis e os perdedores são colocados através do espremedor.",
+    "voteAverage": 7.7,
+    "releaseYear": "2018"
   }
 ]
