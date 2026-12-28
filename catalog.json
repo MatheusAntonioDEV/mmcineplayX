@@ -4389,36 +4389,6 @@
     "releaseYear": "1986"
   },
   {
-    "id": "ep-dragon-ball-s02-e020",
-    "type": "series",
-    "title": "Episódio 20",
-    "series": "Dragon Ball",
-    "tmdbTitle": "Dragon Ball",
-    "season": 2,
-    "episode": 20,
-    "year": 1986,
-    "tmdbType": "tv",
-    "genres": [
-      "Animação",
-      "Action & Adventure",
-      "Sci-Fi & Fantasy"
-    ],
-    "mediaParts": [
-      {
-        "part": 1,
-        "url": "https://cdn-sv01.maximaimg.online/stream/d/dragon-ball-dublado/20.mp4/index.m3u8"
-      }
-    ],
-    "mediaUrl": "https://cdn-sv01.maximaimg.online/stream/d/dragon-ball-dublado/20.mp4/index.m3u8",
-    "primarySourceKind": "media",
-    "tmdbId": 12609,
-    "posterUrl": "https://image.tmdb.org/t/p/w500/jVfewfweD5l9rVbaShAPyraVlkq.jpg",
-    "backdropUrl": "https://image.tmdb.org/t/p/w1280/30L49n4Dhn7dzuGG50GV3ybMhC3.jpg",
-    "overview": "Criado isolado nas montanhas, Son Goku é um garoto de força extraordinária, coração puro e completo desconhecimento do mundo além de sua casa. Sua vida muda ao conhecer Bulma, uma jovem inventora à procura das sete Esferas do Dragão, artefatos capazes de invocar Shenlong e realizar qualquer desejo. O que começa como uma busca pelas esferas leva Goku a descobrir um mundo de mestres, rivais, torneios e inimigos cada vez mais perigosos. Entre amizades e batalhas que moldam seu caminho, o garoto das montanhas cresce como lutador enquanto enfrenta aqueles que desejam usar o poder das Esferas do Dragão para seus próprios fins.",
-    "voteAverage": 8.3,
-    "releaseYear": "1986"
-  },
-  {
     "id": "ep-dragon-ball-s02-e021",
     "type": "series",
     "title": "Episódio 21",
