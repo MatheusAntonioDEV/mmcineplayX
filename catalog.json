@@ -22029,34 +22029,1923 @@
     "releaseYear": "2022"
   },
   {
-    "id": "mov-tmdb-1218925",
-    "type": "movie",
-    "title": "Chainsaw Man – O Filme: Arco da Reze",
-    "series": "",
-    "season": 0,
-    "episode": 0,
-    "year": 2025,
-    "tmdbType": "movie",
-    "mediaParts": [
-      {
-        "part": 1,
-        "url": "https://serv01.meusdoramas.club/jwp/index.php?url=https://1a-1791.com/video/fww1/17/s8/2/S/I/E/G/SIEGz.aaa.mp4"
-      }
-    ],
-    "mediaUrl": "https://serv01.meusdoramas.club/jwp/index.php?url=https://1a-1791.com/video/fww1/17/s8/2/S/I/E/G/SIEGz.aaa.mp4",
-    "primarySourceKind": "media",
-    "tmdbId": 1218925,
-    "tmdbTitle": "Chainsaw Man – O Filme: Arco da Reze",
-    "overview": "Denji trabalhava como Caçador de Demônios para a yakuza, tentando pagar a dívida que herdou de seus pais, até que um dia, ele é traído e morre. Em seus últimos momentos de consciência, ele forma um pacto com Pochita e essa fusão cria o Homem-Motosserra. Agora, em uma guerra brutal contra demônios, caçadores e inimigos secretos, uma garota misteriosa chamada Reze entrou em seu universo e Denji precisa enfrentar sua batalha mais perigosa até hoje, movido pelo amor em um mundo onde a sobrevivência não conhece regras.",
-    "voteAverage": 8.554,
-    "posterUrl": "https://image.tmdb.org/t/p/w500/tj1XhCQ2Rw2sT2o7lIdqPIYvjsx.jpg",
-    "backdropUrl": "https://image.tmdb.org/t/p/w1280/gqTz24ZRsCP6AKjARmEivY7m0cK.jpg",
-    "releaseYear": "2025",
+    "id": "ep-fullmetal-alchemist-brotherhood-s01-e001",
+    "type": "series",
+    "title": "O Alquimista de Aço",
+    "series": "Fullmetal Alchemist: Brotherhood",
+    "tmdbTitle": "Fullmetal Alchemist: Brotherhood",
+    "season": 1,
+    "episode": 1,
+    "year": 0,
+    "tmdbType": "tv",
     "genres": [
       "Animação",
-      "Ação",
-      "Romance",
-      "Fantasia"
-    ]
+      "Action & Adventure",
+      "Sci-Fi & Fantasy",
+      "Drama"
+    ],
+    "bloggerParts": [
+      {
+        "part": 1,
+        "url": "https://www.blogger.com/video.g?token=AD6v5dynk154h-5Gj6AqqPCR3gREmhqSs8LUDjpx7hMa97u9GEYUMek8v60QNz_sB0IFYD5AIW2Z2drsYt00gCxvNrpcHEOFd6x3JzYyuIjp25iNTLSL_4HSM2Hx5cGyzNgDReIbRYc"
+      }
+    ],
+    "primarySourceKind": "blogger",
+    "tmdbId": 31911,
+    "posterUrl": "https://image.tmdb.org/t/p/w500/vIkH7fUQf8Olo8Apq56FQLGDXOo.jpg",
+    "backdropUrl": "https://image.tmdb.org/t/p/w1280/2UG177tWHy7xRmMKWJHB7nAUmKd.jpg",
+    "overview": "O descaso com as leis da alquimia tomou dois dos membros de Edward Elric e deixou a alma de Alphonse presa a uma armadura. Para recuperar o que perderam, os irmãos procuram a Pedra Filosofal. O exército corrupto, os homúnculos, alquimistas estrangeiros... Inimigos e aliados alterarão o curso dos irmãos Elric, mas nada conseguirá mudar seu propósito ou romper o elo entre os dois.",
+    "voteAverage": 8.721,
+    "releaseYear": "2009"
+  },
+  {
+    "id": "ep-fullmetal-alchemist-brotherhood-s01-e002",
+    "type": "series",
+    "title": "O Começo de Tudo",
+    "series": "Fullmetal Alchemist: Brotherhood",
+    "tmdbTitle": "Fullmetal Alchemist: Brotherhood",
+    "season": 1,
+    "episode": 2,
+    "year": 0,
+    "tmdbType": "tv",
+    "genres": [
+      "Animação",
+      "Action & Adventure",
+      "Sci-Fi & Fantasy",
+      "Drama"
+    ],
+    "bloggerParts": [
+      {
+        "part": 1,
+        "url": "https://www.blogger.com/video.g?token=AD6v5dz4wDdtQNpZBoY2vkcNuzJCiil0SK6IUG2dmc-ENqSCcSVFEVvBKrWMXUokCK7FgJLcpnXVNXrce9nByyuK3_2q-FBFLr9Xss_7_7GR4iVtNQh7hhPGoUhHPmoSRqepSlhdibc"
+      }
+    ],
+    "primarySourceKind": "blogger",
+    "tmdbId": 31911,
+    "posterUrl": "https://image.tmdb.org/t/p/w500/vIkH7fUQf8Olo8Apq56FQLGDXOo.jpg",
+    "backdropUrl": "https://image.tmdb.org/t/p/w1280/2UG177tWHy7xRmMKWJHB7nAUmKd.jpg",
+    "overview": "O descaso com as leis da alquimia tomou dois dos membros de Edward Elric e deixou a alma de Alphonse presa a uma armadura. Para recuperar o que perderam, os irmãos procuram a Pedra Filosofal. O exército corrupto, os homúnculos, alquimistas estrangeiros... Inimigos e aliados alterarão o curso dos irmãos Elric, mas nada conseguirá mudar seu propósito ou romper o elo entre os dois.",
+    "voteAverage": 8.721,
+    "releaseYear": "2009"
+  },
+  {
+    "id": "ep-fullmetal-alchemist-brotherhood-s01-e003",
+    "type": "series",
+    "title": "Cidade da Heresia",
+    "series": "Fullmetal Alchemist: Brotherhood",
+    "tmdbTitle": "Fullmetal Alchemist: Brotherhood",
+    "season": 1,
+    "episode": 3,
+    "year": 0,
+    "tmdbType": "tv",
+    "genres": [
+      "Animação",
+      "Action & Adventure",
+      "Sci-Fi & Fantasy",
+      "Drama"
+    ],
+    "bloggerParts": [
+      {
+        "part": 1,
+        "url": "https://www.blogger.com/video.g?token=AD6v5dzbA59Lxdh0NPNTM7JV07rro-d3Bq03cV6itwyo5J_6KV8F7e9dmxNhdBIW92tDstcIX1kK6rh24cLo4PARKIn7re0oo3fsJ-d4KnKz2fPx2wbaiBeXv9zmc-gOHCHPNflIYQLV"
+      }
+    ],
+    "primarySourceKind": "blogger",
+    "tmdbId": 31911,
+    "posterUrl": "https://image.tmdb.org/t/p/w500/vIkH7fUQf8Olo8Apq56FQLGDXOo.jpg",
+    "backdropUrl": "https://image.tmdb.org/t/p/w1280/2UG177tWHy7xRmMKWJHB7nAUmKd.jpg",
+    "overview": "O descaso com as leis da alquimia tomou dois dos membros de Edward Elric e deixou a alma de Alphonse presa a uma armadura. Para recuperar o que perderam, os irmãos procuram a Pedra Filosofal. O exército corrupto, os homúnculos, alquimistas estrangeiros... Inimigos e aliados alterarão o curso dos irmãos Elric, mas nada conseguirá mudar seu propósito ou romper o elo entre os dois.",
+    "voteAverage": 8.721,
+    "releaseYear": "2009"
+  },
+  {
+    "id": "ep-fullmetal-alchemist-brotherhood-s01-e004",
+    "type": "series",
+    "title": "A Angústia de um Alquimista",
+    "series": "Fullmetal Alchemist: Brotherhood",
+    "tmdbTitle": "Fullmetal Alchemist: Brotherhood",
+    "season": 1,
+    "episode": 4,
+    "year": 0,
+    "tmdbType": "tv",
+    "genres": [
+      "Animação",
+      "Action & Adventure",
+      "Sci-Fi & Fantasy",
+      "Drama"
+    ],
+    "bloggerParts": [
+      {
+        "part": 1,
+        "url": "https://www.blogger.com/video.g?token=AD6v5dzM3EFPYv9pL1SXEFh547zRzb90903uHGS-XxEtDBUoRhkSKmB_ishgpA_F0KmCJqihhHitFPmAHQWGVzscqDU6hIkgUlDtopP0l_oIkOw-cuXVUwcrrtfquBxD1IRsN_HPK3tI"
+      }
+    ],
+    "primarySourceKind": "blogger",
+    "tmdbId": 31911,
+    "posterUrl": "https://image.tmdb.org/t/p/w500/vIkH7fUQf8Olo8Apq56FQLGDXOo.jpg",
+    "backdropUrl": "https://image.tmdb.org/t/p/w1280/2UG177tWHy7xRmMKWJHB7nAUmKd.jpg",
+    "overview": "O descaso com as leis da alquimia tomou dois dos membros de Edward Elric e deixou a alma de Alphonse presa a uma armadura. Para recuperar o que perderam, os irmãos procuram a Pedra Filosofal. O exército corrupto, os homúnculos, alquimistas estrangeiros... Inimigos e aliados alterarão o curso dos irmãos Elric, mas nada conseguirá mudar seu propósito ou romper o elo entre os dois.",
+    "voteAverage": 8.721,
+    "releaseYear": "2009"
+  },
+  {
+    "id": "ep-fullmetal-alchemist-brotherhood-s01-e005",
+    "type": "series",
+    "title": "A Chuva de Tristeza",
+    "series": "Fullmetal Alchemist: Brotherhood",
+    "tmdbTitle": "Fullmetal Alchemist: Brotherhood",
+    "season": 1,
+    "episode": 5,
+    "year": 0,
+    "tmdbType": "tv",
+    "genres": [
+      "Animação",
+      "Action & Adventure",
+      "Sci-Fi & Fantasy",
+      "Drama"
+    ],
+    "bloggerParts": [
+      {
+        "part": 1,
+        "url": "https://www.blogger.com/video.g?token=AD6v5dzCnCS5nGOjuH9UxPHHAPNxeZAJNmrHAUW90vlJDv8SjSuQDIIvIWSjIemYnaZIwSYj5YxuXWm7-looKIVxNNwtY8Z7xZYmp1owxnFBGH_pQkLRug4KysVAN3ClnSEyNRdWyPg"
+      }
+    ],
+    "primarySourceKind": "blogger",
+    "tmdbId": 31911,
+    "posterUrl": "https://image.tmdb.org/t/p/w500/vIkH7fUQf8Olo8Apq56FQLGDXOo.jpg",
+    "backdropUrl": "https://image.tmdb.org/t/p/w1280/2UG177tWHy7xRmMKWJHB7nAUmKd.jpg",
+    "overview": "O descaso com as leis da alquimia tomou dois dos membros de Edward Elric e deixou a alma de Alphonse presa a uma armadura. Para recuperar o que perderam, os irmãos procuram a Pedra Filosofal. O exército corrupto, os homúnculos, alquimistas estrangeiros... Inimigos e aliados alterarão o curso dos irmãos Elric, mas nada conseguirá mudar seu propósito ou romper o elo entre os dois.",
+    "voteAverage": 8.721,
+    "releaseYear": "2009"
+  },
+  {
+    "id": "ep-fullmetal-alchemist-brotherhood-s01-e006",
+    "type": "series",
+    "title": "Um Caminho Esperançoso",
+    "series": "Fullmetal Alchemist: Brotherhood",
+    "tmdbTitle": "Fullmetal Alchemist: Brotherhood",
+    "season": 1,
+    "episode": 6,
+    "year": 0,
+    "tmdbType": "tv",
+    "genres": [
+      "Animação",
+      "Action & Adventure",
+      "Sci-Fi & Fantasy",
+      "Drama"
+    ],
+    "bloggerParts": [
+      {
+        "part": 1,
+        "url": "https://www.blogger.com/video.g?token=AD6v5dzVKtUI7FoNlyleH7AwIMGx78EvyUTKqeMNz-5OPSngqAeTYmS8uNSJP489MMWeAzZW3w2hXiwVqrVSUDRRjaL-OeY0BIHV1Y_MCC5RfpYcP8ghvmlAfzQf04TPbvEPrVSCW1ae"
+      }
+    ],
+    "primarySourceKind": "blogger",
+    "tmdbId": 31911,
+    "posterUrl": "https://image.tmdb.org/t/p/w500/vIkH7fUQf8Olo8Apq56FQLGDXOo.jpg",
+    "backdropUrl": "https://image.tmdb.org/t/p/w1280/2UG177tWHy7xRmMKWJHB7nAUmKd.jpg",
+    "overview": "O descaso com as leis da alquimia tomou dois dos membros de Edward Elric e deixou a alma de Alphonse presa a uma armadura. Para recuperar o que perderam, os irmãos procuram a Pedra Filosofal. O exército corrupto, os homúnculos, alquimistas estrangeiros... Inimigos e aliados alterarão o curso dos irmãos Elric, mas nada conseguirá mudar seu propósito ou romper o elo entre os dois.",
+    "voteAverage": 8.721,
+    "releaseYear": "2009"
+  },
+  {
+    "id": "ep-fullmetal-alchemist-brotherhood-s01-e007",
+    "type": "series",
+    "title": "A Verdade Escondida",
+    "series": "Fullmetal Alchemist: Brotherhood",
+    "tmdbTitle": "Fullmetal Alchemist: Brotherhood",
+    "season": 1,
+    "episode": 7,
+    "year": 0,
+    "tmdbType": "tv",
+    "genres": [
+      "Animação",
+      "Action & Adventure",
+      "Sci-Fi & Fantasy",
+      "Drama"
+    ],
+    "bloggerParts": [
+      {
+        "part": 1,
+        "url": "https://www.blogger.com/video.g?token=AD6v5dwRf4TaCkV-qXomNdSYb81b0FG0vSmw_ONNV_ewW6rXLkNWK5WvDjZj5Y04EWwUetLATepyQJfPW5Yj_ZPLeGaFKVgwMe5Otb57Jm_P5wN_1PwvtCgbV86AvZxeHoNQ6eFDV7IR"
+      }
+    ],
+    "primarySourceKind": "blogger",
+    "tmdbId": 31911,
+    "posterUrl": "https://image.tmdb.org/t/p/w500/vIkH7fUQf8Olo8Apq56FQLGDXOo.jpg",
+    "backdropUrl": "https://image.tmdb.org/t/p/w1280/2UG177tWHy7xRmMKWJHB7nAUmKd.jpg",
+    "overview": "O descaso com as leis da alquimia tomou dois dos membros de Edward Elric e deixou a alma de Alphonse presa a uma armadura. Para recuperar o que perderam, os irmãos procuram a Pedra Filosofal. O exército corrupto, os homúnculos, alquimistas estrangeiros... Inimigos e aliados alterarão o curso dos irmãos Elric, mas nada conseguirá mudar seu propósito ou romper o elo entre os dois.",
+    "voteAverage": 8.721,
+    "releaseYear": "2009"
+  },
+  {
+    "id": "ep-fullmetal-alchemist-brotherhood-s01-e008",
+    "type": "series",
+    "title": "O Quinto Laboratório",
+    "series": "Fullmetal Alchemist: Brotherhood",
+    "tmdbTitle": "Fullmetal Alchemist: Brotherhood",
+    "season": 1,
+    "episode": 8,
+    "year": 0,
+    "tmdbType": "tv",
+    "genres": [
+      "Animação",
+      "Action & Adventure",
+      "Sci-Fi & Fantasy",
+      "Drama"
+    ],
+    "bloggerParts": [
+      {
+        "part": 1,
+        "url": "https://www.blogger.com/video.g?token=AD6v5dyUuHTjD3_64YjkONVlIJbX-_yHwrRt-7pFEcIWBR4MgOVb0Y6hE3GbhHmdIdf90lEkjtCCWPx-2MvhPFhD6zG-8ue5Vjw1Dxs_2TDKO0E3UVE2U0-j4t01prF7pt9ZWHGzE_Um"
+      }
+    ],
+    "primarySourceKind": "blogger",
+    "tmdbId": 31911,
+    "posterUrl": "https://image.tmdb.org/t/p/w500/vIkH7fUQf8Olo8Apq56FQLGDXOo.jpg",
+    "backdropUrl": "https://image.tmdb.org/t/p/w1280/2UG177tWHy7xRmMKWJHB7nAUmKd.jpg",
+    "overview": "O descaso com as leis da alquimia tomou dois dos membros de Edward Elric e deixou a alma de Alphonse presa a uma armadura. Para recuperar o que perderam, os irmãos procuram a Pedra Filosofal. O exército corrupto, os homúnculos, alquimistas estrangeiros... Inimigos e aliados alterarão o curso dos irmãos Elric, mas nada conseguirá mudar seu propósito ou romper o elo entre os dois.",
+    "voteAverage": 8.721,
+    "releaseYear": "2009"
+  },
+  {
+    "id": "ep-fullmetal-alchemist-brotherhood-s01-e009",
+    "type": "series",
+    "title": "Sentimentos Artificiais",
+    "series": "Fullmetal Alchemist: Brotherhood",
+    "tmdbTitle": "Fullmetal Alchemist: Brotherhood",
+    "season": 1,
+    "episode": 9,
+    "year": 0,
+    "tmdbType": "tv",
+    "genres": [
+      "Animação",
+      "Action & Adventure",
+      "Sci-Fi & Fantasy",
+      "Drama"
+    ],
+    "bloggerParts": [
+      {
+        "part": 1,
+        "url": "https://www.blogger.com/video.g?token=AD6v5dwej0wMWneK52BajBZHM2eIJLtVYWjfDMHL96mxIymU_KHLFyJ-amIQOwyvdb0gdgk_6yotKmMBe-jX-P43BBZC7TzoLtW1GVupS5Icymjn3r4socmcEI2Q98OwrEpcdpGXDauf"
+      }
+    ],
+    "primarySourceKind": "blogger",
+    "tmdbId": 31911,
+    "posterUrl": "https://image.tmdb.org/t/p/w500/vIkH7fUQf8Olo8Apq56FQLGDXOo.jpg",
+    "backdropUrl": "https://image.tmdb.org/t/p/w1280/2UG177tWHy7xRmMKWJHB7nAUmKd.jpg",
+    "overview": "O descaso com as leis da alquimia tomou dois dos membros de Edward Elric e deixou a alma de Alphonse presa a uma armadura. Para recuperar o que perderam, os irmãos procuram a Pedra Filosofal. O exército corrupto, os homúnculos, alquimistas estrangeiros... Inimigos e aliados alterarão o curso dos irmãos Elric, mas nada conseguirá mudar seu propósito ou romper o elo entre os dois.",
+    "voteAverage": 8.721,
+    "releaseYear": "2009"
+  },
+  {
+    "id": "ep-fullmetal-alchemist-brotherhood-s01-e010",
+    "type": "series",
+    "title": "O Caminho de Cada Um",
+    "series": "Fullmetal Alchemist: Brotherhood",
+    "tmdbTitle": "Fullmetal Alchemist: Brotherhood",
+    "season": 1,
+    "episode": 10,
+    "year": 0,
+    "tmdbType": "tv",
+    "genres": [
+      "Animação",
+      "Action & Adventure",
+      "Sci-Fi & Fantasy",
+      "Drama"
+    ],
+    "bloggerParts": [
+      {
+        "part": 1,
+        "url": "https://www.blogger.com/video.g?token=AD6v5dysIUyKDlRLDdMNbP2Ai_F1Ue4uJ54ImhNqoLMksD4mESE1OuQg7c-v4e4JR_OsPWCtKRLlJgj4MdC-hdUuCOzIEiMh5LFrQdj6MEDuZ3DDZNavWdymPoILKluz6gwJAJ6PTsB8"
+      }
+    ],
+    "primarySourceKind": "blogger",
+    "tmdbId": 31911,
+    "posterUrl": "https://image.tmdb.org/t/p/w500/vIkH7fUQf8Olo8Apq56FQLGDXOo.jpg",
+    "backdropUrl": "https://image.tmdb.org/t/p/w1280/2UG177tWHy7xRmMKWJHB7nAUmKd.jpg",
+    "overview": "O descaso com as leis da alquimia tomou dois dos membros de Edward Elric e deixou a alma de Alphonse presa a uma armadura. Para recuperar o que perderam, os irmãos procuram a Pedra Filosofal. O exército corrupto, os homúnculos, alquimistas estrangeiros... Inimigos e aliados alterarão o curso dos irmãos Elric, mas nada conseguirá mudar seu propósito ou romper o elo entre os dois.",
+    "voteAverage": 8.721,
+    "releaseYear": "2009"
+  },
+  {
+    "id": "ep-fullmetal-alchemist-brotherhood-s01-e011",
+    "type": "series",
+    "title": "Milagre em Rush Valley",
+    "series": "Fullmetal Alchemist: Brotherhood",
+    "tmdbTitle": "Fullmetal Alchemist: Brotherhood",
+    "season": 1,
+    "episode": 11,
+    "year": 0,
+    "tmdbType": "tv",
+    "genres": [
+      "Animação",
+      "Action & Adventure",
+      "Sci-Fi & Fantasy",
+      "Drama"
+    ],
+    "bloggerParts": [
+      {
+        "part": 1,
+        "url": "https://www.blogger.com/video.g?token=AD6v5dzK4ufhasVo1wV6lBfBTdDIypX22LVUG3LNORAvQKoIJY6W98gNXkDpEMMaS-6nem1OleJ6DcYeHqW7HIuYesCNNjheH_VsX2UkGtINqf7yDCMAJ0osEUz_bmqIfSTGxdKkiVBr"
+      }
+    ],
+    "primarySourceKind": "blogger",
+    "tmdbId": 31911,
+    "posterUrl": "https://image.tmdb.org/t/p/w500/vIkH7fUQf8Olo8Apq56FQLGDXOo.jpg",
+    "backdropUrl": "https://image.tmdb.org/t/p/w1280/2UG177tWHy7xRmMKWJHB7nAUmKd.jpg",
+    "overview": "O descaso com as leis da alquimia tomou dois dos membros de Edward Elric e deixou a alma de Alphonse presa a uma armadura. Para recuperar o que perderam, os irmãos procuram a Pedra Filosofal. O exército corrupto, os homúnculos, alquimistas estrangeiros... Inimigos e aliados alterarão o curso dos irmãos Elric, mas nada conseguirá mudar seu propósito ou romper o elo entre os dois.",
+    "voteAverage": 8.721,
+    "releaseYear": "2009"
+  },
+  {
+    "id": "ep-fullmetal-alchemist-brotherhood-s01-e012",
+    "type": "series",
+    "title": "Um é Tudo, Tudo é Um",
+    "series": "Fullmetal Alchemist: Brotherhood",
+    "tmdbTitle": "Fullmetal Alchemist: Brotherhood",
+    "season": 1,
+    "episode": 12,
+    "year": 0,
+    "tmdbType": "tv",
+    "genres": [
+      "Animação",
+      "Action & Adventure",
+      "Sci-Fi & Fantasy",
+      "Drama"
+    ],
+    "bloggerParts": [
+      {
+        "part": 1,
+        "url": "https://www.blogger.com/video.g?token=AD6v5dzJ7AkcwZVDmvYWwB542QWpcNsts09zUzB_Ex0sfmGE35S7G5PqgUD08O30Sk-IlKWrYy_qscXgQGGJ2bz4eyDZh3IjsSxhll-QvL1y2PKd0t75-uJIP6M2GoTbKdu_gkkkJg"
+      }
+    ],
+    "primarySourceKind": "blogger",
+    "tmdbId": 31911,
+    "posterUrl": "https://image.tmdb.org/t/p/w500/vIkH7fUQf8Olo8Apq56FQLGDXOo.jpg",
+    "backdropUrl": "https://image.tmdb.org/t/p/w1280/2UG177tWHy7xRmMKWJHB7nAUmKd.jpg",
+    "overview": "O descaso com as leis da alquimia tomou dois dos membros de Edward Elric e deixou a alma de Alphonse presa a uma armadura. Para recuperar o que perderam, os irmãos procuram a Pedra Filosofal. O exército corrupto, os homúnculos, alquimistas estrangeiros... Inimigos e aliados alterarão o curso dos irmãos Elric, mas nada conseguirá mudar seu propósito ou romper o elo entre os dois.",
+    "voteAverage": 8.721,
+    "releaseYear": "2009"
+  },
+  {
+    "id": "ep-fullmetal-alchemist-brotherhood-s01-e013",
+    "type": "series",
+    "title": "As Feras de Dublith",
+    "series": "Fullmetal Alchemist: Brotherhood",
+    "tmdbTitle": "Fullmetal Alchemist: Brotherhood",
+    "season": 1,
+    "episode": 13,
+    "year": 0,
+    "tmdbType": "tv",
+    "genres": [
+      "Animação",
+      "Action & Adventure",
+      "Sci-Fi & Fantasy",
+      "Drama"
+    ],
+    "bloggerParts": [
+      {
+        "part": 1,
+        "url": "https://www.blogger.com/video.g?token=AD6v5dw-1REZwPf17MDgFSsE6k4hJRDTnGTkKfWYr4pDBIWKU5HMZQeEviko2INVSKLMu3dA8XR0LNKLtzZxhLtjrOyGxxJOtLwhOUmVOuEpq25fnDeOjOUKZauUrxcIp0kW4utI8kE"
+      }
+    ],
+    "primarySourceKind": "blogger",
+    "tmdbId": 31911,
+    "posterUrl": "https://image.tmdb.org/t/p/w500/vIkH7fUQf8Olo8Apq56FQLGDXOo.jpg",
+    "backdropUrl": "https://image.tmdb.org/t/p/w1280/2UG177tWHy7xRmMKWJHB7nAUmKd.jpg",
+    "overview": "O descaso com as leis da alquimia tomou dois dos membros de Edward Elric e deixou a alma de Alphonse presa a uma armadura. Para recuperar o que perderam, os irmãos procuram a Pedra Filosofal. O exército corrupto, os homúnculos, alquimistas estrangeiros... Inimigos e aliados alterarão o curso dos irmãos Elric, mas nada conseguirá mudar seu propósito ou romper o elo entre os dois.",
+    "voteAverage": 8.721,
+    "releaseYear": "2009"
+  },
+  {
+    "id": "ep-fullmetal-alchemist-brotherhood-s01-e014",
+    "type": "series",
+    "title": "Aqueles Que Se Escondem no Subterrâneo",
+    "series": "Fullmetal Alchemist: Brotherhood",
+    "tmdbTitle": "Fullmetal Alchemist: Brotherhood",
+    "season": 1,
+    "episode": 14,
+    "year": 0,
+    "tmdbType": "tv",
+    "genres": [
+      "Animação",
+      "Action & Adventure",
+      "Sci-Fi & Fantasy",
+      "Drama"
+    ],
+    "bloggerParts": [
+      {
+        "part": 1,
+        "url": "https://www.blogger.com/video.g?token=AD6v5dxju3FaZZmFjhDlV_qOmgLlwFoYAVnTmqT8-MVumVGhR7Ai_EpiSGKiDsmdu1mtrq6okv6khMO4vKiQ1-hDVwY468WXBaxy7hzF76F0JE1ABMqVH5YsYi6yTk0NbrgTBaaHV6fT"
+      }
+    ],
+    "primarySourceKind": "blogger",
+    "tmdbId": 31911,
+    "posterUrl": "https://image.tmdb.org/t/p/w500/vIkH7fUQf8Olo8Apq56FQLGDXOo.jpg",
+    "backdropUrl": "https://image.tmdb.org/t/p/w1280/2UG177tWHy7xRmMKWJHB7nAUmKd.jpg",
+    "overview": "O descaso com as leis da alquimia tomou dois dos membros de Edward Elric e deixou a alma de Alphonse presa a uma armadura. Para recuperar o que perderam, os irmãos procuram a Pedra Filosofal. O exército corrupto, os homúnculos, alquimistas estrangeiros... Inimigos e aliados alterarão o curso dos irmãos Elric, mas nada conseguirá mudar seu propósito ou romper o elo entre os dois.",
+    "voteAverage": 8.721,
+    "releaseYear": "2009"
+  },
+  {
+    "id": "ep-fullmetal-alchemist-brotherhood-s01-e015",
+    "type": "series",
+    "title": "Enviados do Oriente",
+    "series": "Fullmetal Alchemist: Brotherhood",
+    "tmdbTitle": "Fullmetal Alchemist: Brotherhood",
+    "season": 1,
+    "episode": 15,
+    "year": 0,
+    "tmdbType": "tv",
+    "genres": [
+      "Animação",
+      "Action & Adventure",
+      "Sci-Fi & Fantasy",
+      "Drama"
+    ],
+    "bloggerParts": [
+      {
+        "part": 1,
+        "url": "https://www.blogger.com/video.g?token=AD6v5dzIJGn4plEdyLQmGqpPMrCs-Zdyp1GjYrsRQFFUK3-7BTfLbA5r59Lnb6sl98582DY3rTtlQnXpt71ZPqs5cOZJwUeI6gzAQqgq0mfsanp_DClB7-Ajq4IiRBMWTYmiecxX0q8"
+      }
+    ],
+    "primarySourceKind": "blogger",
+    "tmdbId": 31911,
+    "posterUrl": "https://image.tmdb.org/t/p/w500/vIkH7fUQf8Olo8Apq56FQLGDXOo.jpg",
+    "backdropUrl": "https://image.tmdb.org/t/p/w1280/2UG177tWHy7xRmMKWJHB7nAUmKd.jpg",
+    "overview": "O descaso com as leis da alquimia tomou dois dos membros de Edward Elric e deixou a alma de Alphonse presa a uma armadura. Para recuperar o que perderam, os irmãos procuram a Pedra Filosofal. O exército corrupto, os homúnculos, alquimistas estrangeiros... Inimigos e aliados alterarão o curso dos irmãos Elric, mas nada conseguirá mudar seu propósito ou romper o elo entre os dois.",
+    "voteAverage": 8.721,
+    "releaseYear": "2009"
+  },
+  {
+    "id": "ep-fullmetal-alchemist-brotherhood-s01-e016",
+    "type": "series",
+    "title": "Os Passos de Um Amigo",
+    "series": "Fullmetal Alchemist: Brotherhood",
+    "tmdbTitle": "Fullmetal Alchemist: Brotherhood",
+    "season": 1,
+    "episode": 16,
+    "year": 0,
+    "tmdbType": "tv",
+    "genres": [
+      "Animação",
+      "Action & Adventure",
+      "Sci-Fi & Fantasy",
+      "Drama"
+    ],
+    "bloggerParts": [
+      {
+        "part": 1,
+        "url": "https://www.blogger.com/video.g?token=AD6v5dxg6BVPYFmtkRVlgW0gG6E5u5cZyA5P65_y2KZBOvN7kTWEKdLk4qVw03JmCKujyF1sI3g44jp6spN2gSS2QXl8RlmsW1zD_F19mVhnEH1dnmIn2OnR0FdXkE8tzTT5lq54-Q"
+      }
+    ],
+    "primarySourceKind": "blogger",
+    "tmdbId": 31911,
+    "posterUrl": "https://image.tmdb.org/t/p/w500/vIkH7fUQf8Olo8Apq56FQLGDXOo.jpg",
+    "backdropUrl": "https://image.tmdb.org/t/p/w1280/2UG177tWHy7xRmMKWJHB7nAUmKd.jpg",
+    "overview": "O descaso com as leis da alquimia tomou dois dos membros de Edward Elric e deixou a alma de Alphonse presa a uma armadura. Para recuperar o que perderam, os irmãos procuram a Pedra Filosofal. O exército corrupto, os homúnculos, alquimistas estrangeiros... Inimigos e aliados alterarão o curso dos irmãos Elric, mas nada conseguirá mudar seu propósito ou romper o elo entre os dois.",
+    "voteAverage": 8.721,
+    "releaseYear": "2009"
+  },
+  {
+    "id": "ep-fullmetal-alchemist-brotherhood-s01-e017",
+    "type": "series",
+    "title": "Chamas Frias",
+    "series": "Fullmetal Alchemist: Brotherhood",
+    "tmdbTitle": "Fullmetal Alchemist: Brotherhood",
+    "season": 1,
+    "episode": 17,
+    "year": 0,
+    "tmdbType": "tv",
+    "genres": [
+      "Animação",
+      "Action & Adventure",
+      "Sci-Fi & Fantasy",
+      "Drama"
+    ],
+    "bloggerParts": [
+      {
+        "part": 1,
+        "url": "https://www.blogger.com/video.g?token=AD6v5dytgrbR4BQqNaS5IAfaarT4FAafGIXYZrSa3NsxZY2pn4X-Lgl_KpOjooIRR6WZ3cvItgKdUel6jwWzq5NZpJwk2AeceHSFROvFzluDRrQg1OoFG_1_21aYAy1PVzkKppXzluI"
+      }
+    ],
+    "primarySourceKind": "blogger",
+    "tmdbId": 31911,
+    "posterUrl": "https://image.tmdb.org/t/p/w500/vIkH7fUQf8Olo8Apq56FQLGDXOo.jpg",
+    "backdropUrl": "https://image.tmdb.org/t/p/w1280/2UG177tWHy7xRmMKWJHB7nAUmKd.jpg",
+    "overview": "O descaso com as leis da alquimia tomou dois dos membros de Edward Elric e deixou a alma de Alphonse presa a uma armadura. Para recuperar o que perderam, os irmãos procuram a Pedra Filosofal. O exército corrupto, os homúnculos, alquimistas estrangeiros... Inimigos e aliados alterarão o curso dos irmãos Elric, mas nada conseguirá mudar seu propósito ou romper o elo entre os dois.",
+    "voteAverage": 8.721,
+    "releaseYear": "2009"
+  },
+  {
+    "id": "ep-fullmetal-alchemist-brotherhood-s01-e018",
+    "type": "series",
+    "title": "As Mãos Presunçosas de Um Pequeno Ser Humano",
+    "series": "Fullmetal Alchemist: Brotherhood",
+    "tmdbTitle": "Fullmetal Alchemist: Brotherhood",
+    "season": 1,
+    "episode": 18,
+    "year": 0,
+    "tmdbType": "tv",
+    "genres": [
+      "Animação",
+      "Action & Adventure",
+      "Sci-Fi & Fantasy",
+      "Drama"
+    ],
+    "bloggerParts": [
+      {
+        "part": 1,
+        "url": "https://www.blogger.com/video.g?token=AD6v5dy3ywzxk4WY5xD_dg-z0uDq_lOTmu8TT9GBFGmtbgxbR4VpArUiGPJyHMw9rYuW9pu9SqHMaIG_rIIbkJqjGV6Uds792QYS_iA6dx76gz8XoQ2Nx7dWd0nNMI1fiqorDTS1hBI"
+      }
+    ],
+    "primarySourceKind": "blogger",
+    "tmdbId": 31911,
+    "posterUrl": "https://image.tmdb.org/t/p/w500/vIkH7fUQf8Olo8Apq56FQLGDXOo.jpg",
+    "backdropUrl": "https://image.tmdb.org/t/p/w1280/2UG177tWHy7xRmMKWJHB7nAUmKd.jpg",
+    "overview": "O descaso com as leis da alquimia tomou dois dos membros de Edward Elric e deixou a alma de Alphonse presa a uma armadura. Para recuperar o que perderam, os irmãos procuram a Pedra Filosofal. O exército corrupto, os homúnculos, alquimistas estrangeiros... Inimigos e aliados alterarão o curso dos irmãos Elric, mas nada conseguirá mudar seu propósito ou romper o elo entre os dois.",
+    "voteAverage": 8.721,
+    "releaseYear": "2009"
+  },
+  {
+    "id": "ep-fullmetal-alchemist-brotherhood-s01-e019",
+    "type": "series",
+    "title": "A Morte da Imortal",
+    "series": "Fullmetal Alchemist: Brotherhood",
+    "tmdbTitle": "Fullmetal Alchemist: Brotherhood",
+    "season": 1,
+    "episode": 19,
+    "year": 0,
+    "tmdbType": "tv",
+    "genres": [
+      "Animação",
+      "Action & Adventure",
+      "Sci-Fi & Fantasy",
+      "Drama"
+    ],
+    "bloggerParts": [
+      {
+        "part": 1,
+        "url": "https://www.blogger.com/video.g?token=AD6v5dwPj6io4jBGJzoTcIZe8BdxbxtoLXEIAjwasJaDgT500m9gXByp4of0CAvhnGKPP_0uORofGkRd18INc2y0dFmRVfDNzfV0-q0KF4-iRuIJfCjfM4CPMc6gA-ZE5hJwai6ZXpg"
+      }
+    ],
+    "primarySourceKind": "blogger",
+    "tmdbId": 31911,
+    "posterUrl": "https://image.tmdb.org/t/p/w500/vIkH7fUQf8Olo8Apq56FQLGDXOo.jpg",
+    "backdropUrl": "https://image.tmdb.org/t/p/w1280/2UG177tWHy7xRmMKWJHB7nAUmKd.jpg",
+    "overview": "O descaso com as leis da alquimia tomou dois dos membros de Edward Elric e deixou a alma de Alphonse presa a uma armadura. Para recuperar o que perderam, os irmãos procuram a Pedra Filosofal. O exército corrupto, os homúnculos, alquimistas estrangeiros... Inimigos e aliados alterarão o curso dos irmãos Elric, mas nada conseguirá mudar seu propósito ou romper o elo entre os dois.",
+    "voteAverage": 8.721,
+    "releaseYear": "2009"
+  },
+  {
+    "id": "ep-fullmetal-alchemist-brotherhood-s01-e020",
+    "type": "series",
+    "title": "O Pai em Frente ao Túmulo",
+    "series": "Fullmetal Alchemist: Brotherhood",
+    "tmdbTitle": "Fullmetal Alchemist: Brotherhood",
+    "season": 1,
+    "episode": 20,
+    "year": 0,
+    "tmdbType": "tv",
+    "genres": [
+      "Animação",
+      "Action & Adventure",
+      "Sci-Fi & Fantasy",
+      "Drama"
+    ],
+    "bloggerParts": [
+      {
+        "part": 1,
+        "url": "https://www.blogger.com/video.g?token=AD6v5dyjaan1QcvDCFlrMoMjvYsSRsm0vSLmzdOrW8gGfDdgxvD4FvDk6wlgIkAIIUnlTKZTKIl_5SLxb-jNyR2t9t2ESD5kMXw3kqHs-D4zMwjTWjkn-MYR9RjllMM7bXta7LIi6OeH"
+      }
+    ],
+    "primarySourceKind": "blogger",
+    "tmdbId": 31911,
+    "posterUrl": "https://image.tmdb.org/t/p/w500/vIkH7fUQf8Olo8Apq56FQLGDXOo.jpg",
+    "backdropUrl": "https://image.tmdb.org/t/p/w1280/2UG177tWHy7xRmMKWJHB7nAUmKd.jpg",
+    "overview": "O descaso com as leis da alquimia tomou dois dos membros de Edward Elric e deixou a alma de Alphonse presa a uma armadura. Para recuperar o que perderam, os irmãos procuram a Pedra Filosofal. O exército corrupto, os homúnculos, alquimistas estrangeiros... Inimigos e aliados alterarão o curso dos irmãos Elric, mas nada conseguirá mudar seu propósito ou romper o elo entre os dois.",
+    "voteAverage": 8.721,
+    "releaseYear": "2009"
+  },
+  {
+    "id": "ep-fullmetal-alchemist-brotherhood-s01-e021",
+    "type": "series",
+    "title": "O Avanço dos Tolos",
+    "series": "Fullmetal Alchemist: Brotherhood",
+    "tmdbTitle": "Fullmetal Alchemist: Brotherhood",
+    "season": 1,
+    "episode": 21,
+    "year": 0,
+    "tmdbType": "tv",
+    "genres": [
+      "Animação",
+      "Action & Adventure",
+      "Sci-Fi & Fantasy",
+      "Drama"
+    ],
+    "bloggerParts": [
+      {
+        "part": 1,
+        "url": "https://www.blogger.com/video.g?token=AD6v5dyId0Xqn3un4gu_W0CCvm9oym2If6NoDxHoJ4YTukLY9ePwAPdnwY12B361sV1p94JgtnfSyitymDk7BVUbY2z7o_oPzsL1TpMKBilc8kL96LMha7FJpgmrpdjP6pjmMW_--M4"
+      }
+    ],
+    "primarySourceKind": "blogger",
+    "tmdbId": 31911,
+    "posterUrl": "https://image.tmdb.org/t/p/w500/vIkH7fUQf8Olo8Apq56FQLGDXOo.jpg",
+    "backdropUrl": "https://image.tmdb.org/t/p/w1280/2UG177tWHy7xRmMKWJHB7nAUmKd.jpg",
+    "overview": "O descaso com as leis da alquimia tomou dois dos membros de Edward Elric e deixou a alma de Alphonse presa a uma armadura. Para recuperar o que perderam, os irmãos procuram a Pedra Filosofal. O exército corrupto, os homúnculos, alquimistas estrangeiros... Inimigos e aliados alterarão o curso dos irmãos Elric, mas nada conseguirá mudar seu propósito ou romper o elo entre os dois.",
+    "voteAverage": 8.721,
+    "releaseYear": "2009"
+  },
+  {
+    "id": "ep-fullmetal-alchemist-brotherhood-s01-e022",
+    "type": "series",
+    "title": "Costas Distantes",
+    "series": "Fullmetal Alchemist: Brotherhood",
+    "tmdbTitle": "Fullmetal Alchemist: Brotherhood",
+    "season": 1,
+    "episode": 22,
+    "year": 0,
+    "tmdbType": "tv",
+    "genres": [
+      "Animação",
+      "Action & Adventure",
+      "Sci-Fi & Fantasy",
+      "Drama"
+    ],
+    "bloggerParts": [
+      {
+        "part": 1,
+        "url": "https://www.blogger.com/video.g?token=AD6v5dw7iCYN0lP-mHY1bEmXfvYecT6DEpCTgQ8itJWpDdNN0Bh7u92gSL_9C7S8fbll8oO6PY_jWzrqFR8m-DliqnUYK07doZ2IGkwcAeY8KKKFXTqsCqREvhzHP2zqtdmYLVbJcLIz"
+      }
+    ],
+    "primarySourceKind": "blogger",
+    "tmdbId": 31911,
+    "posterUrl": "https://image.tmdb.org/t/p/w500/vIkH7fUQf8Olo8Apq56FQLGDXOo.jpg",
+    "backdropUrl": "https://image.tmdb.org/t/p/w1280/2UG177tWHy7xRmMKWJHB7nAUmKd.jpg",
+    "overview": "O descaso com as leis da alquimia tomou dois dos membros de Edward Elric e deixou a alma de Alphonse presa a uma armadura. Para recuperar o que perderam, os irmãos procuram a Pedra Filosofal. O exército corrupto, os homúnculos, alquimistas estrangeiros... Inimigos e aliados alterarão o curso dos irmãos Elric, mas nada conseguirá mudar seu propósito ou romper o elo entre os dois.",
+    "voteAverage": 8.721,
+    "releaseYear": "2009"
+  },
+  {
+    "id": "ep-fullmetal-alchemist-brotherhood-s01-e023",
+    "type": "series",
+    "title": "A Garota do Campo de Guerra",
+    "series": "Fullmetal Alchemist: Brotherhood",
+    "tmdbTitle": "Fullmetal Alchemist: Brotherhood",
+    "season": 1,
+    "episode": 23,
+    "year": 0,
+    "tmdbType": "tv",
+    "genres": [
+      "Animação",
+      "Action & Adventure",
+      "Sci-Fi & Fantasy",
+      "Drama"
+    ],
+    "bloggerParts": [
+      {
+        "part": 1,
+        "url": "https://www.blogger.com/video.g?token=AD6v5dwTlnvk-sHSUzPGz5IXJShUbkr4rljo8ZOQZFK8RH05i-lpPP4Q3ArzFjKg7tfj-XMdDq_WoRhr8PgWhxSbkPz9IIq9rCL7LTuovDonwzF8hduKVRhKYEZINu17f-MlcK6vHrXX"
+      }
+    ],
+    "primarySourceKind": "blogger",
+    "tmdbId": 31911,
+    "posterUrl": "https://image.tmdb.org/t/p/w500/vIkH7fUQf8Olo8Apq56FQLGDXOo.jpg",
+    "backdropUrl": "https://image.tmdb.org/t/p/w1280/2UG177tWHy7xRmMKWJHB7nAUmKd.jpg",
+    "overview": "O descaso com as leis da alquimia tomou dois dos membros de Edward Elric e deixou a alma de Alphonse presa a uma armadura. Para recuperar o que perderam, os irmãos procuram a Pedra Filosofal. O exército corrupto, os homúnculos, alquimistas estrangeiros... Inimigos e aliados alterarão o curso dos irmãos Elric, mas nada conseguirá mudar seu propósito ou romper o elo entre os dois.",
+    "voteAverage": 8.721,
+    "releaseYear": "2009"
+  },
+  {
+    "id": "ep-fullmetal-alchemist-brotherhood-s01-e024",
+    "type": "series",
+    "title": "Dentro do Estômago",
+    "series": "Fullmetal Alchemist: Brotherhood",
+    "tmdbTitle": "Fullmetal Alchemist: Brotherhood",
+    "season": 1,
+    "episode": 24,
+    "year": 0,
+    "tmdbType": "tv",
+    "genres": [
+      "Animação",
+      "Action & Adventure",
+      "Sci-Fi & Fantasy",
+      "Drama"
+    ],
+    "bloggerParts": [
+      {
+        "part": 1,
+        "url": "https://www.blogger.com/video.g?token=AD6v5dwAEV2i8QUIii_JZ3Ptjet1JOEy5pz7zaQ9SH1nb5HRPkY3MIubLNuLrb3ZMGECf9SQpLIEWOAtbYMP4ekFM3BMKlqN14tVddgvATWnp4KjCz-MHwwEoWRoWc0wx2QIEMVs73A"
+      }
+    ],
+    "primarySourceKind": "blogger",
+    "tmdbId": 31911,
+    "posterUrl": "https://image.tmdb.org/t/p/w500/vIkH7fUQf8Olo8Apq56FQLGDXOo.jpg",
+    "backdropUrl": "https://image.tmdb.org/t/p/w1280/2UG177tWHy7xRmMKWJHB7nAUmKd.jpg",
+    "overview": "O descaso com as leis da alquimia tomou dois dos membros de Edward Elric e deixou a alma de Alphonse presa a uma armadura. Para recuperar o que perderam, os irmãos procuram a Pedra Filosofal. O exército corrupto, os homúnculos, alquimistas estrangeiros... Inimigos e aliados alterarão o curso dos irmãos Elric, mas nada conseguirá mudar seu propósito ou romper o elo entre os dois.",
+    "voteAverage": 8.721,
+    "releaseYear": "2009"
+  },
+  {
+    "id": "ep-fullmetal-alchemist-brotherhood-s01-e025",
+    "type": "series",
+    "title": "A Porta das Trevas",
+    "series": "Fullmetal Alchemist: Brotherhood",
+    "tmdbTitle": "Fullmetal Alchemist: Brotherhood",
+    "season": 1,
+    "episode": 25,
+    "year": 0,
+    "tmdbType": "tv",
+    "genres": [
+      "Animação",
+      "Action & Adventure",
+      "Sci-Fi & Fantasy",
+      "Drama"
+    ],
+    "bloggerParts": [
+      {
+        "part": 1,
+        "url": "https://www.blogger.com/video.g?token=AD6v5dySArmTr2Y0tdrPw_c-GNy_16wpacrLJOUcCmHoZFaD8TKpLnJeg30R6H9LAmYT40Bwc06wJ_ci7xtFy6sfqpHb-uNLrjv2wY2tObs2KLeghdLEd-oQuJOFQnwzuBUMySVwdyw"
+      }
+    ],
+    "primarySourceKind": "blogger",
+    "tmdbId": 31911,
+    "posterUrl": "https://image.tmdb.org/t/p/w500/vIkH7fUQf8Olo8Apq56FQLGDXOo.jpg",
+    "backdropUrl": "https://image.tmdb.org/t/p/w1280/2UG177tWHy7xRmMKWJHB7nAUmKd.jpg",
+    "overview": "O descaso com as leis da alquimia tomou dois dos membros de Edward Elric e deixou a alma de Alphonse presa a uma armadura. Para recuperar o que perderam, os irmãos procuram a Pedra Filosofal. O exército corrupto, os homúnculos, alquimistas estrangeiros... Inimigos e aliados alterarão o curso dos irmãos Elric, mas nada conseguirá mudar seu propósito ou romper o elo entre os dois.",
+    "voteAverage": 8.721,
+    "releaseYear": "2009"
+  },
+  {
+    "id": "ep-fullmetal-alchemist-brotherhood-s01-e026",
+    "type": "series",
+    "title": "Reencontro",
+    "series": "Fullmetal Alchemist: Brotherhood",
+    "tmdbTitle": "Fullmetal Alchemist: Brotherhood",
+    "season": 1,
+    "episode": 26,
+    "year": 0,
+    "tmdbType": "tv",
+    "genres": [
+      "Animação",
+      "Action & Adventure",
+      "Sci-Fi & Fantasy",
+      "Drama"
+    ],
+    "bloggerParts": [
+      {
+        "part": 1,
+        "url": "https://www.blogger.com/video.g?token=AD6v5dzUQqVF9B5Edr2zkVXynh0_S86ES-UBJKxlYSWd4fmO7c3mPuqTDyubgMnsG7Ttd-texV2onQR1lr28v6GI61Ateg9Du5ohcYDn4C5adflKxk8OBneYJTw9WcbMFVHjG0yHwBs"
+      }
+    ],
+    "primarySourceKind": "blogger",
+    "tmdbId": 31911,
+    "posterUrl": "https://image.tmdb.org/t/p/w500/vIkH7fUQf8Olo8Apq56FQLGDXOo.jpg",
+    "backdropUrl": "https://image.tmdb.org/t/p/w1280/2UG177tWHy7xRmMKWJHB7nAUmKd.jpg",
+    "overview": "O descaso com as leis da alquimia tomou dois dos membros de Edward Elric e deixou a alma de Alphonse presa a uma armadura. Para recuperar o que perderam, os irmãos procuram a Pedra Filosofal. O exército corrupto, os homúnculos, alquimistas estrangeiros... Inimigos e aliados alterarão o curso dos irmãos Elric, mas nada conseguirá mudar seu propósito ou romper o elo entre os dois.",
+    "voteAverage": 8.721,
+    "releaseYear": "2009"
+  },
+  {
+    "id": "ep-fullmetal-alchemist-brotherhood-s01-e027",
+    "type": "series",
+    "title": "Festa no Vale",
+    "series": "Fullmetal Alchemist: Brotherhood",
+    "tmdbTitle": "Fullmetal Alchemist: Brotherhood",
+    "season": 1,
+    "episode": 27,
+    "year": 0,
+    "tmdbType": "tv",
+    "genres": [
+      "Animação",
+      "Action & Adventure",
+      "Sci-Fi & Fantasy",
+      "Drama"
+    ],
+    "bloggerParts": [
+      {
+        "part": 1,
+        "url": "https://www.blogger.com/video.g?token=AD6v5dx8lJjYM_EMttOIll2PqvxcBISG2QTsm2o-MFkxeaESm7MEem0urdGb0pPk36LHr5_FzkS5ldtbW9y5BK6xKOGgpMMzxQcx500K0PrvBiqiXtZi1ZZWkLxEMY6K8spt8l6IRc0"
+      }
+    ],
+    "primarySourceKind": "blogger",
+    "tmdbId": 31911,
+    "posterUrl": "https://image.tmdb.org/t/p/w500/vIkH7fUQf8Olo8Apq56FQLGDXOo.jpg",
+    "backdropUrl": "https://image.tmdb.org/t/p/w1280/2UG177tWHy7xRmMKWJHB7nAUmKd.jpg",
+    "overview": "O descaso com as leis da alquimia tomou dois dos membros de Edward Elric e deixou a alma de Alphonse presa a uma armadura. Para recuperar o que perderam, os irmãos procuram a Pedra Filosofal. O exército corrupto, os homúnculos, alquimistas estrangeiros... Inimigos e aliados alterarão o curso dos irmãos Elric, mas nada conseguirá mudar seu propósito ou romper o elo entre os dois.",
+    "voteAverage": 8.721,
+    "releaseYear": "2009"
+  },
+  {
+    "id": "ep-fullmetal-alchemist-brotherhood-s01-e028",
+    "type": "series",
+    "title": "Pai",
+    "series": "Fullmetal Alchemist: Brotherhood",
+    "tmdbTitle": "Fullmetal Alchemist: Brotherhood",
+    "season": 1,
+    "episode": 28,
+    "year": 0,
+    "tmdbType": "tv",
+    "genres": [
+      "Animação",
+      "Action & Adventure",
+      "Sci-Fi & Fantasy",
+      "Drama"
+    ],
+    "bloggerParts": [
+      {
+        "part": 1,
+        "url": "https://www.blogger.com/video.g?token=AD6v5dw8u4u94CBZQosY1ODnPdY6uGzQwlQtVZvXk_ce77-Xc1_5b6AHsMWhT8uJOPGi4oYT78P_YnH9L2X1E9cgiExYaqjvruhczA8xcEEudYuZbj-HwSKtJRiZ81ONMjjypvZ1FHcY"
+      }
+    ],
+    "primarySourceKind": "blogger",
+    "tmdbId": 31911,
+    "posterUrl": "https://image.tmdb.org/t/p/w500/vIkH7fUQf8Olo8Apq56FQLGDXOo.jpg",
+    "backdropUrl": "https://image.tmdb.org/t/p/w1280/2UG177tWHy7xRmMKWJHB7nAUmKd.jpg",
+    "overview": "O descaso com as leis da alquimia tomou dois dos membros de Edward Elric e deixou a alma de Alphonse presa a uma armadura. Para recuperar o que perderam, os irmãos procuram a Pedra Filosofal. O exército corrupto, os homúnculos, alquimistas estrangeiros... Inimigos e aliados alterarão o curso dos irmãos Elric, mas nada conseguirá mudar seu propósito ou romper o elo entre os dois.",
+    "voteAverage": 8.721,
+    "releaseYear": "2009"
+  },
+  {
+    "id": "ep-fullmetal-alchemist-brotherhood-s01-e029",
+    "type": "series",
+    "title": "O Último Esforço de Um Tolo",
+    "series": "Fullmetal Alchemist: Brotherhood",
+    "tmdbTitle": "Fullmetal Alchemist: Brotherhood",
+    "season": 1,
+    "episode": 29,
+    "year": 0,
+    "tmdbType": "tv",
+    "genres": [
+      "Animação",
+      "Action & Adventure",
+      "Sci-Fi & Fantasy",
+      "Drama"
+    ],
+    "bloggerParts": [
+      {
+        "part": 1,
+        "url": "https://www.blogger.com/video.g?token=AD6v5dwqFcENCZipFgka6BlueOL8AG_kEeg8fV0mGO0n0RFvVk9bOCHyzRMhwkOrXADoPHBdz2PSUdyY8rIhFKFHoYkaabAQCENfvD2_kVpyf944CVoW6d4qQUkAvAziTL6ASU5onMkW"
+      }
+    ],
+    "primarySourceKind": "blogger",
+    "tmdbId": 31911,
+    "posterUrl": "https://image.tmdb.org/t/p/w500/vIkH7fUQf8Olo8Apq56FQLGDXOo.jpg",
+    "backdropUrl": "https://image.tmdb.org/t/p/w1280/2UG177tWHy7xRmMKWJHB7nAUmKd.jpg",
+    "overview": "O descaso com as leis da alquimia tomou dois dos membros de Edward Elric e deixou a alma de Alphonse presa a uma armadura. Para recuperar o que perderam, os irmãos procuram a Pedra Filosofal. O exército corrupto, os homúnculos, alquimistas estrangeiros... Inimigos e aliados alterarão o curso dos irmãos Elric, mas nada conseguirá mudar seu propósito ou romper o elo entre os dois.",
+    "voteAverage": 8.721,
+    "releaseYear": "2009"
+  },
+  {
+    "id": "ep-fullmetal-alchemist-brotherhood-s01-e030",
+    "type": "series",
+    "title": "A Guerra de Aniquilação de Ishval",
+    "series": "Fullmetal Alchemist: Brotherhood",
+    "tmdbTitle": "Fullmetal Alchemist: Brotherhood",
+    "season": 1,
+    "episode": 30,
+    "year": 0,
+    "tmdbType": "tv",
+    "genres": [
+      "Animação",
+      "Action & Adventure",
+      "Sci-Fi & Fantasy",
+      "Drama"
+    ],
+    "bloggerParts": [
+      {
+        "part": 1,
+        "url": "https://www.blogger.com/video.g?token=AD6v5dz-prFZxV4aC_v1W_Nf2rYYtz5lWP-5cD0fP9kWKf_f-zzcF2oqSR7A8v8IQ4AUwAOabXpR8prDH3klhja0kJU36lHEcL-o0by43hQWISE10-zkFv_FWdeadIPnDZBBWxOcnr4"
+      }
+    ],
+    "primarySourceKind": "blogger",
+    "tmdbId": 31911,
+    "posterUrl": "https://image.tmdb.org/t/p/w500/vIkH7fUQf8Olo8Apq56FQLGDXOo.jpg",
+    "backdropUrl": "https://image.tmdb.org/t/p/w1280/2UG177tWHy7xRmMKWJHB7nAUmKd.jpg",
+    "overview": "O descaso com as leis da alquimia tomou dois dos membros de Edward Elric e deixou a alma de Alphonse presa a uma armadura. Para recuperar o que perderam, os irmãos procuram a Pedra Filosofal. O exército corrupto, os homúnculos, alquimistas estrangeiros... Inimigos e aliados alterarão o curso dos irmãos Elric, mas nada conseguirá mudar seu propósito ou romper o elo entre os dois.",
+    "voteAverage": 8.721,
+    "releaseYear": "2009"
+  },
+  {
+    "id": "ep-fullmetal-alchemist-brotherhood-s01-e031",
+    "type": "series",
+    "title": "Uma Promessa de 520 Cens",
+    "series": "Fullmetal Alchemist: Brotherhood",
+    "tmdbTitle": "Fullmetal Alchemist: Brotherhood",
+    "season": 1,
+    "episode": 31,
+    "year": 0,
+    "tmdbType": "tv",
+    "genres": [
+      "Animação",
+      "Action & Adventure",
+      "Sci-Fi & Fantasy",
+      "Drama"
+    ],
+    "bloggerParts": [
+      {
+        "part": 1,
+        "url": "https://www.blogger.com/video.g?token=AD6v5dwRCbynLv9uPkAO-B5bWq_Tvq23QYHXIg7oGIDCdsbTPCrmQIRCr1FfGXMu_4c25ew8Tq-E3f-fu-HsJVMIIkORTCu7_J3aBszxyY6g_QBsfqEwh53jUjnEtwHJC93bv_x36Q"
+      }
+    ],
+    "primarySourceKind": "blogger",
+    "tmdbId": 31911,
+    "posterUrl": "https://image.tmdb.org/t/p/w500/vIkH7fUQf8Olo8Apq56FQLGDXOo.jpg",
+    "backdropUrl": "https://image.tmdb.org/t/p/w1280/2UG177tWHy7xRmMKWJHB7nAUmKd.jpg",
+    "overview": "O descaso com as leis da alquimia tomou dois dos membros de Edward Elric e deixou a alma de Alphonse presa a uma armadura. Para recuperar o que perderam, os irmãos procuram a Pedra Filosofal. O exército corrupto, os homúnculos, alquimistas estrangeiros... Inimigos e aliados alterarão o curso dos irmãos Elric, mas nada conseguirá mudar seu propósito ou romper o elo entre os dois.",
+    "voteAverage": 8.721,
+    "releaseYear": "2009"
+  },
+  {
+    "id": "ep-fullmetal-alchemist-brotherhood-s01-e032",
+    "type": "series",
+    "title": "O Filho do Führer",
+    "series": "Fullmetal Alchemist: Brotherhood",
+    "tmdbTitle": "Fullmetal Alchemist: Brotherhood",
+    "season": 1,
+    "episode": 32,
+    "year": 0,
+    "tmdbType": "tv",
+    "genres": [
+      "Animação",
+      "Action & Adventure",
+      "Sci-Fi & Fantasy",
+      "Drama"
+    ],
+    "bloggerParts": [
+      {
+        "part": 1,
+        "url": "https://www.blogger.com/video.g?token=AD6v5dyZx4QRjvR583K5dXc1EQ1_8M1Gj0ErXsC4pwsjMXNl5Hyp41_kqMzVywWj6aYIn3tCKENkxi68bzJ2Pt0jUYLYxo1mVJ22pobTi5Y2c_IwEAE6CbS6wE-aF-AUaEE4o9PttSM"
+      }
+    ],
+    "primarySourceKind": "blogger",
+    "tmdbId": 31911,
+    "posterUrl": "https://image.tmdb.org/t/p/w500/vIkH7fUQf8Olo8Apq56FQLGDXOo.jpg",
+    "backdropUrl": "https://image.tmdb.org/t/p/w1280/2UG177tWHy7xRmMKWJHB7nAUmKd.jpg",
+    "overview": "O descaso com as leis da alquimia tomou dois dos membros de Edward Elric e deixou a alma de Alphonse presa a uma armadura. Para recuperar o que perderam, os irmãos procuram a Pedra Filosofal. O exército corrupto, os homúnculos, alquimistas estrangeiros... Inimigos e aliados alterarão o curso dos irmãos Elric, mas nada conseguirá mudar seu propósito ou romper o elo entre os dois.",
+    "voteAverage": 8.721,
+    "releaseYear": "2009"
+  },
+  {
+    "id": "ep-fullmetal-alchemist-brotherhood-s01-e033",
+    "type": "series",
+    "title": "A Muralha de Briggs",
+    "series": "Fullmetal Alchemist: Brotherhood",
+    "tmdbTitle": "Fullmetal Alchemist: Brotherhood",
+    "season": 1,
+    "episode": 33,
+    "year": 0,
+    "tmdbType": "tv",
+    "genres": [
+      "Animação",
+      "Action & Adventure",
+      "Sci-Fi & Fantasy",
+      "Drama"
+    ],
+    "bloggerParts": [
+      {
+        "part": 1,
+        "url": "https://www.blogger.com/video.g?token=AD6v5dwdSvL8728aVuH63FtYAlMbirTyc2D6z9EIjPGFtBGGLu3BPUTkvBlRG-i9LqmrzPVIvc0lHMkZChF1KnQn9VDWtst3NMWDu0uXFa8uL-fXTXzh8RbOdYy-Ktx5qrFVgV5SWCQ"
+      }
+    ],
+    "primarySourceKind": "blogger",
+    "tmdbId": 31911,
+    "posterUrl": "https://image.tmdb.org/t/p/w500/vIkH7fUQf8Olo8Apq56FQLGDXOo.jpg",
+    "backdropUrl": "https://image.tmdb.org/t/p/w1280/2UG177tWHy7xRmMKWJHB7nAUmKd.jpg",
+    "overview": "O descaso com as leis da alquimia tomou dois dos membros de Edward Elric e deixou a alma de Alphonse presa a uma armadura. Para recuperar o que perderam, os irmãos procuram a Pedra Filosofal. O exército corrupto, os homúnculos, alquimistas estrangeiros... Inimigos e aliados alterarão o curso dos irmãos Elric, mas nada conseguirá mudar seu propósito ou romper o elo entre os dois.",
+    "voteAverage": 8.721,
+    "releaseYear": "2009"
+  },
+  {
+    "id": "ep-fullmetal-alchemist-brotherhood-s01-e034",
+    "type": "series",
+    "title": "A Rainha do Gelo",
+    "series": "Fullmetal Alchemist: Brotherhood",
+    "tmdbTitle": "Fullmetal Alchemist: Brotherhood",
+    "season": 1,
+    "episode": 34,
+    "year": 0,
+    "tmdbType": "tv",
+    "genres": [
+      "Animação",
+      "Action & Adventure",
+      "Sci-Fi & Fantasy",
+      "Drama"
+    ],
+    "bloggerParts": [
+      {
+        "part": 1,
+        "url": "https://www.blogger.com/video.g?token=AD6v5dzmKatQHWizpv1bg37l-WRdDge9cE2b9Vhdo3DbX8uAfXxK8gnRcmjZ7xNOlGcBmP61mgeg4TDViioYrMhf92qLkdt_WZXB7HM6lgyn3U_hbZJ6M9aBX_Er2T99e0gzrS0zka8r"
+      }
+    ],
+    "primarySourceKind": "blogger",
+    "tmdbId": 31911,
+    "posterUrl": "https://image.tmdb.org/t/p/w500/vIkH7fUQf8Olo8Apq56FQLGDXOo.jpg",
+    "backdropUrl": "https://image.tmdb.org/t/p/w1280/2UG177tWHy7xRmMKWJHB7nAUmKd.jpg",
+    "overview": "O descaso com as leis da alquimia tomou dois dos membros de Edward Elric e deixou a alma de Alphonse presa a uma armadura. Para recuperar o que perderam, os irmãos procuram a Pedra Filosofal. O exército corrupto, os homúnculos, alquimistas estrangeiros... Inimigos e aliados alterarão o curso dos irmãos Elric, mas nada conseguirá mudar seu propósito ou romper o elo entre os dois.",
+    "voteAverage": 8.721,
+    "releaseYear": "2009"
+  },
+  {
+    "id": "ep-fullmetal-alchemist-brotherhood-s01-e035",
+    "type": "series",
+    "title": "A Forma Deste País",
+    "series": "Fullmetal Alchemist: Brotherhood",
+    "tmdbTitle": "Fullmetal Alchemist: Brotherhood",
+    "season": 1,
+    "episode": 35,
+    "year": 0,
+    "tmdbType": "tv",
+    "genres": [
+      "Animação",
+      "Action & Adventure",
+      "Sci-Fi & Fantasy",
+      "Drama"
+    ],
+    "bloggerParts": [
+      {
+        "part": 1,
+        "url": "https://www.blogger.com/video.g?token=AD6v5dxA9UwnP1hW3DwgHsUoUTpID66_S0Vc-3uCm7E4C82E0Kpqn08xKihwecJMEg4c336ygfHk1HbMv3MA_rh8G_XQTFfn8N7gk1GJsMGXKwXkTwvEUl8UefYKZKb9R7j7bSF0OW51"
+      }
+    ],
+    "primarySourceKind": "blogger",
+    "tmdbId": 31911,
+    "posterUrl": "https://image.tmdb.org/t/p/w500/vIkH7fUQf8Olo8Apq56FQLGDXOo.jpg",
+    "backdropUrl": "https://image.tmdb.org/t/p/w1280/2UG177tWHy7xRmMKWJHB7nAUmKd.jpg",
+    "overview": "O descaso com as leis da alquimia tomou dois dos membros de Edward Elric e deixou a alma de Alphonse presa a uma armadura. Para recuperar o que perderam, os irmãos procuram a Pedra Filosofal. O exército corrupto, os homúnculos, alquimistas estrangeiros... Inimigos e aliados alterarão o curso dos irmãos Elric, mas nada conseguirá mudar seu propósito ou romper o elo entre os dois.",
+    "voteAverage": 8.721,
+    "releaseYear": "2009"
+  },
+  {
+    "id": "ep-fullmetal-alchemist-brotherhood-s01-e036",
+    "type": "series",
+    "title": "Retrato de Família",
+    "series": "Fullmetal Alchemist: Brotherhood",
+    "tmdbTitle": "Fullmetal Alchemist: Brotherhood",
+    "season": 1,
+    "episode": 36,
+    "year": 0,
+    "tmdbType": "tv",
+    "genres": [
+      "Animação",
+      "Action & Adventure",
+      "Sci-Fi & Fantasy",
+      "Drama"
+    ],
+    "bloggerParts": [
+      {
+        "part": 1,
+        "url": "https://www.blogger.com/video.g?token=AD6v5dzlyToogAf-GGdRgZdzeCiiRcZx2gFLvB3EMzfA7RQQPHlNhoLkVqPFqlpH0id_lQhSz_lylSXPvtHr0FWdxnqSF7__6O4XEJmoVcM5AoEoo73_mW7flAAubu4wvcEHaXQktQQP"
+      }
+    ],
+    "primarySourceKind": "blogger",
+    "tmdbId": 31911,
+    "posterUrl": "https://image.tmdb.org/t/p/w500/vIkH7fUQf8Olo8Apq56FQLGDXOo.jpg",
+    "backdropUrl": "https://image.tmdb.org/t/p/w1280/2UG177tWHy7xRmMKWJHB7nAUmKd.jpg",
+    "overview": "O descaso com as leis da alquimia tomou dois dos membros de Edward Elric e deixou a alma de Alphonse presa a uma armadura. Para recuperar o que perderam, os irmãos procuram a Pedra Filosofal. O exército corrupto, os homúnculos, alquimistas estrangeiros... Inimigos e aliados alterarão o curso dos irmãos Elric, mas nada conseguirá mudar seu propósito ou romper o elo entre os dois.",
+    "voteAverage": 8.721,
+    "releaseYear": "2009"
+  },
+  {
+    "id": "ep-fullmetal-alchemist-brotherhood-s01-e037",
+    "type": "series",
+    "title": "O Homúnculo Original",
+    "series": "Fullmetal Alchemist: Brotherhood",
+    "tmdbTitle": "Fullmetal Alchemist: Brotherhood",
+    "season": 1,
+    "episode": 37,
+    "year": 0,
+    "tmdbType": "tv",
+    "genres": [
+      "Animação",
+      "Action & Adventure",
+      "Sci-Fi & Fantasy",
+      "Drama"
+    ],
+    "bloggerParts": [
+      {
+        "part": 1,
+        "url": "https://www.blogger.com/video.g?token=AD6v5dyQjor2nDYGgNFLF1eqRO44gulj4GscuBVlc1sX2iXzONY14N-9SFt3S2pGunbiRhqZCmrL58NjwCGO4mV6qjONm26Bf3X-NNiBxck28RMgCAYofP2kEUbhufRL2im-PK9xxxUq"
+      }
+    ],
+    "primarySourceKind": "blogger",
+    "tmdbId": 31911,
+    "posterUrl": "https://image.tmdb.org/t/p/w500/vIkH7fUQf8Olo8Apq56FQLGDXOo.jpg",
+    "backdropUrl": "https://image.tmdb.org/t/p/w1280/2UG177tWHy7xRmMKWJHB7nAUmKd.jpg",
+    "overview": "O descaso com as leis da alquimia tomou dois dos membros de Edward Elric e deixou a alma de Alphonse presa a uma armadura. Para recuperar o que perderam, os irmãos procuram a Pedra Filosofal. O exército corrupto, os homúnculos, alquimistas estrangeiros... Inimigos e aliados alterarão o curso dos irmãos Elric, mas nada conseguirá mudar seu propósito ou romper o elo entre os dois.",
+    "voteAverage": 8.721,
+    "releaseYear": "2009"
+  },
+  {
+    "id": "ep-fullmetal-alchemist-brotherhood-s01-e038",
+    "type": "series",
+    "title": "Confronto em Baschool",
+    "series": "Fullmetal Alchemist: Brotherhood",
+    "tmdbTitle": "Fullmetal Alchemist: Brotherhood",
+    "season": 1,
+    "episode": 38,
+    "year": 0,
+    "tmdbType": "tv",
+    "genres": [
+      "Animação",
+      "Action & Adventure",
+      "Sci-Fi & Fantasy",
+      "Drama"
+    ],
+    "bloggerParts": [
+      {
+        "part": 1,
+        "url": "https://www.blogger.com/video.g?token=AD6v5dzGaKdLXv4zB3NVvuMRnSTMRytanOdRx5mL8V80EWj0DGIp2QXh9cNLV3oPv14ycnM_3zR1UgLEjbaaa76ICACKliqfQX-b34s2aV8hjWN4nSluxTBUHW6FC_ko1YYbZkp8OiuC"
+      }
+    ],
+    "primarySourceKind": "blogger",
+    "tmdbId": 31911,
+    "posterUrl": "https://image.tmdb.org/t/p/w500/vIkH7fUQf8Olo8Apq56FQLGDXOo.jpg",
+    "backdropUrl": "https://image.tmdb.org/t/p/w1280/2UG177tWHy7xRmMKWJHB7nAUmKd.jpg",
+    "overview": "O descaso com as leis da alquimia tomou dois dos membros de Edward Elric e deixou a alma de Alphonse presa a uma armadura. Para recuperar o que perderam, os irmãos procuram a Pedra Filosofal. O exército corrupto, os homúnculos, alquimistas estrangeiros... Inimigos e aliados alterarão o curso dos irmãos Elric, mas nada conseguirá mudar seu propósito ou romper o elo entre os dois.",
+    "voteAverage": 8.721,
+    "releaseYear": "2009"
+  },
+  {
+    "id": "ep-fullmetal-alchemist-brotherhood-s01-e039",
+    "type": "series",
+    "title": "Devaneios",
+    "series": "Fullmetal Alchemist: Brotherhood",
+    "tmdbTitle": "Fullmetal Alchemist: Brotherhood",
+    "season": 1,
+    "episode": 39,
+    "year": 0,
+    "tmdbType": "tv",
+    "genres": [
+      "Animação",
+      "Action & Adventure",
+      "Sci-Fi & Fantasy",
+      "Drama"
+    ],
+    "bloggerParts": [
+      {
+        "part": 1,
+        "url": "https://www.blogger.com/video.g?token=AD6v5dyToRB1FOYAtnEBMpLsONMzNDeNEAuzTTgdTgyfotUGOBJVRAgWRGvd_VlbI-pXIUWiWxxwL50Gx--ClZp5M5gFsPt4osMe0u0vDvlJN5HxfyWeuc6gqPNIOFPnHcJA4mnwfXE"
+      }
+    ],
+    "primarySourceKind": "blogger",
+    "tmdbId": 31911,
+    "posterUrl": "https://image.tmdb.org/t/p/w500/vIkH7fUQf8Olo8Apq56FQLGDXOo.jpg",
+    "backdropUrl": "https://image.tmdb.org/t/p/w1280/2UG177tWHy7xRmMKWJHB7nAUmKd.jpg",
+    "overview": "O descaso com as leis da alquimia tomou dois dos membros de Edward Elric e deixou a alma de Alphonse presa a uma armadura. Para recuperar o que perderam, os irmãos procuram a Pedra Filosofal. O exército corrupto, os homúnculos, alquimistas estrangeiros... Inimigos e aliados alterarão o curso dos irmãos Elric, mas nada conseguirá mudar seu propósito ou romper o elo entre os dois.",
+    "voteAverage": 8.721,
+    "releaseYear": "2009"
+  },
+  {
+    "id": "ep-fullmetal-alchemist-brotherhood-s01-e040",
+    "type": "series",
+    "title": "Homúnculo",
+    "series": "Fullmetal Alchemist: Brotherhood",
+    "tmdbTitle": "Fullmetal Alchemist: Brotherhood",
+    "season": 1,
+    "episode": 40,
+    "year": 0,
+    "tmdbType": "tv",
+    "genres": [
+      "Animação",
+      "Action & Adventure",
+      "Sci-Fi & Fantasy",
+      "Drama"
+    ],
+    "bloggerParts": [
+      {
+        "part": 1,
+        "url": "https://www.blogger.com/video.g?token=AD6v5dx2-L99YWJnerkRU-XfysmE7bZD1Qft6I6akAJDv4lHT_QpEnLn5MGe-Ee0sHMXbLuUbde7OXpPoRrz1XsD8KdrqJXyo_sd2XNt2PIapDXLpXzrXHj_QmRctBXEkEP-c6LeUWyt"
+      }
+    ],
+    "primarySourceKind": "blogger",
+    "tmdbId": 31911,
+    "posterUrl": "https://image.tmdb.org/t/p/w500/vIkH7fUQf8Olo8Apq56FQLGDXOo.jpg",
+    "backdropUrl": "https://image.tmdb.org/t/p/w1280/2UG177tWHy7xRmMKWJHB7nAUmKd.jpg",
+    "overview": "O descaso com as leis da alquimia tomou dois dos membros de Edward Elric e deixou a alma de Alphonse presa a uma armadura. Para recuperar o que perderam, os irmãos procuram a Pedra Filosofal. O exército corrupto, os homúnculos, alquimistas estrangeiros... Inimigos e aliados alterarão o curso dos irmãos Elric, mas nada conseguirá mudar seu propósito ou romper o elo entre os dois.",
+    "voteAverage": 8.721,
+    "releaseYear": "2009"
+  },
+  {
+    "id": "ep-fullmetal-alchemist-brotherhood-s01-e041",
+    "type": "series",
+    "title": "Inferno",
+    "series": "Fullmetal Alchemist: Brotherhood",
+    "tmdbTitle": "Fullmetal Alchemist: Brotherhood",
+    "season": 1,
+    "episode": 41,
+    "year": 0,
+    "tmdbType": "tv",
+    "genres": [
+      "Animação",
+      "Action & Adventure",
+      "Sci-Fi & Fantasy",
+      "Drama"
+    ],
+    "bloggerParts": [
+      {
+        "part": 1,
+        "url": "https://www.blogger.com/video.g?token=AD6v5dzbE8_owVQ8FOydJYmCSZdFi_U2OpWRmQVVeKPp8-4chQCesqnobIxKfwr2uB1LhjGP6-280MZTVF4pa7BfjAT5AhrfSIUrGvSnIGxtmft9ZSUSqrLsuQ7rP1wjicfH1dC5rG8"
+      }
+    ],
+    "primarySourceKind": "blogger",
+    "tmdbId": 31911,
+    "posterUrl": "https://image.tmdb.org/t/p/w500/vIkH7fUQf8Olo8Apq56FQLGDXOo.jpg",
+    "backdropUrl": "https://image.tmdb.org/t/p/w1280/2UG177tWHy7xRmMKWJHB7nAUmKd.jpg",
+    "overview": "O descaso com as leis da alquimia tomou dois dos membros de Edward Elric e deixou a alma de Alphonse presa a uma armadura. Para recuperar o que perderam, os irmãos procuram a Pedra Filosofal. O exército corrupto, os homúnculos, alquimistas estrangeiros... Inimigos e aliados alterarão o curso dos irmãos Elric, mas nada conseguirá mudar seu propósito ou romper o elo entre os dois.",
+    "voteAverage": 8.721,
+    "releaseYear": "2009"
+  },
+  {
+    "id": "ep-fullmetal-alchemist-brotherhood-s01-e042",
+    "type": "series",
+    "title": "Sinais de Contra-ataque",
+    "series": "Fullmetal Alchemist: Brotherhood",
+    "tmdbTitle": "Fullmetal Alchemist: Brotherhood",
+    "season": 1,
+    "episode": 42,
+    "year": 0,
+    "tmdbType": "tv",
+    "genres": [
+      "Animação",
+      "Action & Adventure",
+      "Sci-Fi & Fantasy",
+      "Drama"
+    ],
+    "bloggerParts": [
+      {
+        "part": 1,
+        "url": "https://www.blogger.com/video.g?token=AD6v5dy620cqOm-tuo8ycUjZ1UBweehyM-nHn16DTYpUpK11d2bObsZabXhatWjhUaofFjE0xhmAVG7zixyZVmHC1mLhCj3b1sn4aOr3SlrVJvGM2dSb6g8PGXDhsmO2krmNVqCt5160"
+      }
+    ],
+    "primarySourceKind": "blogger",
+    "tmdbId": 31911,
+    "posterUrl": "https://image.tmdb.org/t/p/w500/vIkH7fUQf8Olo8Apq56FQLGDXOo.jpg",
+    "backdropUrl": "https://image.tmdb.org/t/p/w1280/2UG177tWHy7xRmMKWJHB7nAUmKd.jpg",
+    "overview": "O descaso com as leis da alquimia tomou dois dos membros de Edward Elric e deixou a alma de Alphonse presa a uma armadura. Para recuperar o que perderam, os irmãos procuram a Pedra Filosofal. O exército corrupto, os homúnculos, alquimistas estrangeiros... Inimigos e aliados alterarão o curso dos irmãos Elric, mas nada conseguirá mudar seu propósito ou romper o elo entre os dois.",
+    "voteAverage": 8.721,
+    "releaseYear": "2009"
+  },
+  {
+    "id": "ep-fullmetal-alchemist-brotherhood-s01-e043",
+    "type": "series",
+    "title": "Uma Mordida de Formiga",
+    "series": "Fullmetal Alchemist: Brotherhood",
+    "tmdbTitle": "Fullmetal Alchemist: Brotherhood",
+    "season": 1,
+    "episode": 43,
+    "year": 0,
+    "tmdbType": "tv",
+    "genres": [
+      "Animação",
+      "Action & Adventure",
+      "Sci-Fi & Fantasy",
+      "Drama"
+    ],
+    "bloggerParts": [
+      {
+        "part": 1,
+        "url": "https://www.blogger.com/video.g?token=AD6v5dxcEFH3gTE8W72sm70hRCqweRf7w22z9h9Rc6g5egaxOSShRi9z1gOGVRjBvb1BQ4peff7apUlVdoKSIq-Je553qIjnF99jkhkAvlw3C56gDfptiJCCTxGDK20tEVh2yo7hC6V7"
+      }
+    ],
+    "primarySourceKind": "blogger",
+    "tmdbId": 31911,
+    "posterUrl": "https://image.tmdb.org/t/p/w500/vIkH7fUQf8Olo8Apq56FQLGDXOo.jpg",
+    "backdropUrl": "https://image.tmdb.org/t/p/w1280/2UG177tWHy7xRmMKWJHB7nAUmKd.jpg",
+    "overview": "O descaso com as leis da alquimia tomou dois dos membros de Edward Elric e deixou a alma de Alphonse presa a uma armadura. Para recuperar o que perderam, os irmãos procuram a Pedra Filosofal. O exército corrupto, os homúnculos, alquimistas estrangeiros... Inimigos e aliados alterarão o curso dos irmãos Elric, mas nada conseguirá mudar seu propósito ou romper o elo entre os dois.",
+    "voteAverage": 8.721,
+    "releaseYear": "2009"
+  },
+  {
+    "id": "ep-fullmetal-alchemist-brotherhood-s01-e044",
+    "type": "series",
+    "title": "À Todo Vapor",
+    "series": "Fullmetal Alchemist: Brotherhood",
+    "tmdbTitle": "Fullmetal Alchemist: Brotherhood",
+    "season": 1,
+    "episode": 44,
+    "year": 0,
+    "tmdbType": "tv",
+    "genres": [
+      "Animação",
+      "Action & Adventure",
+      "Sci-Fi & Fantasy",
+      "Drama"
+    ],
+    "bloggerParts": [
+      {
+        "part": 1,
+        "url": "https://www.blogger.com/video.g?token=AD6v5dzNFte_qLauCvlWifh7J6JE9mlmx4ylBLyd4fvYA6VW7AqR88Y-qhFWLuKN0wf0MndWCwhRyozORmIYawWkz8s1arVLBkfrS0VjGDjMQQfUfvUREHgmXKPXzpTEL4Dm1DeIMw"
+      }
+    ],
+    "primarySourceKind": "blogger",
+    "tmdbId": 31911,
+    "posterUrl": "https://image.tmdb.org/t/p/w500/vIkH7fUQf8Olo8Apq56FQLGDXOo.jpg",
+    "backdropUrl": "https://image.tmdb.org/t/p/w1280/2UG177tWHy7xRmMKWJHB7nAUmKd.jpg",
+    "overview": "O descaso com as leis da alquimia tomou dois dos membros de Edward Elric e deixou a alma de Alphonse presa a uma armadura. Para recuperar o que perderam, os irmãos procuram a Pedra Filosofal. O exército corrupto, os homúnculos, alquimistas estrangeiros... Inimigos e aliados alterarão o curso dos irmãos Elric, mas nada conseguirá mudar seu propósito ou romper o elo entre os dois.",
+    "voteAverage": 8.721,
+    "releaseYear": "2009"
+  },
+  {
+    "id": "ep-fullmetal-alchemist-brotherhood-s01-e045",
+    "type": "series",
+    "title": "O Dia Prometido",
+    "series": "Fullmetal Alchemist: Brotherhood",
+    "tmdbTitle": "Fullmetal Alchemist: Brotherhood",
+    "season": 1,
+    "episode": 45,
+    "year": 0,
+    "tmdbType": "tv",
+    "genres": [
+      "Animação",
+      "Action & Adventure",
+      "Sci-Fi & Fantasy",
+      "Drama"
+    ],
+    "bloggerParts": [
+      {
+        "part": 1,
+        "url": "https://www.blogger.com/video.g?token=AD6v5dzCWgGCmpM_gAXI0LMGxagcuUWxyyfPUjOOrcjdPhJ2fBFhu-AYDSzcgeYlKgW5J24N-KVs48alXIUj3e98b8BQYkyKFPmo1ZAwtXv9c5LDzkF5i8Aro45OO17qjgAEanR_Eg"
+      }
+    ],
+    "primarySourceKind": "blogger",
+    "tmdbId": 31911,
+    "posterUrl": "https://image.tmdb.org/t/p/w500/vIkH7fUQf8Olo8Apq56FQLGDXOo.jpg",
+    "backdropUrl": "https://image.tmdb.org/t/p/w1280/2UG177tWHy7xRmMKWJHB7nAUmKd.jpg",
+    "overview": "O descaso com as leis da alquimia tomou dois dos membros de Edward Elric e deixou a alma de Alphonse presa a uma armadura. Para recuperar o que perderam, os irmãos procuram a Pedra Filosofal. O exército corrupto, os homúnculos, alquimistas estrangeiros... Inimigos e aliados alterarão o curso dos irmãos Elric, mas nada conseguirá mudar seu propósito ou romper o elo entre os dois.",
+    "voteAverage": 8.721,
+    "releaseYear": "2009"
+  },
+  {
+    "id": "ep-fullmetal-alchemist-brotherhood-s01-e046",
+    "type": "series",
+    "title": "A Sombra do Perseguidor",
+    "series": "Fullmetal Alchemist: Brotherhood",
+    "tmdbTitle": "Fullmetal Alchemist: Brotherhood",
+    "season": 1,
+    "episode": 46,
+    "year": 0,
+    "tmdbType": "tv",
+    "genres": [
+      "Animação",
+      "Action & Adventure",
+      "Sci-Fi & Fantasy",
+      "Drama"
+    ],
+    "bloggerParts": [
+      {
+        "part": 1,
+        "url": "https://www.blogger.com/video.g?token=AD6v5dwbUyUt2I89IdnOEH1UK_vDP0cUKSsRWWg4YFyfbhxp9S7UPQq53b1Jx8IB0rQIgNRHN0SZnlbEAjebuBMZkxfBVkI5NkDIaCXI8RI3TqorAOGaHHHL2rLhJXvTYxE0l7ueMyYS"
+      }
+    ],
+    "primarySourceKind": "blogger",
+    "tmdbId": 31911,
+    "posterUrl": "https://image.tmdb.org/t/p/w500/vIkH7fUQf8Olo8Apq56FQLGDXOo.jpg",
+    "backdropUrl": "https://image.tmdb.org/t/p/w1280/2UG177tWHy7xRmMKWJHB7nAUmKd.jpg",
+    "overview": "O descaso com as leis da alquimia tomou dois dos membros de Edward Elric e deixou a alma de Alphonse presa a uma armadura. Para recuperar o que perderam, os irmãos procuram a Pedra Filosofal. O exército corrupto, os homúnculos, alquimistas estrangeiros... Inimigos e aliados alterarão o curso dos irmãos Elric, mas nada conseguirá mudar seu propósito ou romper o elo entre os dois.",
+    "voteAverage": 8.721,
+    "releaseYear": "2009"
+  },
+  {
+    "id": "ep-fullmetal-alchemist-brotherhood-s01-e047",
+    "type": "series",
+    "title": "Emissário das Trevas",
+    "series": "Fullmetal Alchemist: Brotherhood",
+    "tmdbTitle": "Fullmetal Alchemist: Brotherhood",
+    "season": 1,
+    "episode": 47,
+    "year": 0,
+    "tmdbType": "tv",
+    "genres": [
+      "Animação",
+      "Action & Adventure",
+      "Sci-Fi & Fantasy",
+      "Drama"
+    ],
+    "bloggerParts": [
+      {
+        "part": 1,
+        "url": "https://www.blogger.com/video.g?token=AD6v5dz_ELcLLbOf5elQtsfh6O2wERkc4QngBTGYwatiOhm9vR73UFc9ZtsgeZtDtlO7CPqZQ6xefr-L4H0yCCpQYqBVqf_sU39AScW-svmwWWCl1oaD_0b4WXorJfMLTY95j-NJwoiO"
+      }
+    ],
+    "primarySourceKind": "blogger",
+    "tmdbId": 31911,
+    "posterUrl": "https://image.tmdb.org/t/p/w500/vIkH7fUQf8Olo8Apq56FQLGDXOo.jpg",
+    "backdropUrl": "https://image.tmdb.org/t/p/w1280/2UG177tWHy7xRmMKWJHB7nAUmKd.jpg",
+    "overview": "O descaso com as leis da alquimia tomou dois dos membros de Edward Elric e deixou a alma de Alphonse presa a uma armadura. Para recuperar o que perderam, os irmãos procuram a Pedra Filosofal. O exército corrupto, os homúnculos, alquimistas estrangeiros... Inimigos e aliados alterarão o curso dos irmãos Elric, mas nada conseguirá mudar seu propósito ou romper o elo entre os dois.",
+    "voteAverage": 8.721,
+    "releaseYear": "2009"
+  },
+  {
+    "id": "ep-fullmetal-alchemist-brotherhood-s01-e048",
+    "type": "series",
+    "title": "O Juramento no Subterrâneo",
+    "series": "Fullmetal Alchemist: Brotherhood",
+    "tmdbTitle": "Fullmetal Alchemist: Brotherhood",
+    "season": 1,
+    "episode": 48,
+    "year": 0,
+    "tmdbType": "tv",
+    "genres": [
+      "Animação",
+      "Action & Adventure",
+      "Sci-Fi & Fantasy",
+      "Drama"
+    ],
+    "bloggerParts": [
+      {
+        "part": 1,
+        "url": "https://www.blogger.com/video.g?token=AD6v5dxkhPek-M85DWHoIEcSrbwo2ReVWw6l-rTo0rPeEu5WYZoTpRYiQIqdGI2rCg6o1CCYvfHd92OO-gSmW2S4fiqDCtk9vcIynM8guYcdkZ8wpDAySVfz3m6MTpoijrBgYk_Va1TW"
+      }
+    ],
+    "primarySourceKind": "blogger",
+    "tmdbId": 31911,
+    "posterUrl": "https://image.tmdb.org/t/p/w500/vIkH7fUQf8Olo8Apq56FQLGDXOo.jpg",
+    "backdropUrl": "https://image.tmdb.org/t/p/w1280/2UG177tWHy7xRmMKWJHB7nAUmKd.jpg",
+    "overview": "O descaso com as leis da alquimia tomou dois dos membros de Edward Elric e deixou a alma de Alphonse presa a uma armadura. Para recuperar o que perderam, os irmãos procuram a Pedra Filosofal. O exército corrupto, os homúnculos, alquimistas estrangeiros... Inimigos e aliados alterarão o curso dos irmãos Elric, mas nada conseguirá mudar seu propósito ou romper o elo entre os dois.",
+    "voteAverage": 8.721,
+    "releaseYear": "2009"
+  },
+  {
+    "id": "ep-fullmetal-alchemist-brotherhood-s01-e049",
+    "type": "series",
+    "title": "Amor de Família",
+    "series": "Fullmetal Alchemist: Brotherhood",
+    "tmdbTitle": "Fullmetal Alchemist: Brotherhood",
+    "season": 1,
+    "episode": 49,
+    "year": 0,
+    "tmdbType": "tv",
+    "genres": [
+      "Animação",
+      "Action & Adventure",
+      "Sci-Fi & Fantasy",
+      "Drama"
+    ],
+    "bloggerParts": [
+      {
+        "part": 1,
+        "url": "https://www.blogger.com/video.g?token=AD6v5dzTHbua6OUwoW5ekNdnwSzV0oRROs1glB9qkwcx1bVWPTuGROm1I_HenzlWl2tYX2blG2cAq3NGZAQcb06Ah-7IgflvoTHpBeosSjzK8kmyoWIwljAcPz6Y-lEnaX2jNvLJ0AQ"
+      }
+    ],
+    "primarySourceKind": "blogger",
+    "tmdbId": 31911,
+    "posterUrl": "https://image.tmdb.org/t/p/w500/vIkH7fUQf8Olo8Apq56FQLGDXOo.jpg",
+    "backdropUrl": "https://image.tmdb.org/t/p/w1280/2UG177tWHy7xRmMKWJHB7nAUmKd.jpg",
+    "overview": "O descaso com as leis da alquimia tomou dois dos membros de Edward Elric e deixou a alma de Alphonse presa a uma armadura. Para recuperar o que perderam, os irmãos procuram a Pedra Filosofal. O exército corrupto, os homúnculos, alquimistas estrangeiros... Inimigos e aliados alterarão o curso dos irmãos Elric, mas nada conseguirá mudar seu propósito ou romper o elo entre os dois.",
+    "voteAverage": 8.721,
+    "releaseYear": "2009"
+  },
+  {
+    "id": "ep-fullmetal-alchemist-brotherhood-s01-e050",
+    "type": "series",
+    "title": "Revolução na Cidade Central",
+    "series": "Fullmetal Alchemist: Brotherhood",
+    "tmdbTitle": "Fullmetal Alchemist: Brotherhood",
+    "season": 1,
+    "episode": 50,
+    "year": 0,
+    "tmdbType": "tv",
+    "genres": [
+      "Animação",
+      "Action & Adventure",
+      "Sci-Fi & Fantasy",
+      "Drama"
+    ],
+    "bloggerParts": [
+      {
+        "part": 1,
+        "url": "https://www.blogger.com/video.g?token=AD6v5dygKQPwz40Vt2ic8hnj_QctgQIjqe66rob7PUSXMLNBrKkXVHTM-xdgD6FuhY4KrhfrIz_X4TXNVT4yTxHaFVS0olPkn9UCydVcwWAalPmhUOTmdZetUmKBxV1oMtmPtBewaArW"
+      }
+    ],
+    "primarySourceKind": "blogger",
+    "tmdbId": 31911,
+    "posterUrl": "https://image.tmdb.org/t/p/w500/vIkH7fUQf8Olo8Apq56FQLGDXOo.jpg",
+    "backdropUrl": "https://image.tmdb.org/t/p/w1280/2UG177tWHy7xRmMKWJHB7nAUmKd.jpg",
+    "overview": "O descaso com as leis da alquimia tomou dois dos membros de Edward Elric e deixou a alma de Alphonse presa a uma armadura. Para recuperar o que perderam, os irmãos procuram a Pedra Filosofal. O exército corrupto, os homúnculos, alquimistas estrangeiros... Inimigos e aliados alterarão o curso dos irmãos Elric, mas nada conseguirá mudar seu propósito ou romper o elo entre os dois.",
+    "voteAverage": 8.721,
+    "releaseYear": "2009"
+  },
+  {
+    "id": "ep-fullmetal-alchemist-brotherhood-s01-e051",
+    "type": "series",
+    "title": "O Exército Imortal",
+    "series": "Fullmetal Alchemist: Brotherhood",
+    "tmdbTitle": "Fullmetal Alchemist: Brotherhood",
+    "season": 1,
+    "episode": 51,
+    "year": 0,
+    "tmdbType": "tv",
+    "genres": [
+      "Animação",
+      "Action & Adventure",
+      "Sci-Fi & Fantasy",
+      "Drama"
+    ],
+    "bloggerParts": [
+      {
+        "part": 1,
+        "url": "https://www.blogger.com/video.g?token=AD6v5dzX-60IVQpaS2xP07uAZilRMTukRufgt0GRZvzTyGALBmySVkj6VD0VNg5x3u5nf6NwG-C3sR8ffV_ig__KnLjTme6TkSkocRTC64B3pWt_WtbAu3Gi14Eu5nQzNg7aX3KJ2wxl"
+      }
+    ],
+    "primarySourceKind": "blogger",
+    "tmdbId": 31911,
+    "posterUrl": "https://image.tmdb.org/t/p/w500/vIkH7fUQf8Olo8Apq56FQLGDXOo.jpg",
+    "backdropUrl": "https://image.tmdb.org/t/p/w1280/2UG177tWHy7xRmMKWJHB7nAUmKd.jpg",
+    "overview": "O descaso com as leis da alquimia tomou dois dos membros de Edward Elric e deixou a alma de Alphonse presa a uma armadura. Para recuperar o que perderam, os irmãos procuram a Pedra Filosofal. O exército corrupto, os homúnculos, alquimistas estrangeiros... Inimigos e aliados alterarão o curso dos irmãos Elric, mas nada conseguirá mudar seu propósito ou romper o elo entre os dois.",
+    "voteAverage": 8.721,
+    "releaseYear": "2009"
+  },
+  {
+    "id": "ep-fullmetal-alchemist-brotherhood-s01-e052",
+    "type": "series",
+    "title": "Unindo Forças",
+    "series": "Fullmetal Alchemist: Brotherhood",
+    "tmdbTitle": "Fullmetal Alchemist: Brotherhood",
+    "season": 1,
+    "episode": 52,
+    "year": 0,
+    "tmdbType": "tv",
+    "genres": [
+      "Animação",
+      "Action & Adventure",
+      "Sci-Fi & Fantasy",
+      "Drama"
+    ],
+    "bloggerParts": [
+      {
+        "part": 1,
+        "url": "https://www.blogger.com/video.g?token=AD6v5dwgbTqHcsj3t3AhNr1JuEa4Jvs8GSu6qGKlqUbUQl6CBaL3Ow51Ug83LNrDhtcbJJFxLJLGKvHNzVabJIy0CEtzQVmTWWQAb1QU-RdoYrH4WRUYlSlr3zGGjpTfa7vwkdqdyxY"
+      }
+    ],
+    "primarySourceKind": "blogger",
+    "tmdbId": 31911,
+    "posterUrl": "https://image.tmdb.org/t/p/w500/vIkH7fUQf8Olo8Apq56FQLGDXOo.jpg",
+    "backdropUrl": "https://image.tmdb.org/t/p/w1280/2UG177tWHy7xRmMKWJHB7nAUmKd.jpg",
+    "overview": "O descaso com as leis da alquimia tomou dois dos membros de Edward Elric e deixou a alma de Alphonse presa a uma armadura. Para recuperar o que perderam, os irmãos procuram a Pedra Filosofal. O exército corrupto, os homúnculos, alquimistas estrangeiros... Inimigos e aliados alterarão o curso dos irmãos Elric, mas nada conseguirá mudar seu propósito ou romper o elo entre os dois.",
+    "voteAverage": 8.721,
+    "releaseYear": "2009"
+  },
+  {
+    "id": "ep-fullmetal-alchemist-brotherhood-s01-e053",
+    "type": "series",
+    "title": "Chamas da Vingança",
+    "series": "Fullmetal Alchemist: Brotherhood",
+    "tmdbTitle": "Fullmetal Alchemist: Brotherhood",
+    "season": 1,
+    "episode": 53,
+    "year": 0,
+    "tmdbType": "tv",
+    "genres": [
+      "Animação",
+      "Action & Adventure",
+      "Sci-Fi & Fantasy",
+      "Drama"
+    ],
+    "bloggerParts": [
+      {
+        "part": 1,
+        "url": "https://www.blogger.com/video.g?token=AD6v5dyYzRf00_Fxr9uE_0LRpPTSW2qv_nA1givYwjEWpIVgoWAEn3g-CxjAzSmMri-ni1tmLCfLp3VLNLkqOkC4-IOTW5S2KLUjPa1ygTvSSNwr8dMJnuXj5_4lEajzosGH9PWCou4g"
+      }
+    ],
+    "primarySourceKind": "blogger",
+    "tmdbId": 31911,
+    "posterUrl": "https://image.tmdb.org/t/p/w500/vIkH7fUQf8Olo8Apq56FQLGDXOo.jpg",
+    "backdropUrl": "https://image.tmdb.org/t/p/w1280/2UG177tWHy7xRmMKWJHB7nAUmKd.jpg",
+    "overview": "O descaso com as leis da alquimia tomou dois dos membros de Edward Elric e deixou a alma de Alphonse presa a uma armadura. Para recuperar o que perderam, os irmãos procuram a Pedra Filosofal. O exército corrupto, os homúnculos, alquimistas estrangeiros... Inimigos e aliados alterarão o curso dos irmãos Elric, mas nada conseguirá mudar seu propósito ou romper o elo entre os dois.",
+    "voteAverage": 8.721,
+    "releaseYear": "2009"
+  },
+  {
+    "id": "ep-fullmetal-alchemist-brotherhood-s01-e054",
+    "type": "series",
+    "title": "Além das Chamas",
+    "series": "Fullmetal Alchemist: Brotherhood",
+    "tmdbTitle": "Fullmetal Alchemist: Brotherhood",
+    "season": 1,
+    "episode": 54,
+    "year": 0,
+    "tmdbType": "tv",
+    "genres": [
+      "Animação",
+      "Action & Adventure",
+      "Sci-Fi & Fantasy",
+      "Drama"
+    ],
+    "bloggerParts": [
+      {
+        "part": 1,
+        "url": "https://www.blogger.com/video.g?token=AD6v5dxbHEIxPCaOiz1G8jEUE-rcsJEEX_R7V4fjjVedWBd4MQQyrcSwUdTQovntXHjzG-JefEx3-2Oclq13-9ZGrHCQmLmSoQGhk8qvVlDAjGvRKfYKOOoQ3eab13l94Ut5kbG5DFg"
+      }
+    ],
+    "primarySourceKind": "blogger",
+    "tmdbId": 31911,
+    "posterUrl": "https://image.tmdb.org/t/p/w500/vIkH7fUQf8Olo8Apq56FQLGDXOo.jpg",
+    "backdropUrl": "https://image.tmdb.org/t/p/w1280/2UG177tWHy7xRmMKWJHB7nAUmKd.jpg",
+    "overview": "O descaso com as leis da alquimia tomou dois dos membros de Edward Elric e deixou a alma de Alphonse presa a uma armadura. Para recuperar o que perderam, os irmãos procuram a Pedra Filosofal. O exército corrupto, os homúnculos, alquimistas estrangeiros... Inimigos e aliados alterarão o curso dos irmãos Elric, mas nada conseguirá mudar seu propósito ou romper o elo entre os dois.",
+    "voteAverage": 8.721,
+    "releaseYear": "2009"
+  },
+  {
+    "id": "ep-fullmetal-alchemist-brotherhood-s01-e055",
+    "type": "series",
+    "title": "Como Vivem os Adultos",
+    "series": "Fullmetal Alchemist: Brotherhood",
+    "tmdbTitle": "Fullmetal Alchemist: Brotherhood",
+    "season": 1,
+    "episode": 55,
+    "year": 0,
+    "tmdbType": "tv",
+    "genres": [
+      "Animação",
+      "Action & Adventure",
+      "Sci-Fi & Fantasy",
+      "Drama"
+    ],
+    "bloggerParts": [
+      {
+        "part": 1,
+        "url": "https://www.blogger.com/video.g?token=AD6v5dxFdvsF3RLYViazge4Dt6mV3WQ7pARy6CQWs-YTTjh9OjhvisJe1Vu_C9gA53OVhNUG1KvbMGSLkq7eEZIPHES1L7wlQQK08p5kfK-UE5-D-PMmO_S_EGhOKB1Rh4EAtzSW_Ctn"
+      }
+    ],
+    "primarySourceKind": "blogger",
+    "tmdbId": 31911,
+    "posterUrl": "https://image.tmdb.org/t/p/w500/vIkH7fUQf8Olo8Apq56FQLGDXOo.jpg",
+    "backdropUrl": "https://image.tmdb.org/t/p/w1280/2UG177tWHy7xRmMKWJHB7nAUmKd.jpg",
+    "overview": "O descaso com as leis da alquimia tomou dois dos membros de Edward Elric e deixou a alma de Alphonse presa a uma armadura. Para recuperar o que perderam, os irmãos procuram a Pedra Filosofal. O exército corrupto, os homúnculos, alquimistas estrangeiros... Inimigos e aliados alterarão o curso dos irmãos Elric, mas nada conseguirá mudar seu propósito ou romper o elo entre os dois.",
+    "voteAverage": 8.721,
+    "releaseYear": "2009"
+  },
+  {
+    "id": "ep-fullmetal-alchemist-brotherhood-s01-e056",
+    "type": "series",
+    "title": "O Retorno do Rei",
+    "series": "Fullmetal Alchemist: Brotherhood",
+    "tmdbTitle": "Fullmetal Alchemist: Brotherhood",
+    "season": 1,
+    "episode": 56,
+    "year": 0,
+    "tmdbType": "tv",
+    "genres": [
+      "Animação",
+      "Action & Adventure",
+      "Sci-Fi & Fantasy",
+      "Drama"
+    ],
+    "bloggerParts": [
+      {
+        "part": 1,
+        "url": "https://www.blogger.com/video.g?token=AD6v5dwUzFLf13qbjpK-zX-n-h_a4xeDd4wGZVJngXQXKZZXO6ObFfhte6YOlQXIhgxLtk4kUUBtQ0g_s0yloT-0gIjAo_zoerK7udQ80Qo_kWLS1jPwF0fOdUB-8TzaWeN_jetUk94"
+      }
+    ],
+    "primarySourceKind": "blogger",
+    "tmdbId": 31911,
+    "posterUrl": "https://image.tmdb.org/t/p/w500/vIkH7fUQf8Olo8Apq56FQLGDXOo.jpg",
+    "backdropUrl": "https://image.tmdb.org/t/p/w1280/2UG177tWHy7xRmMKWJHB7nAUmKd.jpg",
+    "overview": "O descaso com as leis da alquimia tomou dois dos membros de Edward Elric e deixou a alma de Alphonse presa a uma armadura. Para recuperar o que perderam, os irmãos procuram a Pedra Filosofal. O exército corrupto, os homúnculos, alquimistas estrangeiros... Inimigos e aliados alterarão o curso dos irmãos Elric, mas nada conseguirá mudar seu propósito ou romper o elo entre os dois.",
+    "voteAverage": 8.721,
+    "releaseYear": "2009"
+  },
+  {
+    "id": "ep-fullmetal-alchemist-brotherhood-s01-e057",
+    "type": "series",
+    "title": "Descanso Eterno",
+    "series": "Fullmetal Alchemist: Brotherhood",
+    "tmdbTitle": "Fullmetal Alchemist: Brotherhood",
+    "season": 1,
+    "episode": 57,
+    "year": 0,
+    "tmdbType": "tv",
+    "genres": [
+      "Animação",
+      "Action & Adventure",
+      "Sci-Fi & Fantasy",
+      "Drama"
+    ],
+    "bloggerParts": [
+      {
+        "part": 1,
+        "url": "https://www.blogger.com/video.g?token=AD6v5dy_Yix9F2EOYGmAT-ovhmAJ1JGcEd61jXtJK9zb9NVmKym-jePqj2BabAfuDqeIWXQF0zYu519iLQivKCYiMumma1AZboWkiOHqU6xIcnDIOH_19G5gFFp7rZFfIsXgpOcGEsM"
+      }
+    ],
+    "primarySourceKind": "blogger",
+    "tmdbId": 31911,
+    "posterUrl": "https://image.tmdb.org/t/p/w500/vIkH7fUQf8Olo8Apq56FQLGDXOo.jpg",
+    "backdropUrl": "https://image.tmdb.org/t/p/w1280/2UG177tWHy7xRmMKWJHB7nAUmKd.jpg",
+    "overview": "O descaso com as leis da alquimia tomou dois dos membros de Edward Elric e deixou a alma de Alphonse presa a uma armadura. Para recuperar o que perderam, os irmãos procuram a Pedra Filosofal. O exército corrupto, os homúnculos, alquimistas estrangeiros... Inimigos e aliados alterarão o curso dos irmãos Elric, mas nada conseguirá mudar seu propósito ou romper o elo entre os dois.",
+    "voteAverage": 8.721,
+    "releaseYear": "2009"
+  },
+  {
+    "id": "ep-fullmetal-alchemist-brotherhood-s01-e058",
+    "type": "series",
+    "title": "Sacrifício Humano",
+    "series": "Fullmetal Alchemist: Brotherhood",
+    "tmdbTitle": "Fullmetal Alchemist: Brotherhood",
+    "season": 1,
+    "episode": 58,
+    "year": 0,
+    "tmdbType": "tv",
+    "genres": [
+      "Animação",
+      "Action & Adventure",
+      "Sci-Fi & Fantasy",
+      "Drama"
+    ],
+    "bloggerParts": [
+      {
+        "part": 1,
+        "url": "https://www.blogger.com/video.g?token=AD6v5dznAMY7XHOhfIZVBrncVI_vnkYNi3gy_rjSbLn-lBNr9jPtGXpIkD-gS0R_spc7FOPTWee34b55UCtwDGp8BgcjQi5ZtJgkcC7LJdzdn3X8VHv7DvMXTkejH19tNntPz_UcZdk"
+      }
+    ],
+    "primarySourceKind": "blogger",
+    "tmdbId": 31911,
+    "posterUrl": "https://image.tmdb.org/t/p/w500/vIkH7fUQf8Olo8Apq56FQLGDXOo.jpg",
+    "backdropUrl": "https://image.tmdb.org/t/p/w1280/2UG177tWHy7xRmMKWJHB7nAUmKd.jpg",
+    "overview": "O descaso com as leis da alquimia tomou dois dos membros de Edward Elric e deixou a alma de Alphonse presa a uma armadura. Para recuperar o que perderam, os irmãos procuram a Pedra Filosofal. O exército corrupto, os homúnculos, alquimistas estrangeiros... Inimigos e aliados alterarão o curso dos irmãos Elric, mas nada conseguirá mudar seu propósito ou romper o elo entre os dois.",
+    "voteAverage": 8.721,
+    "releaseYear": "2009"
+  },
+  {
+    "id": "ep-fullmetal-alchemist-brotherhood-s01-e059",
+    "type": "series",
+    "title": "A Luz Perdida",
+    "series": "Fullmetal Alchemist: Brotherhood",
+    "tmdbTitle": "Fullmetal Alchemist: Brotherhood",
+    "season": 1,
+    "episode": 59,
+    "year": 0,
+    "tmdbType": "tv",
+    "genres": [
+      "Animação",
+      "Action & Adventure",
+      "Sci-Fi & Fantasy",
+      "Drama"
+    ],
+    "bloggerParts": [
+      {
+        "part": 1,
+        "url": "https://www.blogger.com/video.g?token=AD6v5dyYQUB-WFl8wJAmn48YWjV-tiCQkw-A98Tt-oGzvdDc82Te_C_ZS4UnVznxDasrY7FrCn_Y37FUnCVCXnR2Ehogc0WPs8Evv4pSkFx2vyWtAmZ5AoI55JafaywAxRGsTXr7KjU"
+      }
+    ],
+    "primarySourceKind": "blogger",
+    "tmdbId": 31911,
+    "posterUrl": "https://image.tmdb.org/t/p/w500/vIkH7fUQf8Olo8Apq56FQLGDXOo.jpg",
+    "backdropUrl": "https://image.tmdb.org/t/p/w1280/2UG177tWHy7xRmMKWJHB7nAUmKd.jpg",
+    "overview": "O descaso com as leis da alquimia tomou dois dos membros de Edward Elric e deixou a alma de Alphonse presa a uma armadura. Para recuperar o que perderam, os irmãos procuram a Pedra Filosofal. O exército corrupto, os homúnculos, alquimistas estrangeiros... Inimigos e aliados alterarão o curso dos irmãos Elric, mas nada conseguirá mudar seu propósito ou romper o elo entre os dois.",
+    "voteAverage": 8.721,
+    "releaseYear": "2009"
+  },
+  {
+    "id": "ep-fullmetal-alchemist-brotherhood-s01-e060",
+    "type": "series",
+    "title": "Olhos do Céu, Porta da Terra",
+    "series": "Fullmetal Alchemist: Brotherhood",
+    "tmdbTitle": "Fullmetal Alchemist: Brotherhood",
+    "season": 1,
+    "episode": 60,
+    "year": 0,
+    "tmdbType": "tv",
+    "genres": [
+      "Animação",
+      "Action & Adventure",
+      "Sci-Fi & Fantasy",
+      "Drama"
+    ],
+    "bloggerParts": [
+      {
+        "part": 1,
+        "url": "https://www.blogger.com/video.g?token=AD6v5dwdljZtOjnLGPA-9DXE86E990YAKGbgAYZVoONK-MXv7JKj44lz2C2YY-OuMc_una8A2XxCfTPJ-b9VUySS-ZfFZ5xXF5T3gGcZ4aDcTgiGEWeL6ie5-z4FN7byRBrPUXWpqCs"
+      }
+    ],
+    "primarySourceKind": "blogger",
+    "tmdbId": 31911,
+    "posterUrl": "https://image.tmdb.org/t/p/w500/vIkH7fUQf8Olo8Apq56FQLGDXOo.jpg",
+    "backdropUrl": "https://image.tmdb.org/t/p/w1280/2UG177tWHy7xRmMKWJHB7nAUmKd.jpg",
+    "overview": "O descaso com as leis da alquimia tomou dois dos membros de Edward Elric e deixou a alma de Alphonse presa a uma armadura. Para recuperar o que perderam, os irmãos procuram a Pedra Filosofal. O exército corrupto, os homúnculos, alquimistas estrangeiros... Inimigos e aliados alterarão o curso dos irmãos Elric, mas nada conseguirá mudar seu propósito ou romper o elo entre os dois.",
+    "voteAverage": 8.721,
+    "releaseYear": "2009"
+  },
+  {
+    "id": "ep-fullmetal-alchemist-brotherhood-s01-e061",
+    "type": "series",
+    "title": "Aquele Que Engoliu Deus",
+    "series": "Fullmetal Alchemist: Brotherhood",
+    "tmdbTitle": "Fullmetal Alchemist: Brotherhood",
+    "season": 1,
+    "episode": 61,
+    "year": 0,
+    "tmdbType": "tv",
+    "genres": [
+      "Animação",
+      "Action & Adventure",
+      "Sci-Fi & Fantasy",
+      "Drama"
+    ],
+    "bloggerParts": [
+      {
+        "part": 1,
+        "url": "https://www.blogger.com/video.g?token=AD6v5dyvyhctTotSwIZISOmjyKmuaI1V-V-xA_nPeEKhbZ2ov2Zrz03gDXvk9qmxKfSSdBcBQYr1OLWd9JdrOl_owM5-LY9fCudEHXg16EsombWj4fmdIj0H3FH1rkFlQwCPnY4PWe8"
+      }
+    ],
+    "primarySourceKind": "blogger",
+    "tmdbId": 31911,
+    "posterUrl": "https://image.tmdb.org/t/p/w500/vIkH7fUQf8Olo8Apq56FQLGDXOo.jpg",
+    "backdropUrl": "https://image.tmdb.org/t/p/w1280/2UG177tWHy7xRmMKWJHB7nAUmKd.jpg",
+    "overview": "O descaso com as leis da alquimia tomou dois dos membros de Edward Elric e deixou a alma de Alphonse presa a uma armadura. Para recuperar o que perderam, os irmãos procuram a Pedra Filosofal. O exército corrupto, os homúnculos, alquimistas estrangeiros... Inimigos e aliados alterarão o curso dos irmãos Elric, mas nada conseguirá mudar seu propósito ou romper o elo entre os dois.",
+    "voteAverage": 8.721,
+    "releaseYear": "2009"
+  },
+  {
+    "id": "ep-fullmetal-alchemist-brotherhood-s01-e062",
+    "type": "series",
+    "title": "O Contra-Ataque Feroz",
+    "series": "Fullmetal Alchemist: Brotherhood",
+    "tmdbTitle": "Fullmetal Alchemist: Brotherhood",
+    "season": 1,
+    "episode": 62,
+    "year": 0,
+    "tmdbType": "tv",
+    "genres": [
+      "Animação",
+      "Action & Adventure",
+      "Sci-Fi & Fantasy",
+      "Drama"
+    ],
+    "bloggerParts": [
+      {
+        "part": 1,
+        "url": "https://www.blogger.com/video.g?token=AD6v5dwI9OVRrfVschiitkG_t6wczIhczKvwzK5uFrR9tW2oz_O6iooCH1PI2n7OvMm1fSIWUwKBpIoM8KFVSqv69qFTNV6Fjc0VAJMcxuMzdXQg0WYIPEdqk4silSMscPBVxfejxk6e"
+      }
+    ],
+    "primarySourceKind": "blogger",
+    "tmdbId": 31911,
+    "posterUrl": "https://image.tmdb.org/t/p/w500/vIkH7fUQf8Olo8Apq56FQLGDXOo.jpg",
+    "backdropUrl": "https://image.tmdb.org/t/p/w1280/2UG177tWHy7xRmMKWJHB7nAUmKd.jpg",
+    "overview": "O descaso com as leis da alquimia tomou dois dos membros de Edward Elric e deixou a alma de Alphonse presa a uma armadura. Para recuperar o que perderam, os irmãos procuram a Pedra Filosofal. O exército corrupto, os homúnculos, alquimistas estrangeiros... Inimigos e aliados alterarão o curso dos irmãos Elric, mas nada conseguirá mudar seu propósito ou romper o elo entre os dois.",
+    "voteAverage": 8.721,
+    "releaseYear": "2009"
+  },
+  {
+    "id": "ep-fullmetal-alchemist-brotherhood-s01-e063",
+    "type": "series",
+    "title": "Do Outro Lado da Porta",
+    "series": "Fullmetal Alchemist: Brotherhood",
+    "tmdbTitle": "Fullmetal Alchemist: Brotherhood",
+    "season": 1,
+    "episode": 63,
+    "year": 0,
+    "tmdbType": "tv",
+    "genres": [
+      "Animação",
+      "Action & Adventure",
+      "Sci-Fi & Fantasy",
+      "Drama"
+    ],
+    "bloggerParts": [
+      {
+        "part": 1,
+        "url": "https://www.blogger.com/video.g?token=AD6v5dwBlVqoUPP0zM8CboCFl2CpkqWl4VM74uyCLaJ0aJX7h8G3Qp6JUPIT4MQDw0rr7s0yrGxCHdUi_BnJQX2hk3LMM4DLH8m0K336RaiaIp0u7kw8O3dlygkPlk-9N8G70HKodAs"
+      }
+    ],
+    "primarySourceKind": "blogger",
+    "tmdbId": 31911,
+    "posterUrl": "https://image.tmdb.org/t/p/w500/vIkH7fUQf8Olo8Apq56FQLGDXOo.jpg",
+    "backdropUrl": "https://image.tmdb.org/t/p/w1280/2UG177tWHy7xRmMKWJHB7nAUmKd.jpg",
+    "overview": "O descaso com as leis da alquimia tomou dois dos membros de Edward Elric e deixou a alma de Alphonse presa a uma armadura. Para recuperar o que perderam, os irmãos procuram a Pedra Filosofal. O exército corrupto, os homúnculos, alquimistas estrangeiros... Inimigos e aliados alterarão o curso dos irmãos Elric, mas nada conseguirá mudar seu propósito ou romper o elo entre os dois.",
+    "voteAverage": 8.721,
+    "releaseYear": "2009"
+  },
+  {
+    "id": "ep-fullmetal-alchemist-brotherhood-s01-e064",
+    "type": "series",
+    "title": "Ao Fim da Jornada",
+    "series": "Fullmetal Alchemist: Brotherhood",
+    "tmdbTitle": "Fullmetal Alchemist: Brotherhood",
+    "season": 1,
+    "episode": 64,
+    "year": 0,
+    "tmdbType": "tv",
+    "genres": [
+      "Animação",
+      "Action & Adventure",
+      "Sci-Fi & Fantasy",
+      "Drama"
+    ],
+    "bloggerParts": [
+      {
+        "part": 1,
+        "url": "https://www.blogger.com/video.g?token=AD6v5dxvbUkmYvPchUNZRSItxpz13q-7ofRPcP9COW8qTQX-DP-n2VxPfAqOriF8RilxXLykhWEbAaZxpNwR92RKq1pisaPuDH_zT6Jf0xi7OQ86SoBRW_DoFGU2XBOQBPaIZjP-u0Bt"
+      }
+    ],
+    "primarySourceKind": "blogger",
+    "tmdbId": 31911,
+    "posterUrl": "https://image.tmdb.org/t/p/w500/vIkH7fUQf8Olo8Apq56FQLGDXOo.jpg",
+    "backdropUrl": "https://image.tmdb.org/t/p/w1280/2UG177tWHy7xRmMKWJHB7nAUmKd.jpg",
+    "overview": "O descaso com as leis da alquimia tomou dois dos membros de Edward Elric e deixou a alma de Alphonse presa a uma armadura. Para recuperar o que perderam, os irmãos procuram a Pedra Filosofal. O exército corrupto, os homúnculos, alquimistas estrangeiros... Inimigos e aliados alterarão o curso dos irmãos Elric, mas nada conseguirá mudar seu propósito ou romper o elo entre os dois.",
+    "voteAverage": 8.721,
+    "releaseYear": "2009"
   }
 ]
