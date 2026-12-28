@@ -931,6 +931,22 @@ nav#nav .share-tv svg{width:17px;height:17px;flex:none}
 @media(min-width:721px){nav#nav .share-tv .share-label-short{display:none}}
 @media(max-width:390px){nav#nav .share-tv{padding:8px;min-width:36px}nav#nav .share-tv .share-label-short{display:none}}
 body.tv-mode nav#nav .share-tv{font-size:14px;padding:10px 13px}
+/* Episódios individuais: título omitido na lista; partes de temporada preservadas. */
+.episode-row.episode-compact .episode-actions { margin-left:auto; min-width:0; flex:1 1 auto; }
+@media(max-width:720px) {
+  .cinema-info:has(.episode-compact) { width:100%; align-self:stretch; }
+  .episode-row.episode-compact { display:grid; grid-template-columns:auto auto minmax(0,1fr); gap:6px; padding:8px; }
+  .episode-row.episode-compact .episode-num { width:auto; min-width:30px; }
+  .episode-row.episode-compact .ep-thumb { display:block; width:44px; height:25px; }
+  .episode-row.episode-compact .episode-actions { margin:0; min-width:0; width:100%; justify-content:flex-end; gap:5px; }
+  .episode-row.episode-compact .ep-btn.blog-play { order:-1; min-height:44px; min-width:0; max-width:100%; padding:8px 9px; gap:5px; font-size:13px; }
+  .episode-row.episode-compact .ep-btn.blog-play svg { width:15px; height:15px; }
+  .episode-row.episode-compact .ep-check { margin:0; padding:4px 7px; min-height:25px; font-size:11px; }
+}
+@media(max-width:360px) {
+  .episode-row.episode-compact { grid-template-columns:auto minmax(0,1fr); }
+  .episode-row.episode-compact .ep-thumb { display:none; }
+}
 </style>
 <script src="https://www.gstatic.com/cv/js/sender/v1/cast_sender.js?loadCastFramework=1"></script>
 </head>
@@ -4005,14 +4021,11 @@ function bloggerPartsOf(ep) {
       if(total===1&&hasTelegram(ep))acts.push(`<a class="ep-btn dl" href="${telegramPostUrl(ep)}" target="_blank" rel="noopener">Abrir</a>`);
       if(total===1&&hasOdysee(ep)&&providerPartsOf(ep,'odysee').length===1&&isOdyseeDirectUrl(extractOdyseeRaw(ep)))acts.push(`<button class="ep-btn dl" data-ep-id="${escHtml(ep.id)}" data-ep-action="odysee-dl">${downloadIcon()} Baixar</button>`);
       if(total===1&&hasDrive(ep))acts.push(`<button class="ep-btn dl" data-ep-id="${escHtml(ep.id)}" data-ep-action="download">${downloadIcon()} Baixar</button>`);
-      const epTitleRaw = genericPartTitle(ep.title) ? ('Episódio '+ep.episode) : ep.title;
-      const epTitle = escHtml(epTitleRaw);
       const delay = Math.min(i * 22, 300);
       return `
-        <div class="episode-row ${isWatched ? 'watched' : ''}" style="animation-delay:${delay}ms">
+        <div class="episode-row episode-compact ${isWatched ? 'watched' : ''}" style="animation-delay:${delay}ms" role="group" aria-label="Episódio ${Number(ep.episode || 0)}">
           <span class="episode-num">E${String(ep.episode || 0).padStart(2, '0')}</span>
           <div class="ep-thumb" data-ep-num="${ep.episode || 0}"></div>
-          <span class="episode-title" title="${epTitle}">${epTitle}</span>
           <div class="episode-actions">${acts.join('')}</div>
         </div>
       `;
@@ -4071,11 +4084,6 @@ function bloggerPartsOf(ep) {
         const img = document.createElement('img');
         img.src = meta.still; img.alt = ''; img.loading = 'lazy';
         el.appendChild(img);
-      }
-      const title = el.closest('.episode-row')?.querySelector('.episode-title');
-      if (title && meta.name && (!title.textContent.trim() || isGenericEpisodeTitle(title.textContent))) {
-        title.textContent = meta.name;
-        title.title = meta.name;
       }
     });
   }
