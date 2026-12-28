@@ -1659,6 +1659,21 @@ function validOdyseeUrl(raw) {
     return u.href;
   }catch(_){return '';}
 }
+
+// Embed externo: somente URL HTTPS, nunca HTML executável fornecido pelo catálogo.
+function externalEmbedUrl(raw) {
+  const text=String(raw||'').trim().replace(/&amp;/gi,'&');
+  const src=text.match(/<iframe\b[^>]*\bsrc\s*=\s*["']([^"']+)["']/i);
+  try {
+    const u=new URL(src?src[1]:text.replace(/^EMBED\s*:\s*/i,''));
+    if(u.protocol!=='https:'||u.username||u.password)return '';
+    if(vimeoUrl(u.href)||peertubeUrl(u.href)||validOdyseeUrl(u.href)||bloggerUrl(u.href))return '';
+    if(['youtube.com','www.youtube.com','youtu.be','drive.google.com','t.me'].includes(u.hostname))return '';
+    return u.href;
+  }catch(_){return '';}
+}
+function externalEmbedOf(ep){return providerPartsOf(ep,'embed')[0]?.url||'';}
+
 function validMediaUrl(raw) {
   try{
     const u=new URL(String(raw||'').trim().replace(/&amp;/gi,'&'));
@@ -1668,7 +1683,7 @@ function validMediaUrl(raw) {
   }catch(_){return '';}
 }
 function mergeProviderParts(kind,...lists) {
-  const out=new Map(), valid=kind==='peertube'?peertubeUrl:kind==='vimeo'?vimeoUrl:kind==='media'?validMediaUrl:validOdyseeUrl;
+  const out=new Map(), valid=kind==='embed'?externalEmbedUrl:kind==='peertube'?peertubeUrl:kind==='vimeo'?vimeoUrl:kind==='media'?validMediaUrl:validOdyseeUrl;
   for(const list of lists) if(Array.isArray(list)) list.forEach((p,i)=>{
     const part=Number(typeof p==='string'?i+1:p?.part),url=valid(typeof p==='string'?p:p?.url);
     if(Number.isSafeInteger(part)&&part>0&&url)out.set(part,{part,url});
@@ -1678,7 +1693,7 @@ function mergeProviderParts(kind,...lists) {
 function providerPartsOf(ep,kind) {
   const parts=mergeProviderParts(kind,ep?.[kind+'Parts']);
   if(parts.length)return parts;
-  const legacy=kind==='peertube'?(peertubeUrl(ep?.peertubeUrl)||peertubeUrl(ep?.mediaUrl)||peertubeUrl(ep?.odyseeUrl)):kind==='vimeo'?(vimeoUrl(ep?.vimeoUrl)||vimeoUrl(ep?.mediaUrl)||vimeoUrl(ep?.odyseeUrl)):kind==='media'?validMediaUrl(ep?.mediaUrl):validOdyseeUrl(ep?.odyseeUrl);
+  const legacy=kind==='embed'?externalEmbedUrl(ep?.embedUrl):kind==='peertube'?(peertubeUrl(ep?.peertubeUrl)||peertubeUrl(ep?.mediaUrl)||peertubeUrl(ep?.odyseeUrl)):kind==='vimeo'?(vimeoUrl(ep?.vimeoUrl)||vimeoUrl(ep?.mediaUrl)||vimeoUrl(ep?.odyseeUrl)):kind==='media'?validMediaUrl(ep?.mediaUrl):validOdyseeUrl(ep?.odyseeUrl);
   return legacy?[{part:1,url:legacy}]:[];
 }
 function setProviderParts(ep,kind,parts) {
@@ -1693,6 +1708,7 @@ function setProviderParts(ep,kind,parts) {
 
 // Opções alternativas independentes: opção, tipo, parte, URL.
 function altUrl(kind, raw) {
+  if(kind==='embed') return externalEmbedUrl(raw);
   if(kind==='media') return validMediaUrl(raw);
   if(kind==='vimeo') return vimeoUrl(raw);
   if(kind==='peertube') return peertubeUrl(raw);
@@ -1725,7 +1741,7 @@ function alternativeCount(ep) {
 }
 
 function mergeProviders(target,older,newer) {
-  for(const kind of ['media','odysee','vimeo','peertube']){
+  for(const kind of ['media','odysee','vimeo','peertube','embed']){
     const parts=mergeProviderParts(kind,providerPartsOf(older,kind),providerPartsOf(newer,kind));
     if(parts.length)setProviderParts(target,kind,parts);
   }
@@ -1750,7 +1766,7 @@ function normalizeVimeoFields(ep) {
   if (url) fixed.vimeoUrl = url;
   if (vimeoUrl(fixed.mediaUrl)) delete fixed.mediaUrl;
   if (vimeoUrl(fixed.odyseeUrl)) delete fixed.odyseeUrl;
-  for (const kind of ['media','odysee','vimeo','peertube']) { const parts=providerPartsOf(fixed,kind); if(parts.length)setProviderParts(fixed,kind,parts); }
+  for (const kind of ['media','odysee','vimeo','peertube','embed']) { const parts=providerPartsOf(fixed,kind); if(parts.length)setProviderParts(fixed,kind,parts); }
   if(fixed.type==='series' && Number(fixed.episode)>0 && genericPartTitle(fixed.title)) fixed.title='Episódio '+fixed.episode;
   return fixed;
 }
@@ -1792,7 +1808,8 @@ function bloggerPartsOf(ep) {
       const src = extractIframeSrc(fixed.title);
       if (vimeoUrl(src)) fixed.vimeoUrl = vimeoUrl(src);
       else if (peertubeUrl(src)) setProviderParts(fixed,'peertube',[{part:1,url:peertubeUrl(src)}]);
-      else if (src && !fixed.odyseeUrl) fixed.odyseeUrl = src;
+      else if (validOdyseeUrl(src) && !fixed.odyseeUrl) fixed.odyseeUrl = src;
+      else if (externalEmbedUrl(src)) setProviderParts(fixed,'embed',[{part:1,url:externalEmbedUrl(src)}]);
       fixed.title = `Episódio ${fixed.episode || ''}`.trim();
     }
 
@@ -1884,6 +1901,7 @@ function bloggerPartsOf(ep) {
     if(hasMedia(ep)||hasTelegram(ep))choices.push({kind:'media'});
     if(hasVimeo(ep))choices.push({kind:'vimeo'});
     if(hasPeertube(ep))choices.push({kind:'peertube'});
+    if(externalEmbedOf(ep))choices.push({kind:'embed'});
     if(hasBlogger(ep))choices.push({kind:'blogger'});
     if(hasYoutube(ep))choices.push({kind:'youtube'});
     if(hasOdysee(ep))choices.push({kind:'odysee'});
@@ -2841,7 +2859,7 @@ function bloggerPartsOf(ep) {
           g.episodes.some(hasTelegram) ? 'Telegram' : '',
           g.episodes.some(hasYoutube) ? 'YouTube' : '',
           g.episodes.some(hasDrive) ? 'Google Drive' : '',
-          g.episodes.some(hasOdysee) ? 'Odysee' : '', g.episodes.some(hasBlogger) ? 'Blogger' : '', g.episodes.some(hasVimeo) ? 'Vimeo' : '', g.episodes.some(hasPeertube) ? 'PeerTube' : ''
+          g.episodes.some(hasOdysee) ? 'Odysee' : '', g.episodes.some(hasBlogger) ? 'Blogger' : '', g.episodes.some(hasVimeo) ? 'Vimeo' : '', g.episodes.some(hasPeertube) ? 'PeerTube' : '', g.episodes.some(externalEmbedOf) ? 'Embed externo' : ''
         ].filter(Boolean),
         score: Number(g.voteAverage) || Number(rep.voteAverage) || 0,
         overview: g.overview || rep.overview || '',
@@ -2858,7 +2876,7 @@ function bloggerPartsOf(ep) {
           hasTelegram(ep) ? 'Telegram' : '',
           hasYoutube(ep) ? 'YouTube' : '',
           hasDrive(ep) ? 'Google Drive' : '',
-          hasOdysee(ep) ? 'Odysee' : '', hasBlogger(ep) ? 'Blogger' : '', hasVimeo(ep) ? 'Vimeo' : '', hasPeertube(ep) ? 'PeerTube' : ''
+          hasOdysee(ep) ? 'Odysee' : '', hasBlogger(ep) ? 'Blogger' : '', hasVimeo(ep) ? 'Vimeo' : '', hasPeertube(ep) ? 'PeerTube' : '', externalEmbedOf(ep) ? 'Embed externo' : ''
         ].filter(Boolean),
         score: Number(ep.voteAverage) || 0,
         overview: ep.overview || '',
@@ -3035,12 +3053,13 @@ function bloggerPartsOf(ep) {
 
   // ---------- Cards ----------
   function sourceBadges(ep) {
-    if (hasMedia(ep)) return '<span class="badge media">Direto</span>' + (hasOdysee(ep) ? '<span class="badge odysee">Odysee</span>' : '') + (hasBlogger(ep) ? '<span class="badge blogger">Blogger</span>' : '') + (hasVimeo(ep) ? '<span class="badge vimeo">Vimeo</span>' : '') + (hasPeertube(ep) ? '<span class="badge peertube">PeerTube</span>' : '');
+    if (hasMedia(ep)) return '<span class="badge media">Direto</span>' + (hasOdysee(ep) ? '<span class="badge odysee">Odysee</span>' : '') + (hasBlogger(ep) ? '<span class="badge blogger">Blogger</span>' : '') + (hasVimeo(ep) ? '<span class="badge vimeo">Vimeo</span>' : '') + (hasPeertube(ep) ? '<span class="badge peertube">PeerTube</span>' : '') + (externalEmbedOf(ep)?'<span class="badge peertube">Embed externo</span>':'');
     const b = [];
     if (hasTelegram(ep)) b.push('<span class="badge media">Telegram</span>');
     if (hasYoutube(ep)) b.push('<span class="badge youtube">YouTube</span>');
     if (hasDrive(ep)) b.push('<span class="badge drive">Drive</span>');
     if (hasBlogger(ep)) b.push('<span class="badge blogger">Blogger</span>');
+    if (externalEmbedOf(ep)) b.push('<span class="badge peertube">Embed externo</span>');
     if (hasPeertube(ep)) b.push('<span class="badge peertube">PeerTube</span>');
     if (hasVimeo(ep)) b.push('<span class="badge vimeo">Vimeo</span>');
     if (hasOdysee(ep)) b.push('<span class="badge odysee">Odysee</span>');
@@ -3284,10 +3303,10 @@ function bloggerPartsOf(ep) {
 
   function alternativeEpisode(ep,choice) {
     const copy={...ep};
-    for(const key of ['mediaUrl','mediaParts','vimeoUrl','vimeoParts','peertubeUrl','peertubeParts','odyseeUrl','odyseeParts','bloggerParts','videoId','driveId','telegram','alternativeSources','primarySourceKind','chapters','partDuration'])delete copy[key];
+    for(const key of ['mediaUrl','mediaParts','vimeoUrl','vimeoParts','peertubeUrl','peertubeParts','embedUrl','embedParts','odyseeUrl','odyseeParts','bloggerParts','videoId','driveId','telegram','alternativeSources','primarySourceKind','chapters','partDuration'])delete copy[key];
     const parts=choice.rows.map(r=>({part:r.part,url:r.url}));
     const url=parts[0].url, u=new URL(url);
-    if(['media','vimeo','peertube','odysee'].includes(choice.kind))setProviderParts(copy,choice.kind,parts);
+    if(['media','vimeo','peertube','odysee','embed'].includes(choice.kind))setProviderParts(copy,choice.kind,parts);
     else if(choice.kind==='blogger')copy.bloggerParts=mergeBloggerParts(parts);
     else if(choice.kind==='youtube')copy.videoId=u.pathname.slice(1);
     else if(choice.kind==='drive')copy.driveId=u.pathname.split('/')[3];
@@ -3300,6 +3319,7 @@ function bloggerPartsOf(ep) {
       case 'media':case 'telegram':return openMedia(item,opts);
       case 'vimeo':return openVimeo(item,opts);
       case 'peertube':return openPeertube(item,opts);
+      case 'embed':return openProviderParts(item,opts,'embed',providerPartsOf(item,'embed'));
       case 'blogger':return openBlogger(item,opts);
       case 'youtube':return openStream(item,opts);
       case 'odysee':return openOdysee(item,opts);
@@ -3422,7 +3442,7 @@ function bloggerPartsOf(ep) {
     stopActiveVideo();
     if(!overlay.classList.contains('open'))lastFocusedBeforeOverlay=document.activeElement;
     const group=ep.type==='movie'?null:(opts?.returnToSeries||seriesKey(ep));
-    const names={media:'Vídeo direto',vimeo:'Vimeo',odysee:'Odysee',peertube:'PeerTube'};
+    const names={media:'Vídeo direto',vimeo:'Vimeo',odysee:'Odysee',peertube:'PeerTube',embed:'Embed externo'};
     const provider=names[kind]||kind;
     overlayInner.innerHTML=`<div class="blogger-layout">
       <div class="blogger-host" id="multipartHost"></div>
@@ -3436,7 +3456,7 @@ function bloggerPartsOf(ep) {
         </div>
         <div class="blogger-tools">
           ${kind==='media'&&canCast()?'<button id="multiCast" type="button" class="secondary">Transmitir</button>':''}
-          ${group&&(!ep.seasonPart||kind!=='peertube')?'<button id="multiDone" type="button" hidden>Marcar assistido</button>':''}
+          ${group&&(!ep.seasonPart||!['embed','peertube'].includes(kind))?'<button id="multiDone" type="button" hidden>Marcar assistido</button>':''}
           <a id="multiExternal" target="_blank" rel="noopener noreferrer">Fonte ↗</a>
           <button id="bloggerBack" type="button">${group?'Voltar à série':'Voltar ao filme'}</button>
         </div>
@@ -3488,18 +3508,20 @@ function bloggerPartsOf(ep) {
         video.addEventListener('play',()=>{if(current())record();});
         video.addEventListener('ended',ended);video.addEventListener('error',error);
         host.append(video);activeDirectVideo=video;
-        const hls=/\.m3u8(?:[?#]|$)/i.test(raw);
-        if(!hls||video.canPlayType('application/vnd.apple.mpegurl')){video.src=raw;video.play().catch(()=>{});}
-        else import('https://cdn.jsdelivr.net/npm/hls.js@1/dist/hls.mjs').then(mod=>{
+        isHlsSource(raw).then(hls=>{
+        if(!current()||activeDirectVideo!==video)return;
+        if(!hls||video.canPlayType('application/vnd.apple.mpegurl')){video.src=raw;video.play().catch(()=>{});return;}
+        return import('https://cdn.jsdelivr.net/npm/hls.js@1/dist/hls.mjs').then(mod=>{
           if(!current()||activeDirectVideo!==video)return;
           if(!mod.default.isSupported()){video.src=raw;return;}
           const instance=new mod.default();activeHls=instance;
           instance.loadSource(raw);instance.attachMedia(video);
           instance.on(mod.default.Events.MANIFEST_PARSED,()=>video.play().catch(()=>{}));
           instance.on(mod.default.Events.ERROR,(_,d)=>{if(d.fatal)error();});
+        });
         }).catch(error);
       }else{
-        const embed=kind==='vimeo'||kind==='peertube'?new URL(part.url):odyseeEmbedUrl({odyseeUrl:part.url});
+        const embed=kind==='vimeo'||kind==='peertube'||kind==='embed'?new URL(part.url):odyseeEmbedUrl({odyseeUrl:part.url});
         if(!embed){
           const wrap=document.createElement('div');wrap.className='stream-loading';
           const msg=document.createElement('span');msg.textContent='Esta parte precisa ser aberta na fonte original.';
@@ -3512,6 +3534,12 @@ function bloggerPartsOf(ep) {
         const frame=document.createElement('iframe');frame.src=String(embed);frame.title=provider+' — Parte '+part.part;
         frame.allow='autoplay; fullscreen; encrypted-media; picture-in-picture';frame.allowFullscreen=true;
         if(kind==='peertube') { frame.allow += '; presentation; remote-playback'; frame.setAttribute('sandbox','allow-same-origin allow-scripts allow-popups allow-forms allow-presentation'); frame.referrerPolicy='strict-origin-when-cross-origin'; }
+        if(kind==='embed'){
+          frame.setAttribute('sandbox','allow-scripts allow-presentation');
+          frame.referrerPolicy='strict-origin-when-cross-origin';
+          label.textContent=parts.length===1?'Player externo · se não carregar, confira as permissões da fonte.':'Parte '+part.part+' · player externo';
+          frame.addEventListener('error',()=>{if(current())label.textContent='Player externo indisponível. Confira a fonte.';});
+        }
         host.append(frame);
         if(kind==='vimeo')loadVimeoSdk().then(Player=>{
           if(!current()||!frame.isConnected)return;
@@ -3597,6 +3625,17 @@ function bloggerPartsOf(ep) {
     focusOverlayPrimary();
   }
 
+  // Detecta HLS sem extensão apenas quando a origem autoriza a leitura do Content-Type.
+  async function isHlsSource(url) {
+    if (/\.m3u8(?:[?#]|$)/i.test(url)) return true;
+    if (/\.(?:mp4|webm|m4v|mov|og[gv])(?:[?#]|$)/i.test(url)) return false;
+    const controller=new AbortController();
+    const timer=setTimeout(()=>controller.abort(),2200);
+    try{
+      const response=await fetch(url,{method:'HEAD',signal:controller.signal,credentials:'omit'});
+      return response.ok && /(?:mpegurl|m3u8)/i.test(response.headers.get('content-type')||'');
+    }catch(_){return false;}finally{clearTimeout(timer);}
+  }
   function openMedia(ep, opts) {
     const parts=providerPartsOf(ep,'media');
     if(parts.length>1||parts[0]?.part>1)return openProviderParts(ep,opts,'media',parts);
@@ -3635,13 +3674,14 @@ function bloggerPartsOf(ep) {
     v.setAttribute('webkit-playsinline', '');
     v.setAttribute('tabindex', '0');
     const playbackUrl = resolvePlaybackUrl(ep);
-    const isM3U8 = /\.m3u8(\?|$)/i.test(playbackUrl);
-    if (!isM3U8) v.src = playbackUrl;
+
     v.style.width = '100%'; v.style.height = '100%'; v.style.display = 'block'; v.style.background = '#000';
     v.addEventListener('error', () => {
       const label = document.getElementById('streamLabel');
-      if (label) label.textContent = 'Falha ao carregar o vídeo direto';
-      host.innerHTML = `<div class="stream-loading" style="position:relative;width:100%;height:100%;"><span>Não foi possível carregar o vídeo.<br>Verifique a fonte (mediaUrl ou Telegram).</span></div>`;
+      if(activeDirectVideo!==v)return;
+      const detail={2:'erro de rede',3:'falha de decodificação',4:'formato ou fonte não suportado'}[v.error?.code]||'falha de reprodução';
+      if (label) label.textContent = 'Vídeo direto: '+detail;
+      host.innerHTML = `<div class="stream-loading" style="position:relative;width:100%;height:100%;"><span>Não foi possível carregar o vídeo.<br>Confira o formato, a validade da URL e as permissões da origem. Se for uma página de player, use EMBED no painel.</span></div>`;
     });
     v.addEventListener('ended', () => {
       if (ep.seasonPart) {
@@ -3677,8 +3717,11 @@ function bloggerPartsOf(ep) {
       airBtn.style.display = '';
       airBtn.addEventListener('click', () => triggerAirPlay(v));
     }
-    if (isM3U8) {
+    {
       (async () => {
+        const isM3U8=await isHlsSource(playbackUrl);
+        if(activeDirectVideo!==v)return;
+        if(!isM3U8){v.src=playbackUrl;v.play().catch(()=>{});return;}
         if (v.canPlayType('application/vnd.apple.mpegurl')) {
           v.src = playbackUrl;
           v.play().catch(() => {});
