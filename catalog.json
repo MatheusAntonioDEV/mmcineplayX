@@ -211843,5 +211843,36 @@
     "voteAverage": 8.205,
     "releaseYear": "2017",
     "bloggerParts": []
+  },
+  {
+    "id": "mov-tmdb-791373",
+    "type": "movie",
+    "title": "Liga da Justiça de Zack Snyder",
+    "series": "",
+    "season": 0,
+    "episode": 0,
+    "year": 2021,
+    "tmdbType": "movie",
+    "embedParts": [
+      {
+        "part": 1,
+        "url": "https://www.pobreflix.mba/filmes/liga-da-justica-de-zack-snyder/",
+        "protected": true
+      }
+    ],
+    "embedUrl": "https://www.pobreflix.mba/filmes/liga-da-justica-de-zack-snyder/",
+    "primarySourceKind": "embed",
+    "tmdbId": 791373,
+    "tmdbTitle": "Liga da Justiça de Zack Snyder",
+    "overview": "Determinado a garantir que o sacrifício final do Superman não foi em vão, Bruce Wayne alinha forças com Diana Prince com planos de recrutar uma equipe de metahumanos para proteger o mundo de uma ameaça de proporções catastróficas que se aproxima.",
+    "voteAverage": 8.061,
+    "posterUrl": "https://image.tmdb.org/t/p/w500/lsZ5dmMuvZVNMBrkozvJedujbgU.jpg",
+    "backdropUrl": "https://image.tmdb.org/t/p/w1280/9WoLTsRgrupkvCgs3bhsl2EjLhs.jpg",
+    "releaseYear": "2021",
+    "genres": [
+      "Ação",
+      "Aventura",
+      "Fantasia"
+    ]
   }
 ]
