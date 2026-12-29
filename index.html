@@ -1673,17 +1673,31 @@ function dailymotionEmbedUrl(raw) {
     return u.href;
   }catch(_){return '';}
 }
-// Fix formerly misclassified official Dailymotion embeds without modifying the saved catalogue.
-function normalizeDailymotionFields(ep) {
+// VK Video: recognize only HTTPS video_ext.php embeds on the provider's domains.
+function vkEmbedUrl(raw) {
+  const text=String(raw||'').trim().replace(/&amp;/gi,'&');
+  const src=text.match(/<iframe\b[^>]*\bsrc\s*=\s*["']([^"']+)["']/i);
+  try {
+    const u=new URL(src?src[1]:text.replace(/^EMBED\s*:\s*/i,''));
+    if(u.protocol!=='https:'||!['vk.com','www.vk.com','vkvideo.ru','www.vkvideo.ru'].includes(u.hostname)||u.port||u.username||u.password)return '';
+    if(u.pathname!=='/video_ext.php')return '';
+    const owners=u.searchParams.getAll('oid'), ids=u.searchParams.getAll('id');
+    if(owners.length!==1||ids.length!==1||!(/^-?[1-9]\d*$/.test(owners[0]))||!(/^[1-9]\d*$/.test(ids[0])))return '';
+    return u.href;
+  }catch(_){return '';}
+}
+function recognizedProviderEmbedUrl(raw){return dailymotionEmbedUrl(raw)||vkEmbedUrl(raw);}
+// Fix misclassified provider embeds while retaining the original URLs.
+function normalizeKnownEmbedFields(ep) {
   const rawParts=Array.isArray(ep.mediaParts)?ep.mediaParts:[];
   const moved=[], kept=[];
   for(const [i,p] of rawParts.entries()){
     const part=Number(typeof p==='string'?i+1:p?.part);
-    const url=dailymotionEmbedUrl(typeof p==='string'?p:p?.url);
+    const url=recognizedProviderEmbedUrl(typeof p==='string'?p:p?.url);
     if(url&&Number.isSafeInteger(part)&&part>0)moved.push({part,url});
     else kept.push(p);
   }
-  const legacy=dailymotionEmbedUrl(ep.mediaUrl);
+  const legacy=recognizedProviderEmbedUrl(ep.mediaUrl);
   if(legacy&&!moved.some(p=>p.url===legacy)&&!moved.some(p=>p.part===1))moved.push({part:1,url:legacy});
   if(moved.length){
     setProviderParts(ep,'embed',mergeProviderParts('embed',moved,providerPartsOf(ep,'embed')));
@@ -1714,7 +1728,7 @@ function validMediaUrl(raw) {
   try{
     const u=new URL(String(raw||'').trim().replace(/&amp;/gi,'&'));
     if(!['https:','http:'].includes(u.protocol)||u.username||u.password)return '';
-    if(dailymotionEmbedUrl(u.href)||peertubeUrl(u.href)||vimeoUrl(u.href)||validOdyseeUrl(u.href)||bloggerUrl(u.href))return '';
+    if(recognizedProviderEmbedUrl(u.href)||peertubeUrl(u.href)||vimeoUrl(u.href)||validOdyseeUrl(u.href)||bloggerUrl(u.href))return '';
     return u.href;
   }catch(_){return '';}
 }
@@ -1764,7 +1778,7 @@ function mergeAlternativeSources(...lists) {
   const slots=new Map();
   for(const list of lists) if(Array.isArray(list)) for(const row of list) {
     const option=Number(row?.option), part=Number(row?.part);
-    const kind=row?.kind==='media'&&dailymotionEmbedUrl(row?.url)?'embed':String(row?.kind||'');
+    const kind=row?.kind==='media'&&recognizedProviderEmbedUrl(row?.url)?'embed':String(row?.kind||'');
     const url=altUrl(kind,row?.url);
     if(!Number.isSafeInteger(option)||option<2||!Number.isSafeInteger(part)||part<1||!url)continue;
     // Um número de opção representa uma fonte, sem misturar provedores.
@@ -1793,7 +1807,7 @@ function genericPartTitle(value) {
 }
 function vimeoOf(ep) { return providerPartsOf(ep,'vimeo')[0]?.url || ''; }
 function normalizeVimeoFields(ep) {
-  const fixed = normalizeDailymotionFields({...ep});
+  const fixed = normalizeKnownEmbedFields({...ep});
   if (Array.isArray(fixed.alternativeSources)) fixed.alternativeSources=mergeAlternativeSources(fixed.alternativeSources);
   const peerParts = providerPartsOf(fixed,'peertube');
   if (peerParts.length) setProviderParts(fixed,'peertube',peerParts);
@@ -3572,13 +3586,14 @@ function bloggerPartsOf(ep) {
         frame.allow='autoplay; fullscreen; encrypted-media; picture-in-picture';frame.allowFullscreen=true;
         if(kind==='peertube') { frame.allow += '; presentation; remote-playback'; frame.setAttribute('sandbox','allow-same-origin allow-scripts allow-popups allow-forms allow-presentation'); frame.referrerPolicy='strict-origin-when-cross-origin'; }
         if(kind==='embed'){
-          const dm=!!dailymotionEmbedUrl(part.url);
-          // The official cross-origin Dailymotion player needs its own origin.
-          // Generic external iframes retain their stricter sandbox; provider domain/frame restrictions remain intact.
-          frame.setAttribute('sandbox',dm?'allow-same-origin allow-scripts allow-presentation':'allow-scripts allow-presentation');
+          const dm=!!dailymotionEmbedUrl(part.url), vk=!!vkEmbedUrl(part.url);
+          // Known cross-origin embeds retain their own origin. All other embeds
+          // retain the stricter sandbox; upstream embedding policies are unchanged.
+          frame.setAttribute('sandbox',(dm||vk)?'allow-same-origin allow-scripts allow-presentation':'allow-scripts allow-presentation');
           frame.referrerPolicy='strict-origin-when-cross-origin';
-          if(dm){frame.allow+='; web-share';frame.title='Dailymotion — Parte '+part.part;}
-          const playerName=dm?'Dailymotion':'Player externo';
+          if(dm)frame.allow+='; web-share';
+          const playerName=dm?'Dailymotion':vk?'VK Video':'Player externo';
+          if(dm||vk)frame.title=playerName+' — Parte '+part.part;
           label.textContent=parts.length===1?playerName+' · se não carregar, confira as permissões da fonte.':'Parte '+part.part+' · '+playerName;
           frame.addEventListener('error',()=>{if(current())label.textContent='Player externo indisponível. Confira a fonte.';});
         }
