@@ -425,6 +425,17 @@
   }
   .external-watch-notice h2 { margin:0; font-size:clamp(21px,3vw,32px); font-weight:850; }
   .external-watch-notice p { margin:0; max-width:380px; color:#b6c4d3; font-size:clamp(14px,1.8vw,17px); line-height:1.5; }
+  .protected-watch-notice { gap:18px; }
+  .protected-watch-notice .external-watch-icon { background:#0d3432;color:#70e6b7;font-size:32px;font-weight:850;border:1px solid #27664e; }
+  .protected-watch-notice h2 { max-width:600px; color:#f6d48a; line-height:1.2; }
+  .protected-watch-notice p { max-width:440px; line-height:1.65; }
+  .protected-watch-notice p strong { color:#f4f8ff; }
+  .protected-watch-notice #protectedPlay { min-height:50px; padding:12px 26px; margin-top:4px; }
+  .protected-watch-notice .protected-watch-status { color:#82dcae; font-size:12px; line-height:1.4; }
+  @media (max-width:720px) {
+    .protected-watch-notice { gap:11px; }
+    .protected-watch-notice #protectedPlay { min-height:44px; margin-top:0; }
+  }
   .blogger-tools #multiAssist {
     background:var(--cyan); border-color:var(--cyan); color:#07111d;
     font-weight:800; font-size:16px; min-height:48px; padding:11px 18px;
@@ -3625,8 +3636,8 @@ function bloggerPartsOf(ep) {
         label.textContent='Proteção de navegação';
         if(done)done.hidden=true;
         const notice=document.createElement('div');
-        notice.className='external-watch-notice';
-        notice.innerHTML='<div class="external-watch-icon" aria-hidden="true">🛡</div><h2>Assistir com proteção</h2><p>Restringe novas abas e redirecionamentos da página principal, mantendo a compatibilidade quando possível. Pule os anúncios internos pelo controle do próprio player, quando disponível.</p><button type="button" id="protectedPlay" class="btn btn-primary">▶ Assistir com proteção</button>';
+        notice.className='external-watch-notice protected-watch-notice';
+        notice.innerHTML='<div class="external-watch-icon" aria-hidden="true">✓</div><h2>Este vídeo pode conter anúncios</h2><p>Fique tranquilo! Aguarde o anúncio terminar ou selecione <strong>“Pular anúncio”</strong> assim que a opção estiver disponível.</p><button type="button" id="protectedPlay" class="btn btn-primary">▶ Assistir agora</button><p class="protected-watch-status">✓ Proteção contra popups e redirecionamentos ativa</p>';
         host.append(notice);
         const play=notice.querySelector('button');
         play.addEventListener('click',()=>{if(current())setPart(n,true);});
