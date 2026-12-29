@@ -3534,6 +3534,21 @@ function bloggerPartsOf(ep) {
     } catch (_) { return false; }
   }
 
+  // Perfil compatível: preserva a origem apenas em HTTPS externo, sem
+  // conceder popups ou navegação da página superior.
+  function protectedEmbedSandbox(raw, pageOrigin) {
+    const base='allow-scripts allow-presentation';
+    try {
+      const u=new URL(raw);
+      if(u.protocol==='https:' && !u.username && !u.password &&
+         pageOrigin && pageOrigin!=='null' && u.origin!==pageOrigin) {
+        return base+' allow-same-origin allow-forms';
+      }
+    } catch (_) {}
+    // Não combinar scripts e same-origin em páginas da própria origem.
+    return base;
+  }
+
   function openProviderParts(ep,opts,kind,parts) {
     if(!parts.length)return;
     stopActiveVideo();
@@ -3611,7 +3626,7 @@ function bloggerPartsOf(ep) {
         if(done)done.hidden=true;
         const notice=document.createElement('div');
         notice.className='external-watch-notice';
-        notice.innerHTML='<div class="external-watch-icon" aria-hidden="true">🛡</div><h2>Assistir com proteção</h2><p>Bloqueia novas abas e redirecionamentos do player. Anúncios dentro do vídeo ainda podem aparecer.</p><button type="button" id="protectedPlay" class="btn btn-primary">▶ Assistir com proteção</button>';
+        notice.innerHTML='<div class="external-watch-icon" aria-hidden="true">🛡</div><h2>Assistir com proteção</h2><p>Restringe novas abas e redirecionamentos da página principal, mantendo a compatibilidade quando possível. Pule os anúncios internos pelo controle do próprio player, quando disponível.</p><button type="button" id="protectedPlay" class="btn btn-primary">▶ Assistir com proteção</button>';
         host.append(notice);
         const play=notice.querySelector('button');
         play.addEventListener('click',()=>{if(current())setPart(n,true);});
@@ -3663,14 +3678,16 @@ function bloggerPartsOf(ep) {
         if(kind==='peertube') { frame.allow += '; presentation; remote-playback'; frame.setAttribute('sandbox','allow-same-origin allow-scripts allow-popups allow-forms allow-presentation'); frame.referrerPolicy='strict-origin-when-cross-origin'; }
         if(kind==='embed'){
           const dm=!!dailymotionEmbedUrl(part.url), vk=!!vkEmbedUrl(part.url), ok=!!okRuEmbedUrl(part.url);
-          // Known cross-origin embeds retain their own origin. All other embeds
-          // retain the stricter sandbox; upstream embedding policies are unchanged.
-          frame.setAttribute('sandbox',!protectedMode&&(dm||vk||ok)?'allow-same-origin allow-scripts allow-presentation':'allow-scripts allow-presentation');
+          // PROTEGIDO preserva a origem externa e permite formulários legítimos.
+          // Os embeds sem essa marca mantêm exatamente seu perfil anterior.
+          frame.setAttribute('sandbox',protectedMode
+            ? protectedEmbedSandbox(String(embed),window.location.origin)
+            : (dm||vk||ok)?'allow-same-origin allow-scripts allow-presentation':'allow-scripts allow-presentation');
           frame.referrerPolicy='strict-origin-when-cross-origin';
           if(dm)frame.allow+='; web-share';
           const playerName=dm?'Dailymotion':vk?'VK Video':ok?'OK.ru':'Player externo';
           if(dm||vk||ok)frame.title=playerName+' — Parte '+part.part;
-          label.textContent=protectedMode?'Proteção ativa · anúncios internos podem aparecer':parts.length===1?playerName+' · se não carregar, confira as permissões da fonte.':'Parte '+part.part+' · '+playerName;
+          label.textContent=protectedMode?'Proteção compatível · anúncios internos podem aparecer':parts.length===1?playerName+' · se não carregar, confira as permissões da fonte.':'Parte '+part.part+' · '+playerName;
           frame.addEventListener('error',()=>{if(current())label.textContent='Player externo indisponível. Confira a fonte.';});
         }
         frame.src=String(embed);
