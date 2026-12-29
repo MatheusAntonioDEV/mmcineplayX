@@ -211856,11 +211856,11 @@
     "embedParts": [
       {
         "part": 1,
-        "url": "https://myembed.shop/filme/%7B141052%7D",
+        "url": "https://myembed.shop/filme/141052",
         "protected": true
       }
     ],
-    "embedUrl": "https://myembed.shop/filme/%7B141052%7D",
+    "embedUrl": "https://myembed.shop/filme/141052",
     "primarySourceKind": "embed",
     "tmdbId": 791373,
     "tmdbTitle": "Liga da Justiça de Zack Snyder",
