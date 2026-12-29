@@ -1666,8 +1666,9 @@ function dailymotionEmbedUrl(raw) {
   const src=text.match(/<iframe\b[^>]*\bsrc\s*=\s*["']([^"']+)["']/i);
   try {
     const u=new URL(src?src[1]:text.replace(/^EMBED\s*:\s*/i,''));
-    if(u.protocol!=='https:'||u.hostname!=='geo.dailymotion.com'||u.port||u.username||u.password)return '';
-    if(!/^\/player\/[a-z0-9]+\.html$/i.test(u.pathname))return '';
+    if(u.protocol!=='https:'||u.port||u.username||u.password)return '';
+    if(['dailymotion.com','www.dailymotion.com'].includes(u.hostname)&&/^\/embed\/video\/[a-z0-9]+\/?$/i.test(u.pathname))return u.href;
+    if(u.hostname!=='geo.dailymotion.com'||!/^\/player\/[a-z0-9]+\.html$/i.test(u.pathname))return '';
     const ids=u.searchParams.getAll('video');
     if(ids.length!==1||!(/^[a-z0-9]+$/i.test(ids[0]))||/^video$/i.test(ids[0]))return '';
     return u.href;
@@ -1686,7 +1687,18 @@ function vkEmbedUrl(raw) {
     return u.href;
   }catch(_){return '';}
 }
-function recognizedProviderEmbedUrl(raw){return dailymotionEmbedUrl(raw)||vkEmbedUrl(raw);}
+// OK.ru: official videoembed URL; preserve parameters and provider policies.
+function okRuEmbedUrl(raw) {
+  const text=String(raw||'').trim().replace(/&amp;/gi,'&');
+  const src=text.match(/<iframe\b[^>]*\bsrc\s*=\s*["']([^"']+)["']/i);
+  try{
+    const u=new URL(src?src[1]:text.replace(/^EMBED\s*:\s*/i,''));
+    if(u.protocol!=='https:'||!['ok.ru','www.ok.ru'].includes(u.hostname)||u.port||u.username||u.password)return '';
+    if(!/^\/videoembed\/[1-9]\d*\/?$/.test(u.pathname))return '';
+    return u.href;
+  }catch(_){return '';}
+}
+function recognizedProviderEmbedUrl(raw){return dailymotionEmbedUrl(raw)||vkEmbedUrl(raw)||okRuEmbedUrl(raw);}
 // Fix misclassified provider embeds while retaining the original URLs.
 function normalizeKnownEmbedFields(ep) {
   const rawParts=Array.isArray(ep.mediaParts)?ep.mediaParts:[];
@@ -3586,14 +3598,14 @@ function bloggerPartsOf(ep) {
         frame.allow='autoplay; fullscreen; encrypted-media; picture-in-picture';frame.allowFullscreen=true;
         if(kind==='peertube') { frame.allow += '; presentation; remote-playback'; frame.setAttribute('sandbox','allow-same-origin allow-scripts allow-popups allow-forms allow-presentation'); frame.referrerPolicy='strict-origin-when-cross-origin'; }
         if(kind==='embed'){
-          const dm=!!dailymotionEmbedUrl(part.url), vk=!!vkEmbedUrl(part.url);
+          const dm=!!dailymotionEmbedUrl(part.url), vk=!!vkEmbedUrl(part.url), ok=!!okRuEmbedUrl(part.url);
           // Known cross-origin embeds retain their own origin. All other embeds
           // retain the stricter sandbox; upstream embedding policies are unchanged.
-          frame.setAttribute('sandbox',(dm||vk)?'allow-same-origin allow-scripts allow-presentation':'allow-scripts allow-presentation');
+          frame.setAttribute('sandbox',(dm||vk||ok)?'allow-same-origin allow-scripts allow-presentation':'allow-scripts allow-presentation');
           frame.referrerPolicy='strict-origin-when-cross-origin';
           if(dm)frame.allow+='; web-share';
-          const playerName=dm?'Dailymotion':vk?'VK Video':'Player externo';
-          if(dm||vk)frame.title=playerName+' — Parte '+part.part;
+          const playerName=dm?'Dailymotion':vk?'VK Video':ok?'OK.ru':'Player externo';
+          if(dm||vk||ok)frame.title=playerName+' — Parte '+part.part;
           label.textContent=parts.length===1?playerName+' · se não carregar, confira as permissões da fonte.':'Parte '+part.part+' · '+playerName;
           frame.addEventListener('error',()=>{if(current())label.textContent='Player externo indisponível. Confira a fonte.';});
         }
