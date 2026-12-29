@@ -411,6 +411,32 @@
   .blogger-host { flex:1; min-height:0; }
   #vimeoHost, #multipartHost { flex:1; min-height:0; position:relative; }
   #multiDone[hidden] { display:none !important; }
+  .external-watch-notice {
+    width:100%; height:100%; box-sizing:border-box; padding:24px;
+    display:flex; flex-direction:column; align-items:center; justify-content:center;
+    gap:14px; text-align:center; overflow:auto;
+    background:radial-gradient(ellipse at center,#152634 0%,#080e17 68%,#050910 100%);
+    color:#f4f8ff;
+  }
+  .external-watch-icon {
+    flex-shrink:0; display:grid; place-items:center;
+    width:64px; height:64px; border-radius:50%;
+    background:#12333d; color:var(--cyan); font-size:29px; line-height:1;
+  }
+  .external-watch-notice h2 { margin:0; font-size:clamp(21px,3vw,32px); font-weight:850; }
+  .external-watch-notice p { margin:0; max-width:380px; color:#b6c4d3; font-size:clamp(14px,1.8vw,17px); line-height:1.5; }
+  .blogger-tools #multiAssist {
+    background:var(--cyan); border-color:var(--cyan); color:#07111d;
+    font-weight:800; font-size:16px; min-height:48px; padding:11px 18px;
+  }
+  .blogger-tools #multiAssist:hover { background:#39edf0; color:#07111d; }
+  body.tv-mode .blogger-tools #multiAssist { min-height:56px; font-size:18px; }
+  @media (max-width:720px) {
+    .blogger-tools.external-watch-tools { flex:1 1 100%; flex-wrap:wrap; justify-content:flex-end; }
+    .blogger-tools.external-watch-tools #multiAssist { flex:1 1 100%; min-height:48px; }
+    .external-watch-notice { padding:16px; gap:10px; }
+    .external-watch-icon { width:52px; height:52px; font-size:24px; }
+  }
   .blogger-host iframe { width:100%; height:100%; display:block; border:0; background:#000; }
   .blogger-toolbar {
     flex-shrink:0; display:flex; align-items:center; flex-wrap:wrap; gap:12px;
@@ -1351,7 +1377,7 @@ body.tv-mode nav#nav .share-tv{font-size:14px;padding:10px 13px}
     if (!tvMode) return;
     setTimeout(() => {
       if (!overlay.classList.contains('open')) return;
-      let el = overlayInner.querySelector('#bloggerNext:not([disabled]):not([hidden])') || overlayInner.querySelector('.btn-primary, .ep-btn, .stream-note button, .btn');
+      let el = overlayInner.querySelector('#multiAssist:not([hidden])') || overlayInner.querySelector('#bloggerNext:not([disabled]):not([hidden])') || overlayInner.querySelector('.btn-primary, .ep-btn, .stream-note button, .btn');
       if (!el) el = overlayInner.querySelector('button, a');
       if (!el) el = overlayClose;
       if (el) { try { el.focus(); } catch (_) {} }
@@ -3500,6 +3526,14 @@ function bloggerPartsOf(ep) {
     return openProviderParts(ep,opts,'peertube',providerPartsOf(ep,'peertube'));
   }
 
+  // Provedor que não autoriza incorporação neste site: navegação normal, sem iframe.
+  function externalWatchOnly(raw) {
+    try {
+      const u=new URL(raw);
+      return u.protocol==='https:'&&u.hostname==='serv01.meusdoramas.club'&&!u.port&&!u.username&&!u.password;
+    } catch (_) { return false; }
+  }
+
   function openProviderParts(ep,opts,kind,parts) {
     if(!parts.length)return;
     stopActiveVideo();
@@ -3520,6 +3554,7 @@ function bloggerPartsOf(ep) {
         <div class="blogger-tools">
           ${kind==='media'&&canCast()?'<button id="multiCast" type="button" class="secondary">Transmitir</button>':''}
           ${group&&(!ep.seasonPart||!['embed','peertube'].includes(kind))?'<button id="multiDone" type="button" hidden>Marcar assistido</button>':''}
+          <a id="multiAssist" target="_blank" rel="noopener noreferrer" hidden>▶ Assistir</a>
           <a id="multiExternal" target="_blank" rel="noopener noreferrer">Fonte ↗</a>
           <button id="bloggerBack" type="button">${group?'Voltar à série':'Voltar ao filme'}</button>
         </div>
@@ -3528,6 +3563,7 @@ function bloggerPartsOf(ep) {
     const host=document.getElementById('multipartHost'), select=document.getElementById('multiPart');
     const prev=document.getElementById('bloggerPrev'), next=document.getElementById('bloggerNext');
     const label=document.getElementById('multiLabel'), source=document.getElementById('multiExternal'), done=document.getElementById('multiDone');
+    const assist=document.getElementById('multiAssist');
     const finished=new Set();
     let selected=0, serial=0, recorded=false;
     const full=parts.every((part,index)=>part.part===index+1);
@@ -3554,6 +3590,21 @@ function bloggerPartsOf(ep) {
       select.value=String(n);prev.disabled=n===0;next.disabled=n===parts.length-1;
       source.href=kind==='peertube'?part.url.replace('/videos/embed/','/w/'):part.url;
       if(done)done.hidden=!(full&&n===parts.length-1);
+      const externalOnly=kind==='embed'&&externalWatchOnly(part.url);
+      assist.hidden=!externalOnly;
+      assist.parentElement.classList.toggle('external-watch-tools',externalOnly);
+      if(externalOnly){
+        assist.href=source.href;
+        label.textContent=parts.length===1?'Reprodução externa':'Parte '+part.part+' · Reprodução externa';
+        const notice=document.createElement('div');
+        notice.className='external-watch-notice';
+        notice.innerHTML='<div class="external-watch-icon" aria-hidden="true">▶</div><h2>Pronto para assistir?</h2><p>Aperte no botão Assistir abaixo. O vídeo será aberto em uma nova aba.</p>';
+        host.append(notice);
+        if(document.activeElement===next&&next.disabled)assist.focus();
+        if(document.activeElement===prev&&prev.disabled)assist.focus();
+        return;
+      }
+      assist.removeAttribute('href');
       const ended=()=>{
         if(!current())return;
         record();finished.add(part.part);
@@ -3625,6 +3676,8 @@ function bloggerPartsOf(ep) {
     select.addEventListener('change',()=>setPart(Number(select.value)));
     prev.addEventListener('click',()=>setPart(selected-1));next.addEventListener('click',()=>setPart(selected+1));
     if(done)done.addEventListener('click',finishEpisode);
+    assist.addEventListener('click',record);
+    source.addEventListener('click',()=>{if(!assist.hidden)record();});
     document.getElementById('bloggerBack').addEventListener('click',()=>group?openSeries(group,ep.season):openCinema(ep));
     document.getElementById('multiCast')?.addEventListener('click',()=>castMedia(ep,rewriteArchiveUrl(parts[selected].url)).catch(()=>{label.textContent='Não foi possível transmitir esta parte';}));
     attachSeasonPartControls(ep,opts);
