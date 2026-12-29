@@ -1377,7 +1377,7 @@ body.tv-mode nav#nav .share-tv{font-size:14px;padding:10px 13px}
     if (!tvMode) return;
     setTimeout(() => {
       if (!overlay.classList.contains('open')) return;
-      let el = overlayInner.querySelector('#multiAssist:not([hidden])') || overlayInner.querySelector('#bloggerNext:not([disabled]):not([hidden])') || overlayInner.querySelector('.btn-primary, .ep-btn, .stream-note button, .btn');
+      let el = overlayInner.querySelector('#protectedPlay') || overlayInner.querySelector('#multiAssist:not([hidden])') || overlayInner.querySelector('#bloggerNext:not([disabled]):not([hidden])') || overlayInner.querySelector('.btn-primary, .ep-btn, .stream-note button, .btn');
       if (!el) el = overlayInner.querySelector('button, a');
       if (!el) el = overlayClose;
       if (el) { try { el.focus(); } catch (_) {} }
@@ -1774,7 +1774,7 @@ function mergeProviderParts(kind,...lists) {
   const out=new Map(), valid=kind==='embed'?externalEmbedUrl:kind==='peertube'?peertubeUrl:kind==='vimeo'?vimeoUrl:kind==='media'?validMediaUrl:validOdyseeUrl;
   for(const list of lists) if(Array.isArray(list)) list.forEach((p,i)=>{
     const part=Number(typeof p==='string'?i+1:p?.part),url=valid(typeof p==='string'?p:p?.url);
-    if(Number.isSafeInteger(part)&&part>0&&url)out.set(part,{part,url});
+    if(Number.isSafeInteger(part)&&part>0&&url)out.set(part,{part,url,...(kind==='embed'&&p?.protected===true?{protected:true}:{})});
   });
   return [...out.values()].sort((a,b)=>a.part-b.part);
 }
@@ -1821,7 +1821,7 @@ function mergeAlternativeSources(...lists) {
     if(!Number.isSafeInteger(option)||option<2||!Number.isSafeInteger(part)||part<1||!url)continue;
     // Um número de opção representa uma fonte, sem misturar provedores.
     if(!slots.has(option)||slots.get(option).kind!==kind)slots.set(option,{kind,parts:new Map()});
-    slots.get(option).parts.set(part,{option,kind,part,url});
+    slots.get(option).parts.set(part,{option,kind,part,url,...(kind==='embed'&&row?.protected===true?{protected:true}:{})});
   }
   return [...slots.values()].flatMap(s=>[...s.parts.values()]).sort((a,b)=>a.option-b.option||a.part-b.part);
 }
@@ -3393,7 +3393,7 @@ function bloggerPartsOf(ep) {
   function alternativeEpisode(ep,choice) {
     const copy={...ep};
     for(const key of ['mediaUrl','mediaParts','vimeoUrl','vimeoParts','peertubeUrl','peertubeParts','embedUrl','embedParts','odyseeUrl','odyseeParts','bloggerParts','videoId','driveId','telegram','alternativeSources','primarySourceKind','chapters','partDuration'])delete copy[key];
-    const parts=choice.rows.map(r=>({part:r.part,url:r.url}));
+    const parts=choice.rows.map(r=>({part:r.part,url:r.url,...(r.protected===true?{protected:true}:{})}));
     const url=parts[0].url, u=new URL(url);
     if(['media','vimeo','peertube','odysee','embed'].includes(choice.kind))setProviderParts(copy,choice.kind,parts);
     else if(choice.kind==='blogger')copy.bloggerParts=mergeBloggerParts(parts);
@@ -3581,7 +3581,7 @@ function bloggerPartsOf(ep) {
       label.textContent='Episódio assistido';
       showNextEpisode(host,group,ep);
     }
-    function setPart(n){
+    function setPart(n,confirmed=false){
       if(n<0||n>=parts.length||!host.isConnected)return;
       stopActiveVideo();host.replaceChildren();selected=n;const run=++serial;
       const part=parts[n];
@@ -3605,6 +3605,19 @@ function bloggerPartsOf(ep) {
         return;
       }
       assist.removeAttribute('href');
+      const protectedMode=kind==='embed'&&part.protected===true;
+      if(protectedMode&&!confirmed){
+        label.textContent='Proteção de navegação';
+        if(done)done.hidden=true;
+        const notice=document.createElement('div');
+        notice.className='external-watch-notice';
+        notice.innerHTML='<div class="external-watch-icon" aria-hidden="true">🛡</div><h2>Assistir com proteção</h2><p>Bloqueia novas abas e redirecionamentos do player. Anúncios dentro do vídeo ainda podem aparecer.</p><button type="button" id="protectedPlay" class="btn btn-primary">▶ Assistir com proteção</button>';
+        host.append(notice);
+        const play=notice.querySelector('button');
+        play.addEventListener('click',()=>{if(current())setPart(n,true);});
+        play.focus();
+        return;
+      }
       const ended=()=>{
         if(!current())return;
         record();finished.add(part.part);
@@ -3645,21 +3658,22 @@ function bloggerPartsOf(ep) {
           return;
         }
         if(kind==='vimeo'){embed.searchParams.set('autoplay','1');embed.searchParams.set('playsinline','1');}
-        const frame=document.createElement('iframe');frame.src=String(embed);frame.title=provider+' — Parte '+part.part;
+        const frame=document.createElement('iframe');frame.title=provider+' — Parte '+part.part;
         frame.allow='autoplay; fullscreen; encrypted-media; picture-in-picture';frame.allowFullscreen=true;
         if(kind==='peertube') { frame.allow += '; presentation; remote-playback'; frame.setAttribute('sandbox','allow-same-origin allow-scripts allow-popups allow-forms allow-presentation'); frame.referrerPolicy='strict-origin-when-cross-origin'; }
         if(kind==='embed'){
           const dm=!!dailymotionEmbedUrl(part.url), vk=!!vkEmbedUrl(part.url), ok=!!okRuEmbedUrl(part.url);
           // Known cross-origin embeds retain their own origin. All other embeds
           // retain the stricter sandbox; upstream embedding policies are unchanged.
-          frame.setAttribute('sandbox',(dm||vk||ok)?'allow-same-origin allow-scripts allow-presentation':'allow-scripts allow-presentation');
+          frame.setAttribute('sandbox',!protectedMode&&(dm||vk||ok)?'allow-same-origin allow-scripts allow-presentation':'allow-scripts allow-presentation');
           frame.referrerPolicy='strict-origin-when-cross-origin';
           if(dm)frame.allow+='; web-share';
           const playerName=dm?'Dailymotion':vk?'VK Video':ok?'OK.ru':'Player externo';
           if(dm||vk||ok)frame.title=playerName+' — Parte '+part.part;
-          label.textContent=parts.length===1?playerName+' · se não carregar, confira as permissões da fonte.':'Parte '+part.part+' · '+playerName;
+          label.textContent=protectedMode?'Proteção ativa · anúncios internos podem aparecer':parts.length===1?playerName+' · se não carregar, confira as permissões da fonte.':'Parte '+part.part+' · '+playerName;
           frame.addEventListener('error',()=>{if(current())label.textContent='Player externo indisponível. Confira a fonte.';});
         }
+        frame.src=String(embed);
         host.append(frame);
         if(kind==='vimeo')loadVimeoSdk().then(Player=>{
           if(!current()||!frame.isConnected)return;
