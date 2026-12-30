@@ -227204,5 +227204,147 @@
     "overview": "Uma jovem criada em um orfanato foge antes de completar 15 anos para começar uma nova vida, e tem o coração divido entre duas grandes paixões.",
     "voteAverage": 7.504,
     "releaseYear": "2008"
+  },
+  {
+    "id": "mov-tmdb-24428",
+    "type": "movie",
+    "title": "Os Vingadores",
+    "series": "",
+    "season": 0,
+    "episode": 0,
+    "year": 2012,
+    "tmdbType": "movie",
+    "embedParts": [
+      {
+        "part": 1,
+        "url": "https://www.tokyvideo.com/br/embed/843860",
+        "protected": true
+      }
+    ],
+    "embedUrl": "https://www.tokyvideo.com/br/embed/843860",
+    "primarySourceKind": "embed",
+    "tmdbId": 24428,
+    "tmdbTitle": "Os Vingadores: The Avengers",
+    "overview": "Loki, o irmão de Thor, ganha acesso ao poder ilimitado do cubo cósmico ao roubá-lo de dentro das instalações da S.H.I.E.L.D. Nick Fury, o diretor desta agência internacional que mantém a paz, logo reúne os únicos super-heróis que serão capazes de defender a Terra de ameaças sem precedentes. Homem de Ferro, Capitão América, Hulk, Thor, Viúva Negra e Gavião Arqueiro formam o time dos sonhos de Fury, mas eles precisam aprender a colocar os egos de lado e agir como um grupo em prol da humanidade.",
+    "voteAverage": 8.09,
+    "posterUrl": "https://image.tmdb.org/t/p/w500/PtSapjHdDjlVcsqdEo0u7rDE6i.jpg",
+    "backdropUrl": "https://image.tmdb.org/t/p/w1280/9BBTo63ANSmhC4e6r62OJFuK2GL.jpg",
+    "releaseYear": "2012",
+    "genres": [
+      "Ficção científica",
+      "Ação",
+      "Aventura"
+    ]
+  },
+  {
+    "id": "mov-tmdb-99861",
+    "type": "movie",
+    "title": "Vingadores Era de Ultron",
+    "series": "",
+    "season": 0,
+    "episode": 0,
+    "year": 2015,
+    "tmdbType": "movie",
+    "embedParts": [
+      {
+        "part": 1,
+        "url": "https://www.tokyvideo.com/br/embed/900782",
+        "protected": true
+      }
+    ],
+    "embedUrl": "https://www.tokyvideo.com/br/embed/900782",
+    "primarySourceKind": "embed",
+    "tmdbId": 99861,
+    "tmdbTitle": "Vingadores: Era de Ultron",
+    "overview": "Ao tentar proteger o planeta de ameaças, Tony Stark constrói um sistema de inteligência artificial que cuidaria da paz mundial. O projeto acaba dando errado e gera o nascimento do Ultron. Com o destino da Terra em jogo, os Vingadores terão que se unir para mais uma vez salvar a raça humana da extinção.",
+    "voteAverage": 7.276,
+    "posterUrl": "https://image.tmdb.org/t/p/w500/uvzqTsRmUzk9mJVzX8cMSWMyM5l.jpg",
+    "backdropUrl": "https://image.tmdb.org/t/p/w1280/kIBK5SKwgqIIuRKhhWrJn3XkbPq.jpg",
+    "releaseYear": "2015",
+    "genres": [
+      "Ação",
+      "Aventura",
+      "Ficção científica"
+    ]
+  },
+  {
+    "id": "mov-tmdb-299536",
+    "type": "movie",
+    "title": "Vingadores Guerra Infinita",
+    "series": "",
+    "season": 0,
+    "episode": 0,
+    "year": 2018,
+    "tmdbType": "movie",
+    "embedParts": [
+      {
+        "part": 1,
+        "url": "https://www.tokyvideo.com/br/embed/879645",
+        "protected": true
+      }
+    ],
+    "embedUrl": "https://www.tokyvideo.com/br/embed/879645",
+    "alternativeSources": [
+      {
+        "option": 2,
+        "kind": "embed",
+        "part": 1,
+        "url": "https://www.tokyvideo.com/br/embed/897691",
+        "protected": true
+      }
+    ],
+    "primarySourceKind": "embed",
+    "tmdbId": 299536,
+    "tmdbTitle": "Vingadores: Guerra Infinita",
+    "overview": "Homem de Ferro, Thor, Hulk e os Vingadores se unem para combater seu inimigo mais poderoso, o maligno Thanos. Em uma missão para coletar todas as seis pedras infinitas, Thanos planeja usá-las para infligir sua vontade maléfica sobre a realidade.",
+    "voteAverage": 8.246,
+    "posterUrl": "https://image.tmdb.org/t/p/w500/A4kvp7vY1BDLrrQIagRCffLKj1t.jpg",
+    "backdropUrl": "https://image.tmdb.org/t/p/w1280/mDfJG3LC3Dqb67AZ52x3Z0jU0uB.jpg",
+    "releaseYear": "2018",
+    "genres": [
+      "Aventura",
+      "Ação",
+      "Ficção científica"
+    ]
+  },
+  {
+    "id": "mov-tmdb-299534",
+    "type": "movie",
+    "title": "Vingadores Ultimato",
+    "series": "",
+    "season": 0,
+    "episode": 0,
+    "year": 2019,
+    "tmdbType": "movie",
+    "embedParts": [
+      {
+        "part": 1,
+        "url": "https://www.tokyvideo.com/br/embed/938165",
+        "protected": true
+      }
+    ],
+    "embedUrl": "https://www.tokyvideo.com/br/embed/938165",
+    "alternativeSources": [
+      {
+        "option": 2,
+        "kind": "embed",
+        "part": 1,
+        "url": "https://www.tokyvideo.com/br/embed/942065",
+        "protected": true
+      }
+    ],
+    "primarySourceKind": "embed",
+    "tmdbId": 299534,
+    "tmdbTitle": "Vingadores: Ultimato",
+    "overview": "Após os eventos devastadores de \"Vingadores: Guerra Infinita\", o universo está em ruínas devido aos esforços do Titã Louco, Thanos. Com a ajuda de aliados remanescentes, os Vingadores devem se reunir mais uma vez a fim de desfazer as ações de Thanos e restaurar a ordem no universo de uma vez por todas, não importando as consequências.",
+    "voteAverage": 8.245,
+    "posterUrl": "https://image.tmdb.org/t/p/w500/q6725aR8Zs4IwGMXzZT8aC8lh41.jpg",
+    "backdropUrl": "https://image.tmdb.org/t/p/w1280/7RyHsO4yDXtBv1zUU3mTpHeQ0d5.jpg",
+    "releaseYear": "2019",
+    "genres": [
+      "Aventura",
+      "Ficção científica",
+      "Ação"
+    ]
   }
 ]
