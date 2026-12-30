@@ -211869,5 +211869,125 @@
       "Fantasia"
     ],
     "featured": false
+  },
+  {
+    "id": "mov-tmdb-272",
+    "type": "movie",
+    "title": "Batman Begins",
+    "series": "",
+    "season": 0,
+    "episode": 0,
+    "year": 2005,
+    "tmdbType": "movie",
+    "embedParts": [
+      {
+        "part": 1,
+        "url": "https://www.tokyvideo.com/br/embed/913263",
+        "protected": true
+      }
+    ],
+    "embedUrl": "https://www.tokyvideo.com/br/embed/913263",
+    "alternativeSources": [
+      {
+        "option": 2,
+        "kind": "embed",
+        "part": 1,
+        "url": "https://www.tokyvideo.com/br/embed/868140",
+        "protected": true
+      }
+    ],
+    "primarySourceKind": "embed",
+    "tmdbId": 272,
+    "tmdbTitle": "Batman Begins",
+    "overview": "Marcado pelo assassinato de seus pais quando ainda era criança, o milionário Bruce Wayne decide viajar pelo mundo em busca de encontrar meios que lhe permitam combater a injustiça e provocar medo em seus adversários. Após retornar a Gotham City, sua cidade-natal, ele idealiza seu alter-ego: Batman, um justiceiro mascarado que usa força, inteligência e um arsenal tecnológico para combater o crime.",
+    "voteAverage": 7.735,
+    "posterUrl": "https://image.tmdb.org/t/p/w500/7EyhcdfiLtH0xa6CZkyYuoWL2GJ.jpg",
+    "backdropUrl": "https://image.tmdb.org/t/p/w1280/9IIBboV7MCT0bTxzXHmWK1Hq558.jpg",
+    "releaseYear": "2005",
+    "genres": [
+      "Drama",
+      "Crime",
+      "Ação"
+    ]
+  },
+  {
+    "id": "mov-tmdb-155",
+    "type": "movie",
+    "title": "Batman: O Cavaleiro das Trevas",
+    "series": "",
+    "season": 0,
+    "episode": 0,
+    "year": 2008,
+    "tmdbType": "movie",
+    "embedParts": [
+      {
+        "part": 1,
+        "url": "https://www.tokyvideo.com/br/embed/711438",
+        "protected": true
+      }
+    ],
+    "embedUrl": "https://www.tokyvideo.com/br/embed/711438",
+    "alternativeSources": [
+      {
+        "option": 2,
+        "kind": "embed",
+        "part": 1,
+        "url": "https://www.tokyvideo.com/embed/330832",
+        "protected": true
+      }
+    ],
+    "primarySourceKind": "embed",
+    "tmdbId": 155,
+    "tmdbTitle": "Batman: O Cavaleiro das Trevas",
+    "overview": "Após dois anos desde o surgimento do Batman, os criminosos de Gotham City têm muito o que temer. Com a ajuda do tenente James Gordon e do promotor público Harvey Dent, Batman luta contra o crime organizado. Acuados com o combate, os chefes do crime aceitam a proposta feita pelo Coringa e o contratam para combater o Homem-Morcego.",
+    "voteAverage": 8.5,
+    "posterUrl": "https://image.tmdb.org/t/p/w500/dutnVGV9ljCZh84bkTE1TVZ4s4Y.jpg",
+    "backdropUrl": "https://image.tmdb.org/t/p/w1280/cfT29Im5VDvjE0RpyKOSdCKZal7.jpg",
+    "releaseYear": "2008",
+    "genres": [
+      "Ação",
+      "Thriller",
+      "Crime"
+    ]
+  },
+  {
+    "id": "mov-tmdb-49026",
+    "type": "movie",
+    "title": "Batman: O Cavaleiro das Trevas Ressurge",
+    "series": "",
+    "season": 0,
+    "episode": 0,
+    "year": 2012,
+    "tmdbType": "movie",
+    "embedParts": [
+      {
+        "part": 1,
+        "url": "https://www.tokyvideo.com/br/embed/694850",
+        "protected": true
+      }
+    ],
+    "embedUrl": "https://www.tokyvideo.com/br/embed/694850",
+    "alternativeSources": [
+      {
+        "option": 2,
+        "kind": "embed",
+        "part": 1,
+        "url": "https://www.tokyvideo.com/br/embed/711441",
+        "protected": true
+      }
+    ],
+    "primarySourceKind": "embed",
+    "tmdbId": 49026,
+    "tmdbTitle": "Batman: O Cavaleiro das Trevas Ressurge",
+    "overview": "Após ser culpado pela morte de Harvey Dent e passar de herói a vilão, Batman desaparece. As coisas mudam com a chegada de uma ladra misteriosa, a Mulher-Gato, e Bane, um terrorista mascarado, que fazem Batman abandonar seu exílio forçado.",
+    "voteAverage": 7.801,
+    "posterUrl": "https://image.tmdb.org/t/p/w500/j4z01cnbTCaVX69bik1612pSuH6.jpg",
+    "backdropUrl": "https://image.tmdb.org/t/p/w1280/c3OHQncTAnKFhdOTX7D3LTW6son.jpg",
+    "releaseYear": "2012",
+    "genres": [
+      "Ação",
+      "Crime",
+      "Thriller"
+    ]
   }
 ]
