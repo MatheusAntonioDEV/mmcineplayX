@@ -3369,21 +3369,6 @@
     "episode": 0,
     "year": 1997,
     "tmdbType": "movie",
-    "odyseeParts": [
-      {
-        "part": 1,
-        "url": "https://odysee.com/KOLZP33214bNzC:a"
-      }
-    ],
-    "odyseeUrl": "https://odysee.com/KOLZP33214bNzC:a",
-    "alternativeSources": [
-      {
-        "option": 2,
-        "kind": "odysee",
-        "part": 1,
-        "url": "https://odysee.com/eqOpxzZL214zbg:f"
-      }
-    ],
     "primarySourceKind": "odysee",
     "tmdbId": 597,
     "tmdbTitle": "Titanic",
@@ -3395,7 +3380,16 @@
     "genres": [
       "Drama",
       "Romance"
-    ]
+    ],
+    "embedParts": [
+      {
+        "part": 1,
+        "url": "https://www.tokyvideo.com/br/embed/695663",
+        "protected": true
+      }
+    ],
+    "embedUrl": "https://www.tokyvideo.com/br/embed/695663",
+    "featured": false
   },
   {
     "id": "ep-dragon-ball-s04-e058",
