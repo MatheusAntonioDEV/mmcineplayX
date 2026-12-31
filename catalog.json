@@ -227346,5 +227346,45 @@
       "Ficção científica",
       "Ação"
     ]
+  },
+  {
+    "id": "mov-tmdb-49521",
+    "type": "movie",
+    "title": "O homem de aço",
+    "series": "",
+    "season": 0,
+    "episode": 0,
+    "year": 2013,
+    "tmdbType": "movie",
+    "embedParts": [
+      {
+        "part": 1,
+        "url": "https://www.tokyvideo.com/br/embed/754179",
+        "protected": true
+      }
+    ],
+    "embedUrl": "https://www.tokyvideo.com/br/embed/754179",
+    "alternativeSources": [
+      {
+        "option": 2,
+        "kind": "embed",
+        "part": 1,
+        "url": "https://www.tokyvideo.com/br/embed/899350",
+        "protected": true
+      }
+    ],
+    "primarySourceKind": "embed",
+    "tmdbId": 49521,
+    "tmdbTitle": "O Homem de Aço",
+    "overview": "Um garoto descobre que não é deste planeta e que tem poderes extraordinários. Quando se torna adolescente, viaja para descobrir de onde veio e para o quê foi enviado a fazer. Mas o herói nele deve emergir se quiser salvar o mundo da aniquilação e se tornar o símbolo de esperança para toda a humanidade.",
+    "voteAverage": 6.665,
+    "posterUrl": "https://image.tmdb.org/t/p/w500/cheo9jDPfyW1GevfPjXtnO91KNe.jpg",
+    "backdropUrl": "https://image.tmdb.org/t/p/w1280/69EFgWWPFWbRNHmQgYdSnyJ94Ge.jpg",
+    "releaseYear": "2013",
+    "genres": [
+      "Ação",
+      "Aventura",
+      "Ficção científica"
+    ]
   }
 ]
