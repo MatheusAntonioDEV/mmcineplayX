@@ -228270,5 +228270,36 @@
       "Crime",
       "Fantasia"
     ]
+  },
+  {
+    "id": "mov-tmdb-415",
+    "type": "movie",
+    "title": "batman e robin",
+    "series": "",
+    "season": 0,
+    "episode": 0,
+    "year": 1997,
+    "tmdbType": "movie",
+    "embedParts": [
+      {
+        "part": 1,
+        "url": "https://www.tokyvideo.com/br/embed/767875",
+        "protected": true
+      }
+    ],
+    "embedUrl": "https://www.tokyvideo.com/br/embed/767875",
+    "primarySourceKind": "embed",
+    "tmdbId": 415,
+    "tmdbTitle": "Batman & Robin",
+    "overview": "A dupla dinâmica enfrenta os supervilões Mr. Freeze e sedutora ecoterrorista Hera Venenosa. Mas, para poder livrar Gotham City das garras dos vilões, Batman e Robin contam com uma nova companheira, a Batgirl.",
+    "voteAverage": 4.397,
+    "posterUrl": "https://image.tmdb.org/t/p/w500/i7hEUpDuMN2LOrCEifFyGSHZQSY.jpg",
+    "backdropUrl": "https://image.tmdb.org/t/p/w1280/3eKBHl5pYrXDd26Mc8zYxG8CHex.jpg",
+    "releaseYear": "1997",
+    "genres": [
+      "Ação",
+      "Ficção científica",
+      "Aventura"
+    ]
   }
 ]
