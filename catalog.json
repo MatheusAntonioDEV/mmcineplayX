@@ -228184,5 +228184,51 @@
       "Animação",
       "Ação"
     ]
+  },
+  {
+    "id": "mov-tmdb-364",
+    "type": "movie",
+    "title": "batman o retorno",
+    "series": "",
+    "season": 0,
+    "episode": 0,
+    "year": 1992,
+    "tmdbType": "movie",
+    "embedParts": [
+      {
+        "part": 1,
+        "url": "https://www.tokyvideo.com/br/embed/646644",
+        "protected": true
+      }
+    ],
+    "embedUrl": "https://www.tokyvideo.com/br/embed/646644",
+    "alternativeSources": [
+      {
+        "option": 2,
+        "kind": "embed",
+        "part": 1,
+        "url": "https://www.tokyvideo.com/br/embed/767818",
+        "protected": true
+      },
+      {
+        "option": 3,
+        "kind": "embed",
+        "part": 1,
+        "url": "https://www.tokyvideo.com/br/embed/899111",
+        "protected": true
+      }
+    ],
+    "primarySourceKind": "embed",
+    "tmdbId": 364,
+    "tmdbTitle": "Batman: O Retorno",
+    "overview": "O monstruoso Pinguim, que vive nos arredores de Gotham, se junta ao diabólico empresário Max Shreck para vencer Batman de uma vez por todas. Porém, a secretária de Shreck, Selina Kyle, descobre os planos e se transforma na irresistível Mulher Gato que se alia na destruição de Batman.",
+    "voteAverage": 6.956,
+    "posterUrl": "https://image.tmdb.org/t/p/w500/trmToqPh8XYS6tzI2Nmv5ctfuSI.jpg",
+    "backdropUrl": "https://image.tmdb.org/t/p/w1280/9vYIWoJ3EoD8UoCiZOCTszrkRVZ.jpg",
+    "releaseYear": "1992",
+    "genres": [
+      "Ação",
+      "Fantasia"
+    ]
   }
 ]
