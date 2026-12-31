@@ -228082,5 +228082,107 @@
       "Ação",
       "Crime"
     ]
+  },
+  {
+    "id": "mov-tmdb-1927",
+    "type": "movie",
+    "title": "hulk",
+    "series": "",
+    "season": 0,
+    "episode": 0,
+    "year": 2003,
+    "tmdbType": "movie",
+    "embedParts": [
+      {
+        "part": 1,
+        "url": "https://www.tokyvideo.com/br/embed/700210",
+        "protected": true
+      }
+    ],
+    "embedUrl": "https://www.tokyvideo.com/br/embed/700210",
+    "primarySourceKind": "embed",
+    "tmdbId": 1927,
+    "tmdbTitle": "Hulk",
+    "overview": "Bruce Banner é um cientista e trabalha ao lado de sua grande paixão, a bela Betty Ross, em um projeto que envolve a reconstituição de tecidos com a utilização da radiação gama. O problema todo começa quando, após ter seus genes alterados por um acidente envolvendo a radiação gama, Bruce Banner passa a se transformar em um ser gigantesco e verde que expressa no corpo todos os seus demônios mais íntimos e pessoais.",
+    "voteAverage": 5.6,
+    "posterUrl": "https://image.tmdb.org/t/p/w500/dLEezc8nU4O2i96x68AvpA7xyel.jpg",
+    "backdropUrl": "https://image.tmdb.org/t/p/w1280/8vQBXqDbb30qNpBcNYwTesSg75.jpg",
+    "releaseYear": "2003",
+    "genres": [
+      "Ficção científica",
+      "Ação",
+      "Drama",
+      "Aventura"
+    ]
+  },
+  {
+    "id": "mov-tmdb-1724",
+    "type": "movie",
+    "title": "o incrivel hulk",
+    "series": "",
+    "season": 0,
+    "episode": 0,
+    "year": 2008,
+    "tmdbType": "movie",
+    "embedParts": [
+      {
+        "part": 1,
+        "url": "https://www.tokyvideo.com/br/embed/772361",
+        "protected": true
+      }
+    ],
+    "embedUrl": "https://www.tokyvideo.com/br/embed/772361",
+    "alternativeSources": [
+      {
+        "option": 2,
+        "kind": "media",
+        "part": 1,
+        "url": "https://www.tokyvideo.com/br/embed/647787"
+      }
+    ],
+    "primarySourceKind": "embed",
+    "tmdbId": 1724,
+    "tmdbTitle": "O Incrível Hulk",
+    "overview": "Vivendo escondido e longe de Betty Ross, a mulher que ama, o cientista Bruce Banner busca um meio de retirar a radiação gama que está em seu sangue. Ao mesmo tempo ele precisa fugir da perseguição do general Ross, seu grande inimigo, e da máquina militar que tenta capturá-lo, na intenção de explorar o poder que faz com que Banner se transforme no Hulk.",
+    "voteAverage": 6.265,
+    "posterUrl": "https://image.tmdb.org/t/p/w500/v1UXe9WlwkkZ5YrffUSPdYNeJz3.jpg",
+    "backdropUrl": "https://image.tmdb.org/t/p/w1280/xfBnQ4mgf1jYZsscJGJjr6ce0Ar.jpg",
+    "releaseYear": "2008",
+    "genres": [
+      "Ficção científica",
+      "Ação",
+      "Aventura"
+    ]
+  },
+  {
+    "id": "mov-tmdb-30675",
+    "type": "movie",
+    "title": "planeta hulk",
+    "series": "",
+    "season": 0,
+    "episode": 0,
+    "year": 2010,
+    "tmdbType": "movie",
+    "embedParts": [
+      {
+        "part": 1,
+        "url": "https://www.tokyvideo.com/br/embed/874128",
+        "protected": true
+      }
+    ],
+    "embedUrl": "https://www.tokyvideo.com/br/embed/874128",
+    "primarySourceKind": "embed",
+    "tmdbId": 30675,
+    "tmdbTitle": "Planeta Hulk",
+    "overview": "Ele era um monstro, impossível de controlar, demasiado perigoso para ser ignorado. Assim, os heróis mais poderosos da Terra o exilaram no espaço. Mas agora O Incrível Hulk está em Sakaar, um planeta distante, governado pelo tirano Rei Vermelho. Vendido como escravo, Hulk se torna o mais poderoso gladiador do planeta, mas seus novos donos recebem mais do que esperava quando ele forja um vínculo de fraternidade com outros lutadores. Ao contrário da Terra, as pessoas desesperadas de Sakaar acreditam que Hulk é tudo o que eles precisam.",
+    "voteAverage": 7.1,
+    "posterUrl": "https://image.tmdb.org/t/p/w500/rfJBYlVRAAxFCcbDX1thYhwwoK4.jpg",
+    "backdropUrl": "https://image.tmdb.org/t/p/w1280/bXpGsWpNuIL1GfxU9oakKv2a0Dx.jpg",
+    "releaseYear": "2010",
+    "genres": [
+      "Ficção científica",
+      "Animação",
+      "Ação"
+    ]
   }
 ]
