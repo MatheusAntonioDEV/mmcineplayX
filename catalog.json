@@ -228341,5 +228341,116 @@
       "Comédia",
       "Crime"
     ]
+  },
+  {
+    "id": "mov-tmdb-297761",
+    "type": "movie",
+    "title": "esquadrao suicida",
+    "series": "",
+    "season": 0,
+    "episode": 0,
+    "year": 2016,
+    "tmdbType": "movie",
+    "embedParts": [
+      {
+        "part": 1,
+        "url": "https://www.tokyvideo.com/br/embed/732194",
+        "protected": true
+      }
+    ],
+    "embedUrl": "https://www.tokyvideo.com/br/embed/732194",
+    "primarySourceKind": "embed",
+    "tmdbId": 297761,
+    "tmdbTitle": "Esquadrão Suicida",
+    "overview": "Um time dos mais perigosos e encarcerados supervilões são contratados por uma agência secreta do governo, para combater uma poderosa entidade. No entanto, quando eles percebem que não foram escolhidos apenas para ter sucesso, mas também por sua óbvia culpa quando inevitavelmente falharem, terão que decidir se vale a pena ou não continuar correndo risco de morte.",
+    "voteAverage": 5.913,
+    "posterUrl": "https://image.tmdb.org/t/p/w500/6hU2HAUpgBZ295sYzSkr8F5VxbS.jpg",
+    "backdropUrl": "https://image.tmdb.org/t/p/w1280/wAk0yKrhAmvsoMvlKs4QImhvK5X.jpg",
+    "releaseYear": "2016",
+    "genres": [
+      "Ação",
+      "Aventura",
+      "Fantasia"
+    ]
+  },
+  {
+    "id": "mov-tmdb-209112",
+    "type": "movie",
+    "title": "Batman vs Superman - A Origem da Justiça",
+    "series": "",
+    "season": 0,
+    "episode": 0,
+    "year": 2016,
+    "tmdbType": "movie",
+    "embedParts": [
+      {
+        "part": 1,
+        "url": "https://www.tokyvideo.com/br/embed/838568",
+        "protected": true
+      }
+    ],
+    "embedUrl": "https://www.tokyvideo.com/br/embed/838568",
+    "alternativeSources": [
+      {
+        "option": 2,
+        "kind": "embed",
+        "part": 1,
+        "url": "https://www.tokyvideo.com/br/embed/899357",
+        "protected": true
+      }
+    ],
+    "primarySourceKind": "embed",
+    "tmdbId": 209112,
+    "tmdbTitle": "Batman vs Superman: A Origem da Justiça",
+    "overview": "Temendo que as ações de um super-herói divino não tenham sido controladas, o formidável e vigoroso vigilante de Gotham City enfrenta o salvador mais reverenciado e moderno de Metrópolis, enquanto o mundo luta com o tipo de herói que realmente precisa. E com Batman e Superman em guerra um contra o outro, uma nova ameaça rapidamente surge, colocando a humanidade em maior perigo do que nunca antes.",
+    "voteAverage": 6.013,
+    "posterUrl": "https://image.tmdb.org/t/p/w500/vh6pjeGH0GQupLepPCZn5PylcRg.jpg",
+    "backdropUrl": "https://image.tmdb.org/t/p/w1280/tfAUzY0nnlBXoqdKR3vpkdqk5IN.jpg",
+    "releaseYear": "2016",
+    "genres": [
+      "Ação",
+      "Aventura",
+      "Fantasia"
+    ]
+  },
+  {
+    "id": "mov-tmdb-414906",
+    "type": "movie",
+    "title": "Batman",
+    "series": "",
+    "season": 0,
+    "episode": 0,
+    "year": 2022,
+    "tmdbType": "movie",
+    "embedParts": [
+      {
+        "part": 1,
+        "url": "https://www.tokyvideo.com/br/embed/858758",
+        "protected": true
+      }
+    ],
+    "embedUrl": "https://www.tokyvideo.com/br/embed/858758",
+    "alternativeSources": [
+      {
+        "option": 2,
+        "kind": "embed",
+        "part": 1,
+        "url": "https://www.tokyvideo.com/br/embed/930107",
+        "protected": true
+      }
+    ],
+    "primarySourceKind": "embed",
+    "tmdbId": 414906,
+    "tmdbTitle": "Batman",
+    "overview": "Em seu segundo ano de combate ao crime, Batman descobre corrupção em Gotham City que se conecta à sua própria família enquanto enfrenta um serial killer conhecido como Charada.",
+    "voteAverage": 7.675,
+    "posterUrl": "https://image.tmdb.org/t/p/w500/wd7b4Nv9QBHDTIjc2m7sr0IUMoh.jpg",
+    "backdropUrl": "https://image.tmdb.org/t/p/w1280/rvtdN5XkWAfGX6xDuPL6yYS2seK.jpg",
+    "releaseYear": "2022",
+    "genres": [
+      "Crime",
+      "Mistério",
+      "Thriller"
+    ]
   }
 ]
