@@ -228230,5 +228230,45 @@
       "Ação",
       "Fantasia"
     ]
+  },
+  {
+    "id": "mov-tmdb-414",
+    "type": "movie",
+    "title": "batman eternamente",
+    "series": "",
+    "season": 0,
+    "episode": 0,
+    "year": 1995,
+    "tmdbType": "movie",
+    "embedParts": [
+      {
+        "part": 1,
+        "url": "https://www.tokyvideo.com/br/embed/693128",
+        "protected": true
+      }
+    ],
+    "embedUrl": "https://www.tokyvideo.com/br/embed/693128",
+    "alternativeSources": [
+      {
+        "option": 2,
+        "kind": "embed",
+        "part": 1,
+        "url": "https://www.tokyvideo.com/br/embed/767838",
+        "protected": true
+      }
+    ],
+    "primarySourceKind": "embed",
+    "tmdbId": 414,
+    "tmdbTitle": "Batman Eternamente",
+    "overview": "Duas-Caras e Charada, dois excêntricos bandidos, decidem descobrir a identidade do Homem-Morcego para depois matá-lo. Este por sua vez recebe a ajuda de um jovem que tem sede de vingança, por ter perdido a família em um acidente provocado exatamente pelo Duas-Caras.",
+    "voteAverage": 5.462,
+    "posterUrl": "https://image.tmdb.org/t/p/w500/la3GqyfoUdtNtYdI5fAR6Gp6bLq.jpg",
+    "backdropUrl": "https://image.tmdb.org/t/p/w1280/snlu32RmjldF9b068UURJg8sQtn.jpg",
+    "releaseYear": "1995",
+    "genres": [
+      "Ação",
+      "Crime",
+      "Fantasia"
+    ]
   }
 ]
