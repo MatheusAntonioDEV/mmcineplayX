@@ -227734,5 +227734,132 @@
     "overview": "Em Tóquio, criaturas conhecidas como \"Ghouls\" vivem entre os humanos e os devoram para sobreviver. Alheio a eles, o jovem universitário Ken Kaneki leva uma vida pacata entre livros, até que um trágico encontro o coloca diante desses seres e o obriga a lutar por sua humanidade.",
     "voteAverage": 8.2,
     "releaseYear": "2014"
+  },
+  {
+    "id": "mov-tmdb-1726",
+    "type": "movie",
+    "title": "Homem de ferro",
+    "series": "",
+    "season": 0,
+    "episode": 0,
+    "year": 2008,
+    "tmdbType": "movie",
+    "embedParts": [
+      {
+        "part": 1,
+        "url": "https://www.tokyvideo.com/br/embed/733941",
+        "protected": true
+      }
+    ],
+    "embedUrl": "https://www.tokyvideo.com/br/embed/733941",
+    "alternativeSources": [
+      {
+        "option": 2,
+        "kind": "embed",
+        "part": 1,
+        "url": "https://www.tokyvideo.com/br/embed/686647",
+        "protected": true
+      }
+    ],
+    "primarySourceKind": "embed",
+    "tmdbId": 1726,
+    "tmdbTitle": "Homem de Ferro",
+    "overview": "Tony Stark é um industrial bilionário, que também é um brilhante inventor. Ao ser sequestrado ele é obrigado por terroristas a construir uma arma devastadora mas, ao invés disto, constrói uma armadura de alta tecnologia que permite que fuja de seu cativeiro. A partir de então ele passa a usá-la para combater o crime, sob o alter ego do Homem de Ferro.",
+    "voteAverage": 7.67,
+    "posterUrl": "https://image.tmdb.org/t/p/w500/mqN7RxojEiPoh3FTSTwOtwg7KAu.jpg",
+    "backdropUrl": "https://image.tmdb.org/t/p/w1280/cKvDv2LpwVEqbdXWoQl4XgGN6le.jpg",
+    "releaseYear": "2008",
+    "genres": [
+      "Ação",
+      "Ficção científica",
+      "Aventura"
+    ]
+  },
+  {
+    "id": "mov-tmdb-10138",
+    "type": "movie",
+    "title": "Homem de ferro 2",
+    "series": "",
+    "season": 0,
+    "episode": 0,
+    "year": 2010,
+    "tmdbType": "movie",
+    "embedParts": [
+      {
+        "part": 1,
+        "url": "https://www.tokyvideo.com/br/embed/771937",
+        "protected": true
+      }
+    ],
+    "embedUrl": "https://www.tokyvideo.com/br/embed/771937",
+    "alternativeSources": [
+      {
+        "option": 2,
+        "kind": "embed",
+        "part": 1,
+        "url": "https://www.tokyvideo.com/br/embed/695517",
+        "protected": true
+      }
+    ],
+    "primarySourceKind": "embed",
+    "tmdbId": 10138,
+    "tmdbTitle": "Homem de Ferro 2",
+    "overview": "Em um mundo ciente da existência do Homem de Ferro, o inventor bilionário Tony Stark sofre pressão de todos os lados para compartilhar sua tecnologia com as forças armadas. Ele resiste para divulgar os segredos de sua inigualável armadura, com medo de que estas informações caiam nas mãos erradas.",
+    "voteAverage": 6.855,
+    "posterUrl": "https://image.tmdb.org/t/p/w500/vzROjQbgKWMVf2EldXipCcjpuBL.jpg",
+    "backdropUrl": "https://image.tmdb.org/t/p/w1280/7lmBufEG7P7Y1HClYK3gCxYrkgS.jpg",
+    "releaseYear": "2010",
+    "genres": [
+      "Aventura",
+      "Ação",
+      "Ficção científica"
+    ]
+  },
+  {
+    "id": "mov-tmdb-68721",
+    "type": "movie",
+    "title": "Homem de ferro 3",
+    "series": "",
+    "season": 0,
+    "episode": 0,
+    "year": 2013,
+    "tmdbType": "movie",
+    "embedParts": [
+      {
+        "part": 1,
+        "url": "https://www.tokyvideo.com/br/embed/695515",
+        "protected": true
+      }
+    ],
+    "embedUrl": "https://www.tokyvideo.com/br/embed/695515",
+    "alternativeSources": [
+      {
+        "option": 2,
+        "kind": "embed",
+        "part": 1,
+        "url": "https://www.tokyvideo.com/br/embed/649786",
+        "protected": true
+      },
+      {
+        "option": 3,
+        "kind": "embed",
+        "part": 1,
+        "url": "https://www.tokyvideo.com/br/embed/904679",
+        "protected": true
+      }
+    ],
+    "primarySourceKind": "embed",
+    "tmdbId": 68721,
+    "tmdbTitle": "Homem de Ferro 3",
+    "overview": "Depois de um inimigo reduzir o mundo de Tony Stark a destroços, o Homem de Ferro precisa aprender a confiar em seus instintos para proteger aqueles que ama, especialmente sua namorada, e lutar contra seu maior medo: o fracasso.",
+    "voteAverage": 6.933,
+    "posterUrl": "https://image.tmdb.org/t/p/w500/C7MZwRTjvEy7gkWcLJeBGZFE1w.jpg",
+    "backdropUrl": "https://image.tmdb.org/t/p/w1280/iVped1djsF0tvGkvnHbzsE3ZPTF.jpg",
+    "releaseYear": "2013",
+    "genres": [
+      "Ação",
+      "Aventura",
+      "Ficção científica"
+    ]
   }
 ]
