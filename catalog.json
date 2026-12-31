@@ -227386,5 +227386,353 @@
       "Aventura",
       "Ficção científica"
     ]
+  },
+  {
+    "id": "ep-tokyo-ghoul-s01-e001",
+    "type": "series",
+    "title": "Tragédia",
+    "series": "Tokyo Ghoul",
+    "tmdbTitle": "Tokyo Ghoul",
+    "season": 1,
+    "episode": 1,
+    "year": 2014,
+    "tmdbType": "tv",
+    "genres": [
+      "Animação",
+      "Drama",
+      "Sci-Fi & Fantasy"
+    ],
+    "bloggerParts": [
+      {
+        "part": 1,
+        "url": "https://www.blogger.com/video.g?token=AD6v5dyp2-tzyQmMKfmQm9NVt122gg3dTfLsswtaq9aKywj8FOQiDbLRWRxsH5cOEdAJWxmQcuHTU3NULen4qWSqIgkmSOpLhdA-57yPXPZsV-yAYJOJTSmnIHAahO6Q0_SLNc2972g"
+      }
+    ],
+    "primarySourceKind": "blogger",
+    "tmdbId": 61374,
+    "posterUrl": "https://image.tmdb.org/t/p/w500/5XBk7T4NsGeN9RG39y2nU6gRWQl.jpg",
+    "backdropUrl": "https://image.tmdb.org/t/p/w1280/jnwRlthXIgJB75Mt9GEl93Dczki.jpg",
+    "overview": "Em Tóquio, criaturas conhecidas como \"Ghouls\" vivem entre os humanos e os devoram para sobreviver. Alheio a eles, o jovem universitário Ken Kaneki leva uma vida pacata entre livros, até que um trágico encontro o coloca diante desses seres e o obriga a lutar por sua humanidade.",
+    "voteAverage": 8.2,
+    "releaseYear": "2014"
+  },
+  {
+    "id": "ep-tokyo-ghoul-s01-e002",
+    "type": "series",
+    "title": "Incubação",
+    "series": "Tokyo Ghoul",
+    "tmdbTitle": "Tokyo Ghoul",
+    "season": 1,
+    "episode": 2,
+    "year": 2014,
+    "tmdbType": "tv",
+    "genres": [
+      "Animação",
+      "Drama",
+      "Sci-Fi & Fantasy"
+    ],
+    "bloggerParts": [
+      {
+        "part": 1,
+        "url": "https://www.blogger.com/video.g?token=AD6v5dwCVwVPk1aWUa2ZWqiws8GtvgX7XZSgRtW0-E8EPggCiFBwi14DnLe8aidRkj_wo96Cjp7-K-jlyvatw3AYsdkvucVfiuKDYZ4nGtVx0G5taM1rspv3a1kSspJuNU35SeM75nE"
+      }
+    ],
+    "primarySourceKind": "blogger",
+    "tmdbId": 61374,
+    "posterUrl": "https://image.tmdb.org/t/p/w500/5XBk7T4NsGeN9RG39y2nU6gRWQl.jpg",
+    "backdropUrl": "https://image.tmdb.org/t/p/w1280/jnwRlthXIgJB75Mt9GEl93Dczki.jpg",
+    "overview": "Em Tóquio, criaturas conhecidas como \"Ghouls\" vivem entre os humanos e os devoram para sobreviver. Alheio a eles, o jovem universitário Ken Kaneki leva uma vida pacata entre livros, até que um trágico encontro o coloca diante desses seres e o obriga a lutar por sua humanidade.",
+    "voteAverage": 8.2,
+    "releaseYear": "2014"
+  },
+  {
+    "id": "ep-tokyo-ghoul-s01-e003",
+    "type": "series",
+    "title": "Pombo",
+    "series": "Tokyo Ghoul",
+    "tmdbTitle": "Tokyo Ghoul",
+    "season": 1,
+    "episode": 3,
+    "year": 2014,
+    "tmdbType": "tv",
+    "genres": [
+      "Animação",
+      "Drama",
+      "Sci-Fi & Fantasy"
+    ],
+    "bloggerParts": [
+      {
+        "part": 1,
+        "url": "https://www.blogger.com/video.g?token=AD6v5dzW29Isq_Y3sPqLER33ogwxoo2MTB3XgdqEnWEDuhkB61nf3so6SR2NvxX9gsug5B6s7PZgSgOasC94XgWotTyL82aOAY8FW83r4N1omAPdmgPHp0nEL8eZc5o6uQdiCfWf3uE"
+      }
+    ],
+    "primarySourceKind": "blogger",
+    "tmdbId": 61374,
+    "posterUrl": "https://image.tmdb.org/t/p/w500/5XBk7T4NsGeN9RG39y2nU6gRWQl.jpg",
+    "backdropUrl": "https://image.tmdb.org/t/p/w1280/jnwRlthXIgJB75Mt9GEl93Dczki.jpg",
+    "overview": "Em Tóquio, criaturas conhecidas como \"Ghouls\" vivem entre os humanos e os devoram para sobreviver. Alheio a eles, o jovem universitário Ken Kaneki leva uma vida pacata entre livros, até que um trágico encontro o coloca diante desses seres e o obriga a lutar por sua humanidade.",
+    "voteAverage": 8.2,
+    "releaseYear": "2014"
+  },
+  {
+    "id": "ep-tokyo-ghoul-s01-e004",
+    "type": "series",
+    "title": "Jantar",
+    "series": "Tokyo Ghoul",
+    "tmdbTitle": "Tokyo Ghoul",
+    "season": 1,
+    "episode": 4,
+    "year": 2014,
+    "tmdbType": "tv",
+    "genres": [
+      "Animação",
+      "Drama",
+      "Sci-Fi & Fantasy"
+    ],
+    "bloggerParts": [
+      {
+        "part": 1,
+        "url": "https://www.blogger.com/video.g?token=AD6v5dwHT6n_KTHN6KbFagy_A18b8IMxwFFYAYw7yKY4bW-OWaKBqf2XIOslIxxD05lKkTc3wtZOZXmEE7K0VYxdXCla8bwmVCpKqIfLWeCZdQwgOXwyeO8IfX2SWZfo3NG-DGZTyovH"
+      }
+    ],
+    "primarySourceKind": "blogger",
+    "tmdbId": 61374,
+    "posterUrl": "https://image.tmdb.org/t/p/w500/5XBk7T4NsGeN9RG39y2nU6gRWQl.jpg",
+    "backdropUrl": "https://image.tmdb.org/t/p/w1280/jnwRlthXIgJB75Mt9GEl93Dczki.jpg",
+    "overview": "Em Tóquio, criaturas conhecidas como \"Ghouls\" vivem entre os humanos e os devoram para sobreviver. Alheio a eles, o jovem universitário Ken Kaneki leva uma vida pacata entre livros, até que um trágico encontro o coloca diante desses seres e o obriga a lutar por sua humanidade.",
+    "voteAverage": 8.2,
+    "releaseYear": "2014"
+  },
+  {
+    "id": "ep-tokyo-ghoul-s01-e005",
+    "type": "series",
+    "title": "Cicatrizes",
+    "series": "Tokyo Ghoul",
+    "tmdbTitle": "Tokyo Ghoul",
+    "season": 1,
+    "episode": 5,
+    "year": 2014,
+    "tmdbType": "tv",
+    "genres": [
+      "Animação",
+      "Drama",
+      "Sci-Fi & Fantasy"
+    ],
+    "bloggerParts": [
+      {
+        "part": 1,
+        "url": "https://www.blogger.com/video.g?token=AD6v5dwY9WnNpZq-V6xxpjG-l7zT4auChHsUYRFmf7QF19Xvp3Up2xWzVmMv5CpMvnD2Oqn0t0W1532PuIrsGScQJw1QQSXcJ4d4zRzM4HlQ-tVkA4tM128l1ETm1n7jOsg5NVExXX0"
+      }
+    ],
+    "primarySourceKind": "blogger",
+    "tmdbId": 61374,
+    "posterUrl": "https://image.tmdb.org/t/p/w500/5XBk7T4NsGeN9RG39y2nU6gRWQl.jpg",
+    "backdropUrl": "https://image.tmdb.org/t/p/w1280/jnwRlthXIgJB75Mt9GEl93Dczki.jpg",
+    "overview": "Em Tóquio, criaturas conhecidas como \"Ghouls\" vivem entre os humanos e os devoram para sobreviver. Alheio a eles, o jovem universitário Ken Kaneki leva uma vida pacata entre livros, até que um trágico encontro o coloca diante desses seres e o obriga a lutar por sua humanidade.",
+    "voteAverage": 8.2,
+    "releaseYear": "2014"
+  },
+  {
+    "id": "ep-tokyo-ghoul-s01-e006",
+    "type": "series",
+    "title": "Tempestade",
+    "series": "Tokyo Ghoul",
+    "tmdbTitle": "Tokyo Ghoul",
+    "season": 1,
+    "episode": 6,
+    "year": 2014,
+    "tmdbType": "tv",
+    "genres": [
+      "Animação",
+      "Drama",
+      "Sci-Fi & Fantasy"
+    ],
+    "bloggerParts": [
+      {
+        "part": 1,
+        "url": "https://www.blogger.com/video.g?token=AD6v5dwsui0Ue8gJESC3p5Ua0ayO04_PTuSJY7m9BylC8IjAlNOkf5edPZl6xdyU7UrBlfjz2y1Ky8wYkJsnyEvPlevV672-qaCA4kUcNzcYb5HcAoqXKoroCzrLjdYjx14S2cml5W8"
+      }
+    ],
+    "primarySourceKind": "blogger",
+    "tmdbId": 61374,
+    "posterUrl": "https://image.tmdb.org/t/p/w500/5XBk7T4NsGeN9RG39y2nU6gRWQl.jpg",
+    "backdropUrl": "https://image.tmdb.org/t/p/w1280/jnwRlthXIgJB75Mt9GEl93Dczki.jpg",
+    "overview": "Em Tóquio, criaturas conhecidas como \"Ghouls\" vivem entre os humanos e os devoram para sobreviver. Alheio a eles, o jovem universitário Ken Kaneki leva uma vida pacata entre livros, até que um trágico encontro o coloca diante desses seres e o obriga a lutar por sua humanidade.",
+    "voteAverage": 8.2,
+    "releaseYear": "2014"
+  },
+  {
+    "id": "ep-tokyo-ghoul-s01-e007",
+    "type": "series",
+    "title": "Cativeiro",
+    "series": "Tokyo Ghoul",
+    "tmdbTitle": "Tokyo Ghoul",
+    "season": 1,
+    "episode": 7,
+    "year": 2014,
+    "tmdbType": "tv",
+    "genres": [
+      "Animação",
+      "Drama",
+      "Sci-Fi & Fantasy"
+    ],
+    "bloggerParts": [
+      {
+        "part": 1,
+        "url": "https://www.blogger.com/video.g?token=AD6v5dwpBW5Lx20N3t2kcj-D3chZk9AtPoQE4xfXuEyWoCbBB2Th9vvN0D9ZtjsPMCgAdqAgKyJwwYF-o6gEmEzPx_oh96Ek9kr1NTpAgO-MqC1U1E_dKg-BxchCBPIIX5i50okDeDFD"
+      }
+    ],
+    "primarySourceKind": "blogger",
+    "tmdbId": 61374,
+    "posterUrl": "https://image.tmdb.org/t/p/w500/5XBk7T4NsGeN9RG39y2nU6gRWQl.jpg",
+    "backdropUrl": "https://image.tmdb.org/t/p/w1280/jnwRlthXIgJB75Mt9GEl93Dczki.jpg",
+    "overview": "Em Tóquio, criaturas conhecidas como \"Ghouls\" vivem entre os humanos e os devoram para sobreviver. Alheio a eles, o jovem universitário Ken Kaneki leva uma vida pacata entre livros, até que um trágico encontro o coloca diante desses seres e o obriga a lutar por sua humanidade.",
+    "voteAverage": 8.2,
+    "releaseYear": "2014"
+  },
+  {
+    "id": "ep-tokyo-ghoul-s01-e008",
+    "type": "series",
+    "title": "Circular",
+    "series": "Tokyo Ghoul",
+    "tmdbTitle": "Tokyo Ghoul",
+    "season": 1,
+    "episode": 8,
+    "year": 2014,
+    "tmdbType": "tv",
+    "genres": [
+      "Animação",
+      "Drama",
+      "Sci-Fi & Fantasy"
+    ],
+    "bloggerParts": [
+      {
+        "part": 1,
+        "url": "https://www.blogger.com/video.g?token=AD6v5dxWxzu3zyKD25EtruHLZjMq6mSOJuGmjt3ks_LUs_doSCWyXpUFrHl5Hln0P8Hchz_5oxEbiihMDuW6dmbTmmEPaLMWNrCZZJ0QBi91YOwaLMPWZ5qdqoekfM9CeqYZIIm1"
+      }
+    ],
+    "primarySourceKind": "blogger",
+    "tmdbId": 61374,
+    "posterUrl": "https://image.tmdb.org/t/p/w500/5XBk7T4NsGeN9RG39y2nU6gRWQl.jpg",
+    "backdropUrl": "https://image.tmdb.org/t/p/w1280/jnwRlthXIgJB75Mt9GEl93Dczki.jpg",
+    "overview": "Em Tóquio, criaturas conhecidas como \"Ghouls\" vivem entre os humanos e os devoram para sobreviver. Alheio a eles, o jovem universitário Ken Kaneki leva uma vida pacata entre livros, até que um trágico encontro o coloca diante desses seres e o obriga a lutar por sua humanidade.",
+    "voteAverage": 8.2,
+    "releaseYear": "2014"
+  },
+  {
+    "id": "ep-tokyo-ghoul-s01-e009",
+    "type": "series",
+    "title": "Gaiola",
+    "series": "Tokyo Ghoul",
+    "tmdbTitle": "Tokyo Ghoul",
+    "season": 1,
+    "episode": 9,
+    "year": 2014,
+    "tmdbType": "tv",
+    "genres": [
+      "Animação",
+      "Drama",
+      "Sci-Fi & Fantasy"
+    ],
+    "bloggerParts": [
+      {
+        "part": 1,
+        "url": "https://www.blogger.com/video.g?token=AD6v5dxfwMctVOkM4J7LZziI8A7SEalBCSiAsWyZ1VB7WIZOCw8UXjZ6-7L1uBca9X3qpg_np1Mf7YQta5Tz7dVslZHgE2cU5dFClLvNmeU-_f5yE5wvEuTc4m31R7uWSnIwmVkoggU"
+      }
+    ],
+    "primarySourceKind": "blogger",
+    "tmdbId": 61374,
+    "posterUrl": "https://image.tmdb.org/t/p/w500/5XBk7T4NsGeN9RG39y2nU6gRWQl.jpg",
+    "backdropUrl": "https://image.tmdb.org/t/p/w1280/jnwRlthXIgJB75Mt9GEl93Dczki.jpg",
+    "overview": "Em Tóquio, criaturas conhecidas como \"Ghouls\" vivem entre os humanos e os devoram para sobreviver. Alheio a eles, o jovem universitário Ken Kaneki leva uma vida pacata entre livros, até que um trágico encontro o coloca diante desses seres e o obriga a lutar por sua humanidade.",
+    "voteAverage": 8.2,
+    "releaseYear": "2014"
+  },
+  {
+    "id": "ep-tokyo-ghoul-s01-e010",
+    "type": "series",
+    "title": "Aogiri",
+    "series": "Tokyo Ghoul",
+    "tmdbTitle": "Tokyo Ghoul",
+    "season": 1,
+    "episode": 10,
+    "year": 2014,
+    "tmdbType": "tv",
+    "genres": [
+      "Animação",
+      "Drama",
+      "Sci-Fi & Fantasy"
+    ],
+    "bloggerParts": [
+      {
+        "part": 1,
+        "url": "https://www.blogger.com/video.g?token=AD6v5dzipejtF4xZW2kIYRfZiNl8kOswsapYJYMjMR1ImCNAU7LM9mWK4XcE5JiggStQbVcnfx04vMUXHOQeXGDmtqhfnXRpEaySmDh25dRo84xiS6cE3ip4hCQDgxGzKMNuBdXBHQo"
+      }
+    ],
+    "primarySourceKind": "blogger",
+    "tmdbId": 61374,
+    "posterUrl": "https://image.tmdb.org/t/p/w500/5XBk7T4NsGeN9RG39y2nU6gRWQl.jpg",
+    "backdropUrl": "https://image.tmdb.org/t/p/w1280/jnwRlthXIgJB75Mt9GEl93Dczki.jpg",
+    "overview": "Em Tóquio, criaturas conhecidas como \"Ghouls\" vivem entre os humanos e os devoram para sobreviver. Alheio a eles, o jovem universitário Ken Kaneki leva uma vida pacata entre livros, até que um trágico encontro o coloca diante desses seres e o obriga a lutar por sua humanidade.",
+    "voteAverage": 8.2,
+    "releaseYear": "2014"
+  },
+  {
+    "id": "ep-tokyo-ghoul-s01-e011",
+    "type": "series",
+    "title": "Euforia",
+    "series": "Tokyo Ghoul",
+    "tmdbTitle": "Tokyo Ghoul",
+    "season": 1,
+    "episode": 11,
+    "year": 2014,
+    "tmdbType": "tv",
+    "genres": [
+      "Animação",
+      "Drama",
+      "Sci-Fi & Fantasy"
+    ],
+    "bloggerParts": [
+      {
+        "part": 1,
+        "url": "https://www.blogger.com/video.g?token=AD6v5dw_NG7sD0cz08XuCgxQc4A3qnpU3xZcU5L4F18AAv-7QyLcoZ5uwHghAJT-2O-EWtcZU3ZVSn-27lse3amHdEXgl0VUeLrt6Nd5Vvz2LZtjZmbC-hXde3FGvJFpULABw8XzBH7z"
+      }
+    ],
+    "primarySourceKind": "blogger",
+    "tmdbId": 61374,
+    "posterUrl": "https://image.tmdb.org/t/p/w500/5XBk7T4NsGeN9RG39y2nU6gRWQl.jpg",
+    "backdropUrl": "https://image.tmdb.org/t/p/w1280/jnwRlthXIgJB75Mt9GEl93Dczki.jpg",
+    "overview": "Em Tóquio, criaturas conhecidas como \"Ghouls\" vivem entre os humanos e os devoram para sobreviver. Alheio a eles, o jovem universitário Ken Kaneki leva uma vida pacata entre livros, até que um trágico encontro o coloca diante desses seres e o obriga a lutar por sua humanidade.",
+    "voteAverage": 8.2,
+    "releaseYear": "2014"
+  },
+  {
+    "id": "ep-tokyo-ghoul-s01-e012",
+    "type": "series",
+    "title": "Ghoul",
+    "series": "Tokyo Ghoul",
+    "tmdbTitle": "Tokyo Ghoul",
+    "season": 1,
+    "episode": 12,
+    "year": 2014,
+    "tmdbType": "tv",
+    "genres": [
+      "Animação",
+      "Drama",
+      "Sci-Fi & Fantasy"
+    ],
+    "bloggerParts": [
+      {
+        "part": 1,
+        "url": "https://www.blogger.com/video.g?token=AD6v5dzKqc07hp5Ff4rQ-p_Nr4SVplqgtdsQDpVQIS_RkUjbhpF3gWocJHOuRznMK7LcGUzmn0rB2pP7NzzSvMPA51L1lfEe0IgM3Q14kx-Crb20y_NivDtck6Jt_bVsCUKTvndlYv1S"
+      }
+    ],
+    "primarySourceKind": "blogger",
+    "tmdbId": 61374,
+    "posterUrl": "https://image.tmdb.org/t/p/w500/5XBk7T4NsGeN9RG39y2nU6gRWQl.jpg",
+    "backdropUrl": "https://image.tmdb.org/t/p/w1280/jnwRlthXIgJB75Mt9GEl93Dczki.jpg",
+    "overview": "Em Tóquio, criaturas conhecidas como \"Ghouls\" vivem entre os humanos e os devoram para sobreviver. Alheio a eles, o jovem universitário Ken Kaneki leva uma vida pacata entre livros, até que um trágico encontro o coloca diante desses seres e o obriga a lutar por sua humanidade.",
+    "voteAverage": 8.2,
+    "releaseYear": "2014"
   }
 ]
