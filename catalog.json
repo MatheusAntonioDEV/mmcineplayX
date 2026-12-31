@@ -228452,5 +228452,36 @@
       "Mistério",
       "Thriller"
     ]
+  },
+  {
+    "id": "mov-tmdb-1061474",
+    "type": "movie",
+    "title": "superman",
+    "series": "",
+    "season": 0,
+    "episode": 0,
+    "year": 2025,
+    "tmdbType": "movie",
+    "embedParts": [
+      {
+        "part": 1,
+        "url": "https://www.tokyvideo.com/br/embed/855437",
+        "protected": true
+      }
+    ],
+    "embedUrl": "https://www.tokyvideo.com/br/embed/855437",
+    "primarySourceKind": "embed",
+    "tmdbId": 1061474,
+    "tmdbTitle": "Superman",
+    "overview": "Superman, um jovem repórter de Metrópolis, embarca em uma jornada para reconciliar sua herança kryptoniana com sua criação humana como Clark Kent.",
+    "voteAverage": 7.302,
+    "posterUrl": "https://image.tmdb.org/t/p/w500/1ZLhjqbNgd0jzczAQtqMbwuMJKB.jpg",
+    "backdropUrl": "https://image.tmdb.org/t/p/w1280/uSB5Qjieirfvy5nUoCyWaGzOizY.jpg",
+    "releaseYear": "2025",
+    "genres": [
+      "Ficção científica",
+      "Aventura",
+      "Ação"
+    ]
   }
 ]
