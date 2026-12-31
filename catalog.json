@@ -228002,5 +228002,85 @@
       "Ação",
       "Ficção científica"
     ]
+  },
+  {
+    "id": "mov-tmdb-297802",
+    "type": "movie",
+    "title": "aquaman",
+    "series": "",
+    "season": 0,
+    "episode": 0,
+    "year": 2018,
+    "tmdbType": "movie",
+    "embedParts": [
+      {
+        "part": 1,
+        "url": "https://www.tokyvideo.com/br/embed/765983",
+        "protected": true
+      }
+    ],
+    "embedUrl": "https://www.tokyvideo.com/br/embed/765983",
+    "alternativeSources": [
+      {
+        "option": 2,
+        "kind": "embed",
+        "part": 1,
+        "url": "https://www.tokyvideo.com/br/embed/901778",
+        "protected": true
+      }
+    ],
+    "primarySourceKind": "embed",
+    "tmdbId": 297802,
+    "tmdbTitle": "Aquaman",
+    "overview": "A cidade de Atlantis, que já foi lar de uma das mais avançadas civilizações do mundo, agora é um reino submerso dominado pelo ganancioso Rei Orm. Com um vasto exército a seu dispor, Orm planeja conquistar tanto os demais reinos do oceano, quanto o mundo da superfície. Em seu caminho está Aquaman, meio-humano e meio-atlante, e verdadeiro herdeiro do trono. Com a ajuda da princesa Mera, Aquaman precisa recuperar o lendário Tridente de Atlan e aceitar seu destino como protetor das profundezas.",
+    "voteAverage": 6.854,
+    "posterUrl": "https://image.tmdb.org/t/p/w500/wbo0CYG6SOFxFkoe9BiqvivLggN.jpg",
+    "backdropUrl": "https://image.tmdb.org/t/p/w1280/9QusGjxcYvfPD1THg6oW3RLeNn7.jpg",
+    "releaseYear": "2018",
+    "genres": [
+      "Ação",
+      "Aventura",
+      "Fantasia"
+    ]
+  },
+  {
+    "id": "mov-tmdb-268",
+    "type": "movie",
+    "title": "batman",
+    "series": "",
+    "season": 0,
+    "episode": 0,
+    "year": 1989,
+    "tmdbType": "movie",
+    "embedParts": [
+      {
+        "part": 1,
+        "url": "https://www.tokyvideo.com/br/embed/767809",
+        "protected": true
+      }
+    ],
+    "embedUrl": "https://www.tokyvideo.com/br/embed/767809",
+    "alternativeSources": [
+      {
+        "option": 2,
+        "kind": "embed",
+        "part": 1,
+        "url": "https://www.tokyvideo.com/br/embed/565910",
+        "protected": true
+      }
+    ],
+    "primarySourceKind": "embed",
+    "tmdbId": 268,
+    "tmdbTitle": "Batman",
+    "overview": "Em Gotham City o milionário Bruce Wayne, que quando jovem teve os pais assassinados por bandidos, resolve combater o crime como Batman, o Homem-Morcego. Mas chega o dia em que o vilão Coringa decide dominar a cidade e se torna um grande desafio para o super-herói.",
+    "voteAverage": 7.234,
+    "posterUrl": "https://image.tmdb.org/t/p/w500/cij4dd21v2Rk2YtUQbV5kW69WB2.jpg",
+    "backdropUrl": "https://image.tmdb.org/t/p/w1280/rhc7OF7tC9HPu0X8DBKQJzaGRbu.jpg",
+    "releaseYear": "1989",
+    "genres": [
+      "Fantasia",
+      "Ação",
+      "Crime"
+    ]
   }
 ]
