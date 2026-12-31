@@ -228483,5 +228483,701 @@
       "Aventura",
       "Ação"
     ]
+  },
+  {
+    "id": "ep-jojos-bizarre-adventure-s01-e001",
+    "type": "series",
+    "title": "Dio, o Invasor",
+    "series": "Jojos bizarre adventure",
+    "tmdbTitle": "JoJo's Bizarre Adventure",
+    "season": 1,
+    "episode": 1,
+    "year": 0,
+    "tmdbType": "tv",
+    "genres": [
+      "Animação",
+      "Action & Adventure",
+      "Sci-Fi & Fantasy"
+    ],
+    "bloggerParts": [
+      {
+        "part": 1,
+        "url": "https://www.blogger.com/video.g?token=AD6v5dzFt_Ny8GwVWCR0O4PpSj2PwloLTe1HVzsxy4x0fv2oya4s_h3hp3i3PygfwyoqUsL_cTmWhDTj1sWmr2ZhLlKfOE4wGqlnLMVcrMrDgn4XTisxJns9I8wvxXhGDSe6xkDQYwxq"
+      }
+    ],
+    "primarySourceKind": "blogger",
+    "tmdbId": 45790,
+    "posterUrl": "https://image.tmdb.org/t/p/w500/2Sc0veFPh9CcHMtNqMyiQqIW9ZF.jpg",
+    "backdropUrl": "https://image.tmdb.org/t/p/w1280/l2gc2dPRUPe3bAfYCRTjc6uAMmB.jpg",
+    "overview": "A saga que se inicia na Inglaterra do século XIX, contando a rivalidade entre Jonathan Joestar, um jovem aristocrata, e Dio Brando, um garoto plebeu que foi acolhido pelo pai de Jonathan quando tornou-se órfão. Insatisfeito com sua posição social, a ambição insaciável e o desejo de dominação de Dio o levam a estudar os poderes sobrenaturais de uma antiga máscara asteca de pedra presente na mansão dos Joestar - um artefato que mudará para sempre o destino de Dio e das futuras gerações dos Joestar.",
+    "voteAverage": 8.5,
+    "releaseYear": "2012"
+  },
+  {
+    "id": "ep-jojos-bizarre-adventure-s01-e002",
+    "type": "series",
+    "title": "Uma Carta do Passado",
+    "series": "Jojos bizarre adventure",
+    "tmdbTitle": "JoJo's Bizarre Adventure",
+    "season": 1,
+    "episode": 2,
+    "year": 0,
+    "tmdbType": "tv",
+    "genres": [
+      "Animação",
+      "Action & Adventure",
+      "Sci-Fi & Fantasy"
+    ],
+    "bloggerParts": [
+      {
+        "part": 1,
+        "url": "https://www.blogger.com/video.g?token=AD6v5dxLYCr2Gyy94SL6vYX4a6jOD9nOVGORMQj2VLSlFaPnhApY4PHCBvgEFTAcZ7bXfcw8kRBUljCxMkit11HeOk8sy1Q_yqcMl6dURhySPhGA2PywkwfSr1zlXIFLLHBfzU8SZlKo"
+      }
+    ],
+    "primarySourceKind": "blogger",
+    "tmdbId": 45790,
+    "posterUrl": "https://image.tmdb.org/t/p/w500/2Sc0veFPh9CcHMtNqMyiQqIW9ZF.jpg",
+    "backdropUrl": "https://image.tmdb.org/t/p/w1280/l2gc2dPRUPe3bAfYCRTjc6uAMmB.jpg",
+    "overview": "A saga que se inicia na Inglaterra do século XIX, contando a rivalidade entre Jonathan Joestar, um jovem aristocrata, e Dio Brando, um garoto plebeu que foi acolhido pelo pai de Jonathan quando tornou-se órfão. Insatisfeito com sua posição social, a ambição insaciável e o desejo de dominação de Dio o levam a estudar os poderes sobrenaturais de uma antiga máscara asteca de pedra presente na mansão dos Joestar - um artefato que mudará para sempre o destino de Dio e das futuras gerações dos Joestar.",
+    "voteAverage": 8.5,
+    "releaseYear": "2012"
+  },
+  {
+    "id": "ep-jojos-bizarre-adventure-s01-e003",
+    "type": "series",
+    "title": "Minha Juventude com Dio",
+    "series": "Jojos bizarre adventure",
+    "tmdbTitle": "JoJo's Bizarre Adventure",
+    "season": 1,
+    "episode": 3,
+    "year": 0,
+    "tmdbType": "tv",
+    "genres": [
+      "Animação",
+      "Action & Adventure",
+      "Sci-Fi & Fantasy"
+    ],
+    "bloggerParts": [
+      {
+        "part": 1,
+        "url": "https://www.blogger.com/video.g?token=AD6v5dwKmJTHckmGyhiaOGHVxl39XL3o2fVQ457WGIjTV9J0EKIOw1qaRnwiFPnHMeZzEE60QwcdgaHT_vz6AmrBRwlz1HJp0Y8uaCVGw1FC3HrF01B-mfP9gTskIaXzPbJzTm0-fiUB"
+      }
+    ],
+    "primarySourceKind": "blogger",
+    "tmdbId": 45790,
+    "posterUrl": "https://image.tmdb.org/t/p/w500/2Sc0veFPh9CcHMtNqMyiQqIW9ZF.jpg",
+    "backdropUrl": "https://image.tmdb.org/t/p/w1280/l2gc2dPRUPe3bAfYCRTjc6uAMmB.jpg",
+    "overview": "A saga que se inicia na Inglaterra do século XIX, contando a rivalidade entre Jonathan Joestar, um jovem aristocrata, e Dio Brando, um garoto plebeu que foi acolhido pelo pai de Jonathan quando tornou-se órfão. Insatisfeito com sua posição social, a ambição insaciável e o desejo de dominação de Dio o levam a estudar os poderes sobrenaturais de uma antiga máscara asteca de pedra presente na mansão dos Joestar - um artefato que mudará para sempre o destino de Dio e das futuras gerações dos Joestar.",
+    "voteAverage": 8.5,
+    "releaseYear": "2012"
+  },
+  {
+    "id": "ep-jojos-bizarre-adventure-s01-e004",
+    "type": "series",
+    "title": "Overdrive",
+    "series": "Jojos bizarre adventure",
+    "tmdbTitle": "JoJo's Bizarre Adventure",
+    "season": 1,
+    "episode": 4,
+    "year": 0,
+    "tmdbType": "tv",
+    "genres": [
+      "Animação",
+      "Action & Adventure",
+      "Sci-Fi & Fantasy"
+    ],
+    "bloggerParts": [
+      {
+        "part": 1,
+        "url": "https://www.blogger.com/video.g?token=AD6v5dx7UglVjkNMljItNTfnLfnsnMrau0H0vcMSmbVYfOFP-PQWyB5ZfxrOrmD2se2KxpqmysKxNVXXWvTLo7y2_4G98wPqxTfYOtzQqf_YuDOCZt66Cewekk_Gk4kIFkMl7T4c3iY"
+      }
+    ],
+    "primarySourceKind": "blogger",
+    "tmdbId": 45790,
+    "posterUrl": "https://image.tmdb.org/t/p/w500/2Sc0veFPh9CcHMtNqMyiQqIW9ZF.jpg",
+    "backdropUrl": "https://image.tmdb.org/t/p/w1280/l2gc2dPRUPe3bAfYCRTjc6uAMmB.jpg",
+    "overview": "A saga que se inicia na Inglaterra do século XIX, contando a rivalidade entre Jonathan Joestar, um jovem aristocrata, e Dio Brando, um garoto plebeu que foi acolhido pelo pai de Jonathan quando tornou-se órfão. Insatisfeito com sua posição social, a ambição insaciável e o desejo de dominação de Dio o levam a estudar os poderes sobrenaturais de uma antiga máscara asteca de pedra presente na mansão dos Joestar - um artefato que mudará para sempre o destino de Dio e das futuras gerações dos Joestar.",
+    "voteAverage": 8.5,
+    "releaseYear": "2012"
+  },
+  {
+    "id": "ep-jojos-bizarre-adventure-s01-e005",
+    "type": "series",
+    "title": "Os Cavaleiros Negros",
+    "series": "Jojos bizarre adventure",
+    "tmdbTitle": "JoJo's Bizarre Adventure",
+    "season": 1,
+    "episode": 5,
+    "year": 0,
+    "tmdbType": "tv",
+    "genres": [
+      "Animação",
+      "Action & Adventure",
+      "Sci-Fi & Fantasy"
+    ],
+    "bloggerParts": [
+      {
+        "part": 1,
+        "url": "https://www.blogger.com/video.g?token=AD6v5dx54t5DRA_-eIwRLpkzvfdfu81jU3LiKOyKxOO-_Ol7WXK-Y_zBSFJWKYXcV5DXnqssMAh-oSDdYOJRY6ga3377jqwOvQiF1jhXZjo8KbGdirLUgW2JpYhj0b1nqS8sRXKwdT0"
+      }
+    ],
+    "primarySourceKind": "blogger",
+    "tmdbId": 45790,
+    "posterUrl": "https://image.tmdb.org/t/p/w500/2Sc0veFPh9CcHMtNqMyiQqIW9ZF.jpg",
+    "backdropUrl": "https://image.tmdb.org/t/p/w1280/l2gc2dPRUPe3bAfYCRTjc6uAMmB.jpg",
+    "overview": "A saga que se inicia na Inglaterra do século XIX, contando a rivalidade entre Jonathan Joestar, um jovem aristocrata, e Dio Brando, um garoto plebeu que foi acolhido pelo pai de Jonathan quando tornou-se órfão. Insatisfeito com sua posição social, a ambição insaciável e o desejo de dominação de Dio o levam a estudar os poderes sobrenaturais de uma antiga máscara asteca de pedra presente na mansão dos Joestar - um artefato que mudará para sempre o destino de Dio e das futuras gerações dos Joestar.",
+    "voteAverage": 8.5,
+    "releaseYear": "2012"
+  },
+  {
+    "id": "ep-jojos-bizarre-adventure-s01-e006",
+    "type": "series",
+    "title": "A Coragem do Amanhã",
+    "series": "Jojos bizarre adventure",
+    "tmdbTitle": "JoJo's Bizarre Adventure",
+    "season": 1,
+    "episode": 6,
+    "year": 0,
+    "tmdbType": "tv",
+    "genres": [
+      "Animação",
+      "Action & Adventure",
+      "Sci-Fi & Fantasy"
+    ],
+    "bloggerParts": [
+      {
+        "part": 1,
+        "url": "https://www.blogger.com/video.g?token=AD6v5dzan9Simx7y2x2MK5aaBC_bb8C842NAdw0-8d1E0Mlwnu38aOXRdd8bPOxSjWg_u85Kk6G9lEZcA15TKgFuUZk8L4JbzEtg6muQfdJA8sX-9umBroDrov0jpnrK9Ac8WiREyXuF"
+      }
+    ],
+    "primarySourceKind": "blogger",
+    "tmdbId": 45790,
+    "posterUrl": "https://image.tmdb.org/t/p/w500/2Sc0veFPh9CcHMtNqMyiQqIW9ZF.jpg",
+    "backdropUrl": "https://image.tmdb.org/t/p/w1280/l2gc2dPRUPe3bAfYCRTjc6uAMmB.jpg",
+    "overview": "A saga que se inicia na Inglaterra do século XIX, contando a rivalidade entre Jonathan Joestar, um jovem aristocrata, e Dio Brando, um garoto plebeu que foi acolhido pelo pai de Jonathan quando tornou-se órfão. Insatisfeito com sua posição social, a ambição insaciável e o desejo de dominação de Dio o levam a estudar os poderes sobrenaturais de uma antiga máscara asteca de pedra presente na mansão dos Joestar - um artefato que mudará para sempre o destino de Dio e das futuras gerações dos Joestar.",
+    "voteAverage": 8.5,
+    "releaseYear": "2012"
+  },
+  {
+    "id": "ep-jojos-bizarre-adventure-s01-e007",
+    "type": "series",
+    "title": "O Herdeiro",
+    "series": "Jojos bizarre adventure",
+    "tmdbTitle": "JoJo's Bizarre Adventure",
+    "season": 1,
+    "episode": 7,
+    "year": 0,
+    "tmdbType": "tv",
+    "genres": [
+      "Animação",
+      "Action & Adventure",
+      "Sci-Fi & Fantasy"
+    ],
+    "bloggerParts": [
+      {
+        "part": 1,
+        "url": "https://www.blogger.com/video.g?token=AD6v5dym2905F9bpOUiAoZF2LvFjBRtCAswzJqT30sbhqPKOTb6C377b6az1atdYHOxPQNti6dB02KPNwv7s5m95L0cWEdve4NLCuRmB9S0BGY1QOZkIWQbFRx6EjiRuvNHEdG0rsSX0"
+      }
+    ],
+    "primarySourceKind": "blogger",
+    "tmdbId": 45790,
+    "posterUrl": "https://image.tmdb.org/t/p/w500/2Sc0veFPh9CcHMtNqMyiQqIW9ZF.jpg",
+    "backdropUrl": "https://image.tmdb.org/t/p/w1280/l2gc2dPRUPe3bAfYCRTjc6uAMmB.jpg",
+    "overview": "A saga que se inicia na Inglaterra do século XIX, contando a rivalidade entre Jonathan Joestar, um jovem aristocrata, e Dio Brando, um garoto plebeu que foi acolhido pelo pai de Jonathan quando tornou-se órfão. Insatisfeito com sua posição social, a ambição insaciável e o desejo de dominação de Dio o levam a estudar os poderes sobrenaturais de uma antiga máscara asteca de pedra presente na mansão dos Joestar - um artefato que mudará para sempre o destino de Dio e das futuras gerações dos Joestar.",
+    "voteAverage": 8.5,
+    "releaseYear": "2012"
+  },
+  {
+    "id": "ep-jojos-bizarre-adventure-s01-e008",
+    "type": "series",
+    "title": "Rixa de Sangue - JoJo & Dio",
+    "series": "Jojos bizarre adventure",
+    "tmdbTitle": "JoJo's Bizarre Adventure",
+    "season": 1,
+    "episode": 8,
+    "year": 0,
+    "tmdbType": "tv",
+    "genres": [
+      "Animação",
+      "Action & Adventure",
+      "Sci-Fi & Fantasy"
+    ],
+    "bloggerParts": [
+      {
+        "part": 1,
+        "url": "https://www.blogger.com/video.g?token=AD6v5dxcEu9d6O36hPG8KXV6gnuXXQ4xITZuMJaoqKnG9izC5y75CZ6qh_N7iX5J_JxZN6NJ6iww6l4dHxofxydelKBFxUdYlwCo2CGM_IsBhvf6dELCycfZI4ZUXQYMtWi9fTLklemd"
+      }
+    ],
+    "primarySourceKind": "blogger",
+    "tmdbId": 45790,
+    "posterUrl": "https://image.tmdb.org/t/p/w500/2Sc0veFPh9CcHMtNqMyiQqIW9ZF.jpg",
+    "backdropUrl": "https://image.tmdb.org/t/p/w1280/l2gc2dPRUPe3bAfYCRTjc6uAMmB.jpg",
+    "overview": "A saga que se inicia na Inglaterra do século XIX, contando a rivalidade entre Jonathan Joestar, um jovem aristocrata, e Dio Brando, um garoto plebeu que foi acolhido pelo pai de Jonathan quando tornou-se órfão. Insatisfeito com sua posição social, a ambição insaciável e o desejo de dominação de Dio o levam a estudar os poderes sobrenaturais de uma antiga máscara asteca de pedra presente na mansão dos Joestar - um artefato que mudará para sempre o destino de Dio e das futuras gerações dos Joestar.",
+    "voteAverage": 8.5,
+    "releaseYear": "2012"
+  },
+  {
+    "id": "ep-jojos-bizarre-adventure-s01-e009",
+    "type": "series",
+    "title": "O Último Hamon",
+    "series": "Jojos bizarre adventure",
+    "tmdbTitle": "JoJo's Bizarre Adventure",
+    "season": 1,
+    "episode": 9,
+    "year": 0,
+    "tmdbType": "tv",
+    "genres": [
+      "Animação",
+      "Action & Adventure",
+      "Sci-Fi & Fantasy"
+    ],
+    "bloggerParts": [
+      {
+        "part": 1,
+        "url": "https://www.blogger.com/video.g?token=AD6v5dxdrI24EMx71tvKvtYoAYsMVNsxzvoGck9qI7jMTeu2PSR83fUix_rnt_VioUyjumxUUbw6VvPfWBiTnLKpHAEXIWb7TlpSp56-WhhqDol7etQvyktxw7RtyWG79ONiBHnoez9G"
+      }
+    ],
+    "primarySourceKind": "blogger",
+    "tmdbId": 45790,
+    "posterUrl": "https://image.tmdb.org/t/p/w500/2Sc0veFPh9CcHMtNqMyiQqIW9ZF.jpg",
+    "backdropUrl": "https://image.tmdb.org/t/p/w1280/l2gc2dPRUPe3bAfYCRTjc6uAMmB.jpg",
+    "overview": "A saga que se inicia na Inglaterra do século XIX, contando a rivalidade entre Jonathan Joestar, um jovem aristocrata, e Dio Brando, um garoto plebeu que foi acolhido pelo pai de Jonathan quando tornou-se órfão. Insatisfeito com sua posição social, a ambição insaciável e o desejo de dominação de Dio o levam a estudar os poderes sobrenaturais de uma antiga máscara asteca de pedra presente na mansão dos Joestar - um artefato que mudará para sempre o destino de Dio e das futuras gerações dos Joestar.",
+    "voteAverage": 8.5,
+    "releaseYear": "2012"
+  },
+  {
+    "id": "ep-jojos-bizarre-adventure-s01-e010",
+    "type": "series",
+    "title": "JoJo em Nova Iorque",
+    "series": "Jojos bizarre adventure",
+    "tmdbTitle": "JoJo's Bizarre Adventure",
+    "season": 1,
+    "episode": 10,
+    "year": 0,
+    "tmdbType": "tv",
+    "genres": [
+      "Animação",
+      "Action & Adventure",
+      "Sci-Fi & Fantasy"
+    ],
+    "bloggerParts": [
+      {
+        "part": 1,
+        "url": "https://www.blogger.com/video.g?token=AD6v5dyyrdNTHO1fMyIjNtabLPxMc5M0TkS0W4gkNTTgO2s0AUbsyA5TzKHC5ptsOGzXwF1Z5V1atk5QL5Rn0aVj_Z9ugPT3gmqP44DnFPn3cr5K1ZartgndsEi4UZoKthvEDKOmoIe2"
+      }
+    ],
+    "primarySourceKind": "blogger",
+    "tmdbId": 45790,
+    "posterUrl": "https://image.tmdb.org/t/p/w500/2Sc0veFPh9CcHMtNqMyiQqIW9ZF.jpg",
+    "backdropUrl": "https://image.tmdb.org/t/p/w1280/l2gc2dPRUPe3bAfYCRTjc6uAMmB.jpg",
+    "overview": "A saga que se inicia na Inglaterra do século XIX, contando a rivalidade entre Jonathan Joestar, um jovem aristocrata, e Dio Brando, um garoto plebeu que foi acolhido pelo pai de Jonathan quando tornou-se órfão. Insatisfeito com sua posição social, a ambição insaciável e o desejo de dominação de Dio o levam a estudar os poderes sobrenaturais de uma antiga máscara asteca de pedra presente na mansão dos Joestar - um artefato que mudará para sempre o destino de Dio e das futuras gerações dos Joestar.",
+    "voteAverage": 8.5,
+    "releaseYear": "2012"
+  },
+  {
+    "id": "ep-jojos-bizarre-adventure-s01-e011",
+    "type": "series",
+    "title": "O Mestre do Jogo",
+    "series": "Jojos bizarre adventure",
+    "tmdbTitle": "JoJo's Bizarre Adventure",
+    "season": 1,
+    "episode": 11,
+    "year": 0,
+    "tmdbType": "tv",
+    "genres": [
+      "Animação",
+      "Action & Adventure",
+      "Sci-Fi & Fantasy"
+    ],
+    "bloggerParts": [
+      {
+        "part": 1,
+        "url": "https://www.blogger.com/video.g?token=AD6v5dwrS2-rVDS6m__LDMVpvr7hkRhW4otmkQXs0_-t29S-589xVAdNw22KrbpBnAK8aekiIh4H2A0y7OO5wk3hcKFnXpaOVad40-LJKmS8Li4Mqcm3q4EorFb0qj2v76VT19Rkkzw"
+      }
+    ],
+    "primarySourceKind": "blogger",
+    "tmdbId": 45790,
+    "posterUrl": "https://image.tmdb.org/t/p/w500/2Sc0veFPh9CcHMtNqMyiQqIW9ZF.jpg",
+    "backdropUrl": "https://image.tmdb.org/t/p/w1280/l2gc2dPRUPe3bAfYCRTjc6uAMmB.jpg",
+    "overview": "A saga que se inicia na Inglaterra do século XIX, contando a rivalidade entre Jonathan Joestar, um jovem aristocrata, e Dio Brando, um garoto plebeu que foi acolhido pelo pai de Jonathan quando tornou-se órfão. Insatisfeito com sua posição social, a ambição insaciável e o desejo de dominação de Dio o levam a estudar os poderes sobrenaturais de uma antiga máscara asteca de pedra presente na mansão dos Joestar - um artefato que mudará para sempre o destino de Dio e das futuras gerações dos Joestar.",
+    "voteAverage": 8.5,
+    "releaseYear": "2012"
+  },
+  {
+    "id": "ep-jojos-bizarre-adventure-s01-e012",
+    "type": "series",
+    "title": "O Homem do Pilar",
+    "series": "Jojos bizarre adventure",
+    "tmdbTitle": "JoJo's Bizarre Adventure",
+    "season": 1,
+    "episode": 12,
+    "year": 0,
+    "tmdbType": "tv",
+    "genres": [
+      "Animação",
+      "Action & Adventure",
+      "Sci-Fi & Fantasy"
+    ],
+    "bloggerParts": [
+      {
+        "part": 1,
+        "url": "https://www.blogger.com/video.g?token=AD6v5dyGakfBzTHcsS0ACt9K4ZRSq_Z60zjT2pMPffnZ_ZXOGfLrQ8HUCGF7-rWrFSUtAfHApMdWrZMkh7qS7lgOPxdUe06gZN8EBVC4a0cK_VXaTURaqZy4jUCfxut0MfRXvhSaJuCO"
+      }
+    ],
+    "primarySourceKind": "blogger",
+    "tmdbId": 45790,
+    "posterUrl": "https://image.tmdb.org/t/p/w500/2Sc0veFPh9CcHMtNqMyiQqIW9ZF.jpg",
+    "backdropUrl": "https://image.tmdb.org/t/p/w1280/l2gc2dPRUPe3bAfYCRTjc6uAMmB.jpg",
+    "overview": "A saga que se inicia na Inglaterra do século XIX, contando a rivalidade entre Jonathan Joestar, um jovem aristocrata, e Dio Brando, um garoto plebeu que foi acolhido pelo pai de Jonathan quando tornou-se órfão. Insatisfeito com sua posição social, a ambição insaciável e o desejo de dominação de Dio o levam a estudar os poderes sobrenaturais de uma antiga máscara asteca de pedra presente na mansão dos Joestar - um artefato que mudará para sempre o destino de Dio e das futuras gerações dos Joestar.",
+    "voteAverage": 8.5,
+    "releaseYear": "2012"
+  },
+  {
+    "id": "ep-jojos-bizarre-adventure-s01-e013",
+    "type": "series",
+    "title": "JoJo contra a Forma de Vida Suprema",
+    "series": "Jojos bizarre adventure",
+    "tmdbTitle": "JoJo's Bizarre Adventure",
+    "season": 1,
+    "episode": 13,
+    "year": 0,
+    "tmdbType": "tv",
+    "genres": [
+      "Animação",
+      "Action & Adventure",
+      "Sci-Fi & Fantasy"
+    ],
+    "bloggerParts": [
+      {
+        "part": 1,
+        "url": "https://www.blogger.com/video.g?token=AD6v5dwkHwJ_UnSnOKN8tRBXiiSUwNkCat9CwzI1rCEWF1aZ2JWNIVEigBOk9fXs8ljqRVtPTH_9EixBEj88Q3NgoU4wgq9u9GvsbYRVyiURAJfoiK28Bb7zkjmbZRD3EwzfmIWLL4A"
+      }
+    ],
+    "primarySourceKind": "blogger",
+    "tmdbId": 45790,
+    "posterUrl": "https://image.tmdb.org/t/p/w500/2Sc0veFPh9CcHMtNqMyiQqIW9ZF.jpg",
+    "backdropUrl": "https://image.tmdb.org/t/p/w1280/l2gc2dPRUPe3bAfYCRTjc6uAMmB.jpg",
+    "overview": "A saga que se inicia na Inglaterra do século XIX, contando a rivalidade entre Jonathan Joestar, um jovem aristocrata, e Dio Brando, um garoto plebeu que foi acolhido pelo pai de Jonathan quando tornou-se órfão. Insatisfeito com sua posição social, a ambição insaciável e o desejo de dominação de Dio o levam a estudar os poderes sobrenaturais de uma antiga máscara asteca de pedra presente na mansão dos Joestar - um artefato que mudará para sempre o destino de Dio e das futuras gerações dos Joestar.",
+    "voteAverage": 8.5,
+    "releaseYear": "2012"
+  },
+  {
+    "id": "ep-jojos-bizarre-adventure-s01-e014",
+    "type": "series",
+    "title": "Guerreiros Supremos Primordiais",
+    "series": "Jojos bizarre adventure",
+    "tmdbTitle": "JoJo's Bizarre Adventure",
+    "season": 1,
+    "episode": 14,
+    "year": 0,
+    "tmdbType": "tv",
+    "genres": [
+      "Animação",
+      "Action & Adventure",
+      "Sci-Fi & Fantasy"
+    ],
+    "bloggerParts": [
+      {
+        "part": 1,
+        "url": "https://www.blogger.com/video.g?token=AD6v5dwCAAl6BFixqQsWiWv4_prgwKyJr-LCW3Iswl5Xmvjpg28ofa2jv50aly_3Mos3Rqh0d2PzK-tGb-MkBiKXoZvvhEVRS3clb2uYpb_470M-tpgOm5VtaXheLT1z3t0eDCqMPu_d"
+      }
+    ],
+    "primarySourceKind": "blogger",
+    "tmdbId": 45790,
+    "posterUrl": "https://image.tmdb.org/t/p/w500/2Sc0veFPh9CcHMtNqMyiQqIW9ZF.jpg",
+    "backdropUrl": "https://image.tmdb.org/t/p/w1280/l2gc2dPRUPe3bAfYCRTjc6uAMmB.jpg",
+    "overview": "A saga que se inicia na Inglaterra do século XIX, contando a rivalidade entre Jonathan Joestar, um jovem aristocrata, e Dio Brando, um garoto plebeu que foi acolhido pelo pai de Jonathan quando tornou-se órfão. Insatisfeito com sua posição social, a ambição insaciável e o desejo de dominação de Dio o levam a estudar os poderes sobrenaturais de uma antiga máscara asteca de pedra presente na mansão dos Joestar - um artefato que mudará para sempre o destino de Dio e das futuras gerações dos Joestar.",
+    "voteAverage": 8.5,
+    "releaseYear": "2012"
+  },
+  {
+    "id": "ep-jojos-bizarre-adventure-s01-e015",
+    "type": "series",
+    "title": "Os Atributos de um Herói",
+    "series": "Jojos bizarre adventure",
+    "tmdbTitle": "JoJo's Bizarre Adventure",
+    "season": 1,
+    "episode": 15,
+    "year": 0,
+    "tmdbType": "tv",
+    "genres": [
+      "Animação",
+      "Action & Adventure",
+      "Sci-Fi & Fantasy"
+    ],
+    "bloggerParts": [
+      {
+        "part": 1,
+        "url": "https://www.blogger.com/video.g?token=AD6v5dyEHEGuCpiHDy-1P3M9_ImtOxD0FQjjZ2hV-7ZE5981Bd4jplj-tZmIzZOSPuQo_2xsZ3AgyVqCSc-_xdj6u0Uc9GaviARoZ25Ge3TWyCrH7nqUe2J8X6hn7A-hTLhmGltgYUnN"
+      }
+    ],
+    "primarySourceKind": "blogger",
+    "tmdbId": 45790,
+    "posterUrl": "https://image.tmdb.org/t/p/w500/2Sc0veFPh9CcHMtNqMyiQqIW9ZF.jpg",
+    "backdropUrl": "https://image.tmdb.org/t/p/w1280/l2gc2dPRUPe3bAfYCRTjc6uAMmB.jpg",
+    "overview": "A saga que se inicia na Inglaterra do século XIX, contando a rivalidade entre Jonathan Joestar, um jovem aristocrata, e Dio Brando, um garoto plebeu que foi acolhido pelo pai de Jonathan quando tornou-se órfão. Insatisfeito com sua posição social, a ambição insaciável e o desejo de dominação de Dio o levam a estudar os poderes sobrenaturais de uma antiga máscara asteca de pedra presente na mansão dos Joestar - um artefato que mudará para sempre o destino de Dio e das futuras gerações dos Joestar.",
+    "voteAverage": 8.5,
+    "releaseYear": "2012"
+  },
+  {
+    "id": "ep-jojos-bizarre-adventure-s01-e016",
+    "type": "series",
+    "title": "Lisa Lisa, Instrutora de Hamon",
+    "series": "Jojos bizarre adventure",
+    "tmdbTitle": "JoJo's Bizarre Adventure",
+    "season": 1,
+    "episode": 16,
+    "year": 0,
+    "tmdbType": "tv",
+    "genres": [
+      "Animação",
+      "Action & Adventure",
+      "Sci-Fi & Fantasy"
+    ],
+    "bloggerParts": [
+      {
+        "part": 1,
+        "url": "https://www.blogger.com/video.g?token=AD6v5dyemQi_A78uE20rzHkqGDHYCFQGuy_oBcYAuG9JmcVMshyseytEgEwj1QDLb_HfR8JBmAbDFIXxtOWC4e7omb3gaNPKNR5lbCCAI-osqLdQeoBrN3rI0_RGMKNI9H_jmtvIbM5F"
+      }
+    ],
+    "primarySourceKind": "blogger",
+    "tmdbId": 45790,
+    "posterUrl": "https://image.tmdb.org/t/p/w500/2Sc0veFPh9CcHMtNqMyiQqIW9ZF.jpg",
+    "backdropUrl": "https://image.tmdb.org/t/p/w1280/l2gc2dPRUPe3bAfYCRTjc6uAMmB.jpg",
+    "overview": "A saga que se inicia na Inglaterra do século XIX, contando a rivalidade entre Jonathan Joestar, um jovem aristocrata, e Dio Brando, um garoto plebeu que foi acolhido pelo pai de Jonathan quando tornou-se órfão. Insatisfeito com sua posição social, a ambição insaciável e o desejo de dominação de Dio o levam a estudar os poderes sobrenaturais de uma antiga máscara asteca de pedra presente na mansão dos Joestar - um artefato que mudará para sempre o destino de Dio e das futuras gerações dos Joestar.",
+    "voteAverage": 8.5,
+    "releaseYear": "2012"
+  },
+  {
+    "id": "ep-jojos-bizarre-adventure-s01-e017",
+    "type": "series",
+    "title": "Bole um Plano Intrincado!",
+    "series": "Jojos bizarre adventure",
+    "tmdbTitle": "JoJo's Bizarre Adventure",
+    "season": 1,
+    "episode": 17,
+    "year": 0,
+    "tmdbType": "tv",
+    "genres": [
+      "Animação",
+      "Action & Adventure",
+      "Sci-Fi & Fantasy"
+    ],
+    "bloggerParts": [
+      {
+        "part": 1,
+        "url": "https://www.blogger.com/video.g?token=AD6v5dz1NySt0y1gVUtP_ByooeB793cT8_hNhDFPVBW1URtNFhW0JTFiRoxvKQXA32EkXpOKbj2dlQhf0TH_wQK2IJIHKlGrcpmm3g9_J24EmQCHjmEbPrtQb3qeGRfdKrRoQKDXTezQ"
+      }
+    ],
+    "primarySourceKind": "blogger",
+    "tmdbId": 45790,
+    "posterUrl": "https://image.tmdb.org/t/p/w500/2Sc0veFPh9CcHMtNqMyiQqIW9ZF.jpg",
+    "backdropUrl": "https://image.tmdb.org/t/p/w1280/l2gc2dPRUPe3bAfYCRTjc6uAMmB.jpg",
+    "overview": "A saga que se inicia na Inglaterra do século XIX, contando a rivalidade entre Jonathan Joestar, um jovem aristocrata, e Dio Brando, um garoto plebeu que foi acolhido pelo pai de Jonathan quando tornou-se órfão. Insatisfeito com sua posição social, a ambição insaciável e o desejo de dominação de Dio o levam a estudar os poderes sobrenaturais de uma antiga máscara asteca de pedra presente na mansão dos Joestar - um artefato que mudará para sempre o destino de Dio e das futuras gerações dos Joestar.",
+    "voteAverage": 8.5,
+    "releaseYear": "2012"
+  },
+  {
+    "id": "ep-jojos-bizarre-adventure-s01-e018",
+    "type": "series",
+    "title": "A Vingança de Von Stroheim",
+    "series": "Jojos bizarre adventure",
+    "tmdbTitle": "JoJo's Bizarre Adventure",
+    "season": 1,
+    "episode": 18,
+    "year": 0,
+    "tmdbType": "tv",
+    "genres": [
+      "Animação",
+      "Action & Adventure",
+      "Sci-Fi & Fantasy"
+    ],
+    "bloggerParts": [
+      {
+        "part": 1,
+        "url": "https://www.blogger.com/video.g?token=AD6v5dzWdSX8wxwGqRJ_sxIic1h4UnbwvYqJzQvYpIH2vpVakCp2l_Zb5lqtoV8-KKrf4Qhhza25sTw-hD_SBvU12yv7dVu3cxvnq4u7S905KP_bJ4d6piN-uOYKcVRKejK9IfX4fk4"
+      }
+    ],
+    "primarySourceKind": "blogger",
+    "tmdbId": 45790,
+    "posterUrl": "https://image.tmdb.org/t/p/w500/2Sc0veFPh9CcHMtNqMyiQqIW9ZF.jpg",
+    "backdropUrl": "https://image.tmdb.org/t/p/w1280/l2gc2dPRUPe3bAfYCRTjc6uAMmB.jpg",
+    "overview": "A saga que se inicia na Inglaterra do século XIX, contando a rivalidade entre Jonathan Joestar, um jovem aristocrata, e Dio Brando, um garoto plebeu que foi acolhido pelo pai de Jonathan quando tornou-se órfão. Insatisfeito com sua posição social, a ambição insaciável e o desejo de dominação de Dio o levam a estudar os poderes sobrenaturais de uma antiga máscara asteca de pedra presente na mansão dos Joestar - um artefato que mudará para sempre o destino de Dio e das futuras gerações dos Joestar.",
+    "voteAverage": 8.5,
+    "releaseYear": "2012"
+  },
+  {
+    "id": "ep-jojos-bizarre-adventure-s01-e019",
+    "type": "series",
+    "title": "Corrida para o Penhasco Mortal",
+    "series": "Jojos bizarre adventure",
+    "tmdbTitle": "JoJo's Bizarre Adventure",
+    "season": 1,
+    "episode": 19,
+    "year": 0,
+    "tmdbType": "tv",
+    "genres": [
+      "Animação",
+      "Action & Adventure",
+      "Sci-Fi & Fantasy"
+    ],
+    "bloggerParts": [
+      {
+        "part": 1,
+        "url": "https://www.blogger.com/video.g?token=AD6v5dx6CNV_Ep7EVe0nJFbSqckRTyzFDG0m-BDpiCH3l3IaHc3cCK0sJplD1zr5Hv38tGI4jkwF4NswAue-LQBa-bheVkmdmBY1C8Y3x_OidLPCoe7dT3BMsqKA-Rgf6ftXIBbJPhgy"
+      }
+    ],
+    "primarySourceKind": "blogger",
+    "tmdbId": 45790,
+    "posterUrl": "https://image.tmdb.org/t/p/w500/2Sc0veFPh9CcHMtNqMyiQqIW9ZF.jpg",
+    "backdropUrl": "https://image.tmdb.org/t/p/w1280/l2gc2dPRUPe3bAfYCRTjc6uAMmB.jpg",
+    "overview": "A saga que se inicia na Inglaterra do século XIX, contando a rivalidade entre Jonathan Joestar, um jovem aristocrata, e Dio Brando, um garoto plebeu que foi acolhido pelo pai de Jonathan quando tornou-se órfão. Insatisfeito com sua posição social, a ambição insaciável e o desejo de dominação de Dio o levam a estudar os poderes sobrenaturais de uma antiga máscara asteca de pedra presente na mansão dos Joestar - um artefato que mudará para sempre o destino de Dio e das futuras gerações dos Joestar.",
+    "voteAverage": 8.5,
+    "releaseYear": "2012"
+  },
+  {
+    "id": "ep-jojos-bizarre-adventure-s01-e020",
+    "type": "series",
+    "title": "Jovem Caesar",
+    "series": "Jojos bizarre adventure",
+    "tmdbTitle": "JoJo's Bizarre Adventure",
+    "season": 1,
+    "episode": 20,
+    "year": 0,
+    "tmdbType": "tv",
+    "genres": [
+      "Animação",
+      "Action & Adventure",
+      "Sci-Fi & Fantasy"
+    ],
+    "bloggerParts": [
+      {
+        "part": 1,
+        "url": "https://www.blogger.com/video.g?token=AD6v5dyF87TSJr5ISQDqovoU37IV2MN_lReukEdF_GL7Dj6K7xECKLuhFkJFqF7ZT2IcWbhPbm07SSkO7K8qLuzxxBfAZgPZMs5GcbLvvhNmqw2qWIRlhFPXVIOgH1qQloRNRCTnXGw"
+      }
+    ],
+    "primarySourceKind": "blogger",
+    "tmdbId": 45790,
+    "posterUrl": "https://image.tmdb.org/t/p/w500/2Sc0veFPh9CcHMtNqMyiQqIW9ZF.jpg",
+    "backdropUrl": "https://image.tmdb.org/t/p/w1280/l2gc2dPRUPe3bAfYCRTjc6uAMmB.jpg",
+    "overview": "A saga que se inicia na Inglaterra do século XIX, contando a rivalidade entre Jonathan Joestar, um jovem aristocrata, e Dio Brando, um garoto plebeu que foi acolhido pelo pai de Jonathan quando tornou-se órfão. Insatisfeito com sua posição social, a ambição insaciável e o desejo de dominação de Dio o levam a estudar os poderes sobrenaturais de uma antiga máscara asteca de pedra presente na mansão dos Joestar - um artefato que mudará para sempre o destino de Dio e das futuras gerações dos Joestar.",
+    "voteAverage": 8.5,
+    "releaseYear": "2012"
+  },
+  {
+    "id": "ep-jojos-bizarre-adventure-s01-e021",
+    "type": "series",
+    "title": "A Tática de Cem Contra Dois",
+    "series": "Jojos bizarre adventure",
+    "tmdbTitle": "JoJo's Bizarre Adventure",
+    "season": 1,
+    "episode": 21,
+    "year": 0,
+    "tmdbType": "tv",
+    "genres": [
+      "Animação",
+      "Action & Adventure",
+      "Sci-Fi & Fantasy"
+    ],
+    "bloggerParts": [
+      {
+        "part": 1,
+        "url": "https://www.blogger.com/video.g?token=AD6v5dyRzQhJHEh-tenKic9PYLbX5dTUL7YshjldDmwY2p1MUaYZUgYBGrIhIeITBj0wOhx19ouRuTCw8enm0_mJg5QcKEUG7zCwi7wuvfjgzExoucI0X1KEyMjDj8v_Y491e5cyC1k"
+      }
+    ],
+    "primarySourceKind": "blogger",
+    "tmdbId": 45790,
+    "posterUrl": "https://image.tmdb.org/t/p/w500/2Sc0veFPh9CcHMtNqMyiQqIW9ZF.jpg",
+    "backdropUrl": "https://image.tmdb.org/t/p/w1280/l2gc2dPRUPe3bAfYCRTjc6uAMmB.jpg",
+    "overview": "A saga que se inicia na Inglaterra do século XIX, contando a rivalidade entre Jonathan Joestar, um jovem aristocrata, e Dio Brando, um garoto plebeu que foi acolhido pelo pai de Jonathan quando tornou-se órfão. Insatisfeito com sua posição social, a ambição insaciável e o desejo de dominação de Dio o levam a estudar os poderes sobrenaturais de uma antiga máscara asteca de pedra presente na mansão dos Joestar - um artefato que mudará para sempre o destino de Dio e das futuras gerações dos Joestar.",
+    "voteAverage": 8.5,
+    "releaseYear": "2012"
+  },
+  {
+    "id": "ep-jojos-bizarre-adventure-s01-e022",
+    "type": "series",
+    "title": "Um Genuíno Guerreiro",
+    "series": "Jojos bizarre adventure",
+    "tmdbTitle": "JoJo's Bizarre Adventure",
+    "season": 1,
+    "episode": 22,
+    "year": 0,
+    "tmdbType": "tv",
+    "genres": [
+      "Animação",
+      "Action & Adventure",
+      "Sci-Fi & Fantasy"
+    ],
+    "bloggerParts": [
+      {
+        "part": 1,
+        "url": "https://www.blogger.com/video.g?token=AD6v5dwgS8RPJ3zcB9A4LHz15xuWo99Cgf-2WdqCb0Ez5liN3kwTyOwIDu5qlgOelwGTiEtkw9NftEzzTqn53H9W26NxBytG1lZreIj28_ucNeDcrHIf0Tz235owlS0gBQAwwSVtOtaM"
+      }
+    ],
+    "primarySourceKind": "blogger",
+    "tmdbId": 45790,
+    "posterUrl": "https://image.tmdb.org/t/p/w500/2Sc0veFPh9CcHMtNqMyiQqIW9ZF.jpg",
+    "backdropUrl": "https://image.tmdb.org/t/p/w1280/l2gc2dPRUPe3bAfYCRTjc6uAMmB.jpg",
+    "overview": "A saga que se inicia na Inglaterra do século XIX, contando a rivalidade entre Jonathan Joestar, um jovem aristocrata, e Dio Brando, um garoto plebeu que foi acolhido pelo pai de Jonathan quando tornou-se órfão. Insatisfeito com sua posição social, a ambição insaciável e o desejo de dominação de Dio o levam a estudar os poderes sobrenaturais de uma antiga máscara asteca de pedra presente na mansão dos Joestar - um artefato que mudará para sempre o destino de Dio e das futuras gerações dos Joestar.",
+    "voteAverage": 8.5,
+    "releaseYear": "2012"
+  },
+  {
+    "id": "ep-jojos-bizarre-adventure-s01-e023",
+    "type": "series",
+    "title": "O Guerreiro do Vento",
+    "series": "Jojos bizarre adventure",
+    "tmdbTitle": "JoJo's Bizarre Adventure",
+    "season": 1,
+    "episode": 23,
+    "year": 0,
+    "tmdbType": "tv",
+    "genres": [
+      "Animação",
+      "Action & Adventure",
+      "Sci-Fi & Fantasy"
+    ],
+    "bloggerParts": [
+      {
+        "part": 1,
+        "url": "https://www.blogger.com/video.g?token=AD6v5dyiJApsWUUdEgFnsh-5zOfutS2_7kARM8qb7hJFP4cyv7Q7kWWRoIydwGXcbUg1OYkbzQlf8gk_Or-N1PxYYaC_xmA3Vl0vPPPGteMMzN9gJ84TE8iywhGSLne4_raFui7TWRU"
+      }
+    ],
+    "primarySourceKind": "blogger",
+    "tmdbId": 45790,
+    "posterUrl": "https://image.tmdb.org/t/p/w500/2Sc0veFPh9CcHMtNqMyiQqIW9ZF.jpg",
+    "backdropUrl": "https://image.tmdb.org/t/p/w1280/l2gc2dPRUPe3bAfYCRTjc6uAMmB.jpg",
+    "overview": "A saga que se inicia na Inglaterra do século XIX, contando a rivalidade entre Jonathan Joestar, um jovem aristocrata, e Dio Brando, um garoto plebeu que foi acolhido pelo pai de Jonathan quando tornou-se órfão. Insatisfeito com sua posição social, a ambição insaciável e o desejo de dominação de Dio o levam a estudar os poderes sobrenaturais de uma antiga máscara asteca de pedra presente na mansão dos Joestar - um artefato que mudará para sempre o destino de Dio e das futuras gerações dos Joestar.",
+    "voteAverage": 8.5,
+    "releaseYear": "2012"
+  },
+  {
+    "id": "ep-jojos-bizarre-adventure-s01-e024",
+    "type": "series",
+    "title": "Os Laços que Prendem JoJo",
+    "series": "Jojos bizarre adventure",
+    "tmdbTitle": "JoJo's Bizarre Adventure",
+    "season": 1,
+    "episode": 24,
+    "year": 0,
+    "tmdbType": "tv",
+    "genres": [
+      "Animação",
+      "Action & Adventure",
+      "Sci-Fi & Fantasy"
+    ],
+    "bloggerParts": [
+      {
+        "part": 1,
+        "url": "https://www.blogger.com/video.g?token=AD6v5dxbrVvyW7fwLdQMkKZarYKBnZPs6bPmereQgNEOmWCJddoAzx0gymhLStf90KdMIR9EurKbpgbY-ZKdosJpAm-CXWHty3_WovlZYmg8tmdpMy6apt6y5hnyL8wDkPyEkcD5q67C"
+      }
+    ],
+    "primarySourceKind": "blogger",
+    "tmdbId": 45790,
+    "posterUrl": "https://image.tmdb.org/t/p/w500/2Sc0veFPh9CcHMtNqMyiQqIW9ZF.jpg",
+    "backdropUrl": "https://image.tmdb.org/t/p/w1280/l2gc2dPRUPe3bAfYCRTjc6uAMmB.jpg",
+    "overview": "A saga que se inicia na Inglaterra do século XIX, contando a rivalidade entre Jonathan Joestar, um jovem aristocrata, e Dio Brando, um garoto plebeu que foi acolhido pelo pai de Jonathan quando tornou-se órfão. Insatisfeito com sua posição social, a ambição insaciável e o desejo de dominação de Dio o levam a estudar os poderes sobrenaturais de uma antiga máscara asteca de pedra presente na mansão dos Joestar - um artefato que mudará para sempre o destino de Dio e das futuras gerações dos Joestar.",
+    "voteAverage": 8.5,
+    "releaseYear": "2012"
   }
 ]
