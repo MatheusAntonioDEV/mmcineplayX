@@ -227861,5 +227861,85 @@
       "Aventura",
       "Ficção científica"
     ]
+  },
+  {
+    "id": "mov-tmdb-1771",
+    "type": "movie",
+    "title": "Capitao america o primeiro vingador",
+    "series": "",
+    "season": 0,
+    "episode": 0,
+    "year": 2011,
+    "tmdbType": "movie",
+    "embedParts": [
+      {
+        "part": 1,
+        "url": "https://www.tokyvideo.com/br/embed/693804",
+        "protected": true
+      }
+    ],
+    "embedUrl": "https://www.tokyvideo.com/br/embed/693804",
+    "alternativeSources": [
+      {
+        "option": 2,
+        "kind": "embed",
+        "part": 1,
+        "url": "https://www.tokyvideo.com/br/embed/808422",
+        "protected": true
+      }
+    ],
+    "primarySourceKind": "embed",
+    "tmdbId": 1771,
+    "tmdbTitle": "Capitão América: O Primeiro Vingador",
+    "overview": "Durante a Segunda Guerra Mundial, Steve Rogers é um homem doente, do Brooklyn, que se transforma no super soldado Capitão América para ajudar nos esforços de guerra. Rogers deve parar o Caveira Vermelha, o implacável chefe de armas de Adolf Hitler e líder de uma organização que pretende usar um misterioso mecanismo de incalculáveis poderes para dominar o mundo.",
+    "voteAverage": 7.013,
+    "posterUrl": "https://image.tmdb.org/t/p/w500/19wxfSXHhuJBRbbfUweCsfXFhpv.jpg",
+    "backdropUrl": "https://image.tmdb.org/t/p/w1280/yFuKvT4Vm3sKHdFY4eG6I4ldAnn.jpg",
+    "releaseYear": "2011",
+    "genres": [
+      "Ação",
+      "Aventura",
+      "Ficção científica"
+    ]
+  },
+  {
+    "id": "mov-tmdb-100402",
+    "type": "movie",
+    "title": "capitao america soldado invernal",
+    "series": "",
+    "season": 0,
+    "episode": 0,
+    "year": 2014,
+    "tmdbType": "movie",
+    "embedParts": [
+      {
+        "part": 1,
+        "url": "https://www.tokyvideo.com/br/embed/862146",
+        "protected": true
+      }
+    ],
+    "embedUrl": "https://www.tokyvideo.com/br/embed/862146",
+    "alternativeSources": [
+      {
+        "option": 2,
+        "kind": "embed",
+        "part": 1,
+        "url": "https://www.tokyvideo.com/br/embed/862150",
+        "protected": true
+      }
+    ],
+    "primarySourceKind": "embed",
+    "tmdbId": 100402,
+    "tmdbTitle": "Capitão América: O Soldado Invernal",
+    "overview": "Após os eventos catastróficos em Nova York com Os Vingadores, Steve Rogers segue tentando se ajustar ao mundo moderno. Porém, quando um colega da agência S.H.I.E.L.D. é atacado, Steve se vê preso em uma rede de intrigas que ameaça colocar o mundo em risco. Em parceria com a Viúva Negra e Falcão, seu novo aliado, o Capitão América tem que enfrentar um misterioso e inesperado inimigo, o Soldado Invernal.",
+    "voteAverage": 7.649,
+    "posterUrl": "https://image.tmdb.org/t/p/w500/9sTDXtIIfHza1rAbmHU2djyzEXA.jpg",
+    "backdropUrl": "https://image.tmdb.org/t/p/w1280/5YAssBZnyFJ8uAUf6iWNH1o0MjO.jpg",
+    "releaseYear": "2014",
+    "genres": [
+      "Ação",
+      "Aventura",
+      "Ficção científica"
+    ]
   }
 ]
