@@ -236018,11 +236018,10 @@
     "mediaParts": [
       {
         "part": 1,
-        "url": "https://vaiquecol.com/cdn/hls/e4dec03e04e47b017210e8388ed259a2/master.txt",
-        "format": "hls"
+        "url": "http://painel.iptvmove.com:25461/movie/danga07/1963/3431.mp4"
       }
     ],
-    "mediaUrl": "https://vaiquecol.com/cdn/hls/e4dec03e04e47b017210e8388ed259a2/master.txt",
+    "mediaUrl": "http://painel.iptvmove.com:25461/movie/danga07/1963/3431.mp4",
     "primarySourceKind": "media",
     "tmdbId": 69050,
     "posterUrl": "https://image.tmdb.org/t/p/w500/d8mmn9thQ5dBk2qbv6BCqGUXWK3.jpg",
@@ -236031,5 +236030,335 @@
     "voteAverage": 8.387,
     "releaseYear": "2017",
     "bloggerParts": []
+  },
+  {
+    "id": "ep-riverdale-s01-e003",
+    "type": "series",
+    "title": "Capítulo três: O livro secreto",
+    "series": "Riverdale",
+    "tmdbTitle": "Riverdale",
+    "season": 1,
+    "episode": 3,
+    "year": 0,
+    "tmdbType": "tv",
+    "genres": [
+      "Crime",
+      "Drama",
+      "Mistério"
+    ],
+    "mediaParts": [
+      {
+        "part": 1,
+        "url": "http://painel.iptvmove.com:25461/movie/danga07/1963/3433.mp4"
+      }
+    ],
+    "mediaUrl": "http://painel.iptvmove.com:25461/movie/danga07/1963/3433.mp4",
+    "primarySourceKind": "media",
+    "tmdbId": 69050,
+    "posterUrl": "https://image.tmdb.org/t/p/w500/d8mmn9thQ5dBk2qbv6BCqGUXWK3.jpg",
+    "backdropUrl": "https://image.tmdb.org/t/p/w1280/kb9XvtEnDhBVVit4eeKygqll4EA.jpg",
+    "overview": "Enquanto tentam lidar com problemas típicos da adolescência como amor, sexo, escola e família, Archie e sua turma se envolvem em um grande mistério.",
+    "voteAverage": 8.387,
+    "releaseYear": "2017"
+  },
+  {
+    "id": "ep-riverdale-s01-e004",
+    "type": "series",
+    "title": "Capítulo quatro: A última sessão",
+    "series": "Riverdale",
+    "tmdbTitle": "Riverdale",
+    "season": 1,
+    "episode": 4,
+    "year": 0,
+    "tmdbType": "tv",
+    "genres": [
+      "Crime",
+      "Drama",
+      "Mistério"
+    ],
+    "mediaParts": [
+      {
+        "part": 1,
+        "url": "http://painel.iptvmove.com:25461/movie/danga07/1963/3430.mp4"
+      }
+    ],
+    "mediaUrl": "http://painel.iptvmove.com:25461/movie/danga07/1963/3430.mp4",
+    "primarySourceKind": "media",
+    "tmdbId": 69050,
+    "posterUrl": "https://image.tmdb.org/t/p/w500/d8mmn9thQ5dBk2qbv6BCqGUXWK3.jpg",
+    "backdropUrl": "https://image.tmdb.org/t/p/w1280/kb9XvtEnDhBVVit4eeKygqll4EA.jpg",
+    "overview": "Enquanto tentam lidar com problemas típicos da adolescência como amor, sexo, escola e família, Archie e sua turma se envolvem em um grande mistério.",
+    "voteAverage": 8.387,
+    "releaseYear": "2017"
+  },
+  {
+    "id": "ep-riverdale-s01-e005",
+    "type": "series",
+    "title": "Capítulo cinco: Coração sombrio",
+    "series": "Riverdale",
+    "tmdbTitle": "Riverdale",
+    "season": 1,
+    "episode": 5,
+    "year": 0,
+    "tmdbType": "tv",
+    "genres": [
+      "Crime",
+      "Drama",
+      "Mistério"
+    ],
+    "mediaParts": [
+      {
+        "part": 1,
+        "url": "http://painel.iptvmove.com:25461/movie/danga07/1963/3425.mp4"
+      }
+    ],
+    "mediaUrl": "http://painel.iptvmove.com:25461/movie/danga07/1963/3425.mp4",
+    "primarySourceKind": "media",
+    "tmdbId": 69050,
+    "posterUrl": "https://image.tmdb.org/t/p/w500/d8mmn9thQ5dBk2qbv6BCqGUXWK3.jpg",
+    "backdropUrl": "https://image.tmdb.org/t/p/w1280/kb9XvtEnDhBVVit4eeKygqll4EA.jpg",
+    "overview": "Enquanto tentam lidar com problemas típicos da adolescência como amor, sexo, escola e família, Archie e sua turma se envolvem em um grande mistério.",
+    "voteAverage": 8.387,
+    "releaseYear": "2017"
+  },
+  {
+    "id": "ep-riverdale-s01-e006",
+    "type": "series",
+    "title": "Capítulo seis: Vamos lá, Gatinhas!",
+    "series": "Riverdale",
+    "tmdbTitle": "Riverdale",
+    "season": 1,
+    "episode": 6,
+    "year": 0,
+    "tmdbType": "tv",
+    "genres": [
+      "Crime",
+      "Drama",
+      "Mistério"
+    ],
+    "mediaParts": [
+      {
+        "part": 1,
+        "url": "http://painel.iptvmove.com:25461/movie/danga07/1963/3429.mp4"
+      }
+    ],
+    "mediaUrl": "http://painel.iptvmove.com:25461/movie/danga07/1963/3429.mp4",
+    "primarySourceKind": "media",
+    "tmdbId": 69050,
+    "posterUrl": "https://image.tmdb.org/t/p/w500/d8mmn9thQ5dBk2qbv6BCqGUXWK3.jpg",
+    "backdropUrl": "https://image.tmdb.org/t/p/w1280/kb9XvtEnDhBVVit4eeKygqll4EA.jpg",
+    "overview": "Enquanto tentam lidar com problemas típicos da adolescência como amor, sexo, escola e família, Archie e sua turma se envolvem em um grande mistério.",
+    "voteAverage": 8.387,
+    "releaseYear": "2017"
+  },
+  {
+    "id": "ep-riverdale-s01-e007",
+    "type": "series",
+    "title": "Capítulo sete: Um lugar solitário",
+    "series": "Riverdale",
+    "tmdbTitle": "Riverdale",
+    "season": 1,
+    "episode": 7,
+    "year": 0,
+    "tmdbType": "tv",
+    "genres": [
+      "Crime",
+      "Drama",
+      "Mistério"
+    ],
+    "mediaParts": [
+      {
+        "part": 1,
+        "url": "http://painel.iptvmove.com:25461/movie/danga07/1963/3427.mp4"
+      }
+    ],
+    "mediaUrl": "http://painel.iptvmove.com:25461/movie/danga07/1963/3427.mp4",
+    "primarySourceKind": "media",
+    "tmdbId": 69050,
+    "posterUrl": "https://image.tmdb.org/t/p/w500/d8mmn9thQ5dBk2qbv6BCqGUXWK3.jpg",
+    "backdropUrl": "https://image.tmdb.org/t/p/w1280/kb9XvtEnDhBVVit4eeKygqll4EA.jpg",
+    "overview": "Enquanto tentam lidar com problemas típicos da adolescência como amor, sexo, escola e família, Archie e sua turma se envolvem em um grande mistério.",
+    "voteAverage": 8.387,
+    "releaseYear": "2017"
+  },
+  {
+    "id": "ep-riverdale-s01-e008",
+    "type": "series",
+    "title": "Capítulo oito: Estranhos",
+    "series": "Riverdale",
+    "tmdbTitle": "Riverdale",
+    "season": 1,
+    "episode": 8,
+    "year": 0,
+    "tmdbType": "tv",
+    "genres": [
+      "Crime",
+      "Drama",
+      "Mistério"
+    ],
+    "mediaParts": [
+      {
+        "part": 1,
+        "url": "http://painel.iptvmove.com:25461/movie/danga07/1963/3432.mp4"
+      }
+    ],
+    "mediaUrl": "http://painel.iptvmove.com:25461/movie/danga07/1963/3432.mp4",
+    "primarySourceKind": "media",
+    "tmdbId": 69050,
+    "posterUrl": "https://image.tmdb.org/t/p/w500/d8mmn9thQ5dBk2qbv6BCqGUXWK3.jpg",
+    "backdropUrl": "https://image.tmdb.org/t/p/w1280/kb9XvtEnDhBVVit4eeKygqll4EA.jpg",
+    "overview": "Enquanto tentam lidar com problemas típicos da adolescência como amor, sexo, escola e família, Archie e sua turma se envolvem em um grande mistério.",
+    "voteAverage": 8.387,
+    "releaseYear": "2017"
+  },
+  {
+    "id": "ep-riverdale-s01-e009",
+    "type": "series",
+    "title": "Capítulo nove: A grande ilusão",
+    "series": "Riverdale",
+    "tmdbTitle": "Riverdale",
+    "season": 1,
+    "episode": 9,
+    "year": 0,
+    "tmdbType": "tv",
+    "genres": [
+      "Crime",
+      "Drama",
+      "Mistério"
+    ],
+    "mediaParts": [
+      {
+        "part": 1,
+        "url": "http://painel.iptvmove.com:25461/movie/danga07/1963/3435.mp4"
+      }
+    ],
+    "mediaUrl": "http://painel.iptvmove.com:25461/movie/danga07/1963/3435.mp4",
+    "primarySourceKind": "media",
+    "tmdbId": 69050,
+    "posterUrl": "https://image.tmdb.org/t/p/w500/d8mmn9thQ5dBk2qbv6BCqGUXWK3.jpg",
+    "backdropUrl": "https://image.tmdb.org/t/p/w1280/kb9XvtEnDhBVVit4eeKygqll4EA.jpg",
+    "overview": "Enquanto tentam lidar com problemas típicos da adolescência como amor, sexo, escola e família, Archie e sua turma se envolvem em um grande mistério.",
+    "voteAverage": 8.387,
+    "releaseYear": "2017"
+  },
+  {
+    "id": "ep-riverdale-s01-e010",
+    "type": "series",
+    "title": "Capítulo dez: Fim de semana desperdiçado",
+    "series": "Riverdale",
+    "tmdbTitle": "Riverdale",
+    "season": 1,
+    "episode": 10,
+    "year": 0,
+    "tmdbType": "tv",
+    "genres": [
+      "Crime",
+      "Drama",
+      "Mistério"
+    ],
+    "mediaParts": [
+      {
+        "part": 1,
+        "url": "http://painel.iptvmove.com:25461/movie/danga07/1963/3428.mp4"
+      }
+    ],
+    "mediaUrl": "http://painel.iptvmove.com:25461/movie/danga07/1963/3428.mp4",
+    "primarySourceKind": "media",
+    "tmdbId": 69050,
+    "posterUrl": "https://image.tmdb.org/t/p/w500/d8mmn9thQ5dBk2qbv6BCqGUXWK3.jpg",
+    "backdropUrl": "https://image.tmdb.org/t/p/w1280/kb9XvtEnDhBVVit4eeKygqll4EA.jpg",
+    "overview": "Enquanto tentam lidar com problemas típicos da adolescência como amor, sexo, escola e família, Archie e sua turma se envolvem em um grande mistério.",
+    "voteAverage": 8.387,
+    "releaseYear": "2017"
+  },
+  {
+    "id": "ep-riverdale-s01-e011",
+    "type": "series",
+    "title": "Capítulo onze: Para Riverdale e de volta novamente",
+    "series": "Riverdale",
+    "tmdbTitle": "Riverdale",
+    "season": 1,
+    "episode": 11,
+    "year": 0,
+    "tmdbType": "tv",
+    "genres": [
+      "Crime",
+      "Drama",
+      "Mistério"
+    ],
+    "mediaParts": [
+      {
+        "part": 1,
+        "url": "http://painel.iptvmove.com:25461/movie/danga07/1963/3436.mp4"
+      }
+    ],
+    "mediaUrl": "http://painel.iptvmove.com:25461/movie/danga07/1963/3436.mp4",
+    "primarySourceKind": "media",
+    "tmdbId": 69050,
+    "posterUrl": "https://image.tmdb.org/t/p/w500/d8mmn9thQ5dBk2qbv6BCqGUXWK3.jpg",
+    "backdropUrl": "https://image.tmdb.org/t/p/w1280/kb9XvtEnDhBVVit4eeKygqll4EA.jpg",
+    "overview": "Enquanto tentam lidar com problemas típicos da adolescência como amor, sexo, escola e família, Archie e sua turma se envolvem em um grande mistério.",
+    "voteAverage": 8.387,
+    "releaseYear": "2017"
+  },
+  {
+    "id": "ep-riverdale-s01-e012",
+    "type": "series",
+    "title": "Capítulo doze: Anatomia de um assassinato",
+    "series": "Riverdale",
+    "tmdbTitle": "Riverdale",
+    "season": 1,
+    "episode": 12,
+    "year": 0,
+    "tmdbType": "tv",
+    "genres": [
+      "Crime",
+      "Drama",
+      "Mistério"
+    ],
+    "mediaParts": [
+      {
+        "part": 1,
+        "url": "http://painel.iptvmove.com:25461/movie/danga07/1963/3434.mp4"
+      }
+    ],
+    "mediaUrl": "http://painel.iptvmove.com:25461/movie/danga07/1963/3434.mp4",
+    "primarySourceKind": "media",
+    "tmdbId": 69050,
+    "posterUrl": "https://image.tmdb.org/t/p/w500/d8mmn9thQ5dBk2qbv6BCqGUXWK3.jpg",
+    "backdropUrl": "https://image.tmdb.org/t/p/w1280/kb9XvtEnDhBVVit4eeKygqll4EA.jpg",
+    "overview": "Enquanto tentam lidar com problemas típicos da adolescência como amor, sexo, escola e família, Archie e sua turma se envolvem em um grande mistério.",
+    "voteAverage": 8.387,
+    "releaseYear": "2017"
+  },
+  {
+    "id": "ep-riverdale-s01-e013",
+    "type": "series",
+    "title": "Capítulo treze: Melhor a vida no além",
+    "series": "Riverdale",
+    "tmdbTitle": "Riverdale",
+    "season": 1,
+    "episode": 13,
+    "year": 0,
+    "tmdbType": "tv",
+    "genres": [
+      "Crime",
+      "Drama",
+      "Mistério"
+    ],
+    "mediaParts": [
+      {
+        "part": 1,
+        "url": "http://painel.iptvmove.com:25461/movie/danga07/1963/3426.mp4"
+      }
+    ],
+    "mediaUrl": "http://painel.iptvmove.com:25461/movie/danga07/1963/3426.mp4",
+    "primarySourceKind": "media",
+    "tmdbId": 69050,
+    "posterUrl": "https://image.tmdb.org/t/p/w500/d8mmn9thQ5dBk2qbv6BCqGUXWK3.jpg",
+    "backdropUrl": "https://image.tmdb.org/t/p/w1280/kb9XvtEnDhBVVit4eeKygqll4EA.jpg",
+    "overview": "Enquanto tentam lidar com problemas típicos da adolescência como amor, sexo, escola e família, Archie e sua turma se envolvem em um grande mistério.",
+    "voteAverage": 8.387,
+    "releaseYear": "2017"
   }
 ]
