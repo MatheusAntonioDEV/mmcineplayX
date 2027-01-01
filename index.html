@@ -368,7 +368,7 @@
   }
   .stream-retry-guide strong { color: var(--text); }
   #streamLabel:empty { display: none; }
-  .stream-note:has(#streamLabel:empty):not(:has(button:not([hidden]):not([style*="display:none"]), a, select)) { display: none; }
+  .stream-note:has(#streamLabel:empty):not(:has(button:not([hidden]):not([style*="display:none"]), a, select:not([hidden]))) { display: none; }
   .blogger-layout .stream-retry-guide { padding-bottom: 18px; }
   @media (max-height: 480px) {
     .stream-retry-guide { gap: 5px; padding-top: 8px; padding-bottom: 64px; }
@@ -544,6 +544,12 @@
     font-size: 13px; color: var(--text-dim); z-index: 2;
     animation: fadeUp 0.4s cubic-bezier(.2,.7,.2,1) 0.15s backwards;
   }
+  .hls-audio-menu {
+    min-height: 36px; max-width: 100%; padding: 6px 10px; color: var(--text);
+    background: #15202e; border: 1px solid #42556b; border-radius: 7px;
+    font: inherit;
+  }
+  .hls-audio-menu[hidden] { display: none !important; }
   .stream-note button, .stream-note a {
     background: var(--cyan); color: #070b12; border: none; border-radius: 6px;
     padding: 6px 12px; font-weight: 700; font-size: 13px; cursor: pointer;
@@ -1809,7 +1815,7 @@ function mergeProviderParts(kind,...lists) {
   const out=new Map(), valid=kind==='embed'?externalEmbedUrl:kind==='peertube'?peertubeUrl:kind==='vimeo'?vimeoUrl:kind==='media'?validMediaUrl:validOdyseeUrl;
   for(const list of lists) if(Array.isArray(list)) list.forEach((p,i)=>{
     const part=Number(typeof p==='string'?i+1:p?.part),url=valid(typeof p==='string'?p:p?.url);
-    if(Number.isSafeInteger(part)&&part>0&&url)out.set(part,{part,url,...(kind==='embed'&&p?.protected===true?{protected:true}:{})});
+    if(Number.isSafeInteger(part)&&part>0&&url)out.set(part,{part,url,...(kind==='embed'&&p?.protected===true?{protected:true}:{}),...(kind==='media'&&p?.format==='hls'?{format:'hls'}:{})});
   });
   return [...out.values()].sort((a,b)=>a.part-b.part);
 }
@@ -1856,7 +1862,7 @@ function mergeAlternativeSources(...lists) {
     if(!Number.isSafeInteger(option)||option<2||!Number.isSafeInteger(part)||part<1||!url)continue;
     // Um número de opção representa uma fonte, sem misturar provedores.
     if(!slots.has(option)||slots.get(option).kind!==kind)slots.set(option,{kind,parts:new Map()});
-    slots.get(option).parts.set(part,{option,kind,part,url,...(kind==='embed'&&row?.protected===true?{protected:true}:{})});
+    slots.get(option).parts.set(part,{option,kind,part,url,...(kind==='embed'&&row?.protected===true?{protected:true}:{}),...(kind==='media'&&row?.format==='hls'?{format:'hls'}:{})});
   }
   return [...slots.values()].flatMap(s=>[...s.parts.values()]).sort((a,b)=>a.option-b.option||a.part-b.part);
 }
@@ -3306,16 +3312,16 @@ function bloggerPartsOf(ep) {
     return !!(videoEl && typeof videoEl.webkitShowPlaybackTargetPicker === 'function');
   }
 
-  async function castMedia(ep, url) {
+  async function castMedia(ep, url, explicitHls=false) {
     if (!url) throw new Error('sem URL para cast');
-    const isM3U8 = /\.m3u8(\?|$)/i.test(url);
-    const contentType = isM3U8 ? 'application/vnd.apple.mpegurl' : 'video/mp4';
     const title = ep.tmdbTitle || ep.title || 'MMCinePlay';
 
     const ctx = cast.framework.CastContext.getInstance();
     await ctx.requestSession();
     const session = ctx.getCurrentSession();
     if (!session) throw new Error('sem sessão Cast');
+    const marked=explicitHls||providerPartsOf(ep,'media').some(p=>p.format==='hls'&&rewriteArchiveUrl(p.url)===url);
+    const contentType=await isHlsSource(url,marked)?'application/vnd.apple.mpegurl':'video/mp4';
 
     const mediaInfo = new chrome.cast.media.MediaInfo(url, contentType);
     mediaInfo.metadata = new chrome.cast.media.GenericMediaMetadata();
@@ -3428,7 +3434,7 @@ function bloggerPartsOf(ep) {
   function alternativeEpisode(ep,choice) {
     const copy={...ep};
     for(const key of ['mediaUrl','mediaParts','vimeoUrl','vimeoParts','peertubeUrl','peertubeParts','embedUrl','embedParts','odyseeUrl','odyseeParts','bloggerParts','videoId','driveId','telegram','alternativeSources','primarySourceKind','chapters','partDuration'])delete copy[key];
-    const parts=choice.rows.map(r=>({part:r.part,url:r.url,...(r.protected===true?{protected:true}:{})}));
+    const parts=choice.rows.map(r=>({part:r.part,url:r.url,...(r.protected===true?{protected:true}:{}),...(r.format==='hls'?{format:'hls'}:{})}));
     const url=parts[0].url, u=new URL(url);
     if(['media','vimeo','peertube','odysee','embed'].includes(choice.kind))setProviderParts(copy,choice.kind,parts);
     else if(choice.kind==='blogger')copy.bloggerParts=mergeBloggerParts(parts);
@@ -3595,6 +3601,7 @@ function bloggerPartsOf(ep) {
       <div class="blogger-host" id="multipartHost"></div>
       <div class="blogger-toolbar" role="group" aria-label="Controles de partes">
         <div class="blogger-status"><strong id="multiLabel" aria-live="polite"></strong>
+          <select id="multiAudio" class="hls-audio-menu" aria-label="Idioma do áudio" hidden></select>
           <select id="multiPart" aria-label="Selecionar parte" ${parts.length===1?'hidden':''}>${parts.map((p,i)=>`<option value="${i}">Parte ${p.part}</option>`).join('')}</select>
         </div>
         <div class="blogger-navigation" ${parts.length===1?'hidden':''}>
@@ -3613,7 +3620,7 @@ function bloggerPartsOf(ep) {
     const host=document.getElementById('multipartHost'), select=document.getElementById('multiPart');
     const prev=document.getElementById('bloggerPrev'), next=document.getElementById('bloggerNext');
     const label=document.getElementById('multiLabel'), source=document.getElementById('multiExternal'), done=document.getElementById('multiDone');
-    const assist=document.getElementById('multiAssist');
+    const assist=document.getElementById('multiAssist'), audioMenu=document.getElementById('multiAudio');
     const finished=new Set();
     let selected=0, serial=0, recorded=false;
     const full=parts.every((part,index)=>part.part===index+1);
@@ -3633,7 +3640,7 @@ function bloggerPartsOf(ep) {
     }
     function setPart(n,confirmed=false){
       if(n<0||n>=parts.length||!host.isConnected)return;
-      stopActiveVideo();host.replaceChildren();selected=n;const run=++serial;
+      stopActiveVideo();host.replaceChildren();audioMenu.hidden=true;audioMenu.onchange=null;selected=n;const run=++serial;
       const part=parts[n];
       const current=()=>host.isConnected&&overlay.classList.contains('open')&&serial===run;
       label.textContent=kind==='peertube'&&parts.length===1&&part.part===1?'Vídeo completo':'Parte '+part.part+' · '+(n+1)+' de '+parts.length;
@@ -3685,18 +3692,19 @@ function bloggerPartsOf(ep) {
         video.addEventListener('play',()=>{if(current())record();});
         video.addEventListener('ended',ended);video.addEventListener('error',error);
         host.append(video);activeDirectVideo=video;
-        isHlsSource(raw).then(hls=>{
+        isHlsSource(raw,part.format==='hls').then(hls=>{
         if(!current()||activeDirectVideo!==video)return;
-        if(!hls||video.canPlayType('application/vnd.apple.mpegurl')){video.src=raw;video.play().catch(()=>{});return;}
+        if(!hls||(part.format!=='hls'&&video.canPlayType('application/vnd.apple.mpegurl'))){if(hls)setupAudioMenu(audioMenu,video);video.src=raw;video.play().catch(()=>{});return;}
         return import('https://cdn.jsdelivr.net/npm/hls.js@1/dist/hls.mjs').then(mod=>{
           if(!current()||activeDirectVideo!==video)return;
-          if(!mod.default.isSupported()){video.src=raw;return;}
+          if(!mod.default.isSupported()){setupAudioMenu(audioMenu,video);video.src=raw;return;}
           const instance=new mod.default();activeHls=instance;
+          setupAudioMenu(audioMenu,video,instance,mod.default);
           instance.loadSource(raw);instance.attachMedia(video);
           instance.on(mod.default.Events.MANIFEST_PARSED,()=>video.play().catch(()=>{}));
           instance.on(mod.default.Events.ERROR,(_,d)=>{if(d.fatal)error();});
         });
-        }).catch(error);
+        }).catch(()=>{if(current()&&activeDirectVideo===video&&video.canPlayType('application/vnd.apple.mpegurl')){setupAudioMenu(audioMenu,video);video.src=raw;video.play().catch(()=>{});}else error();});
       }else{
         const embed=kind==='vimeo'||kind==='peertube'||kind==='embed'?new URL(part.url):odyseeEmbedUrl({odyseeUrl:part.url});
         if(!embed){
@@ -3745,7 +3753,7 @@ function bloggerPartsOf(ep) {
     assist.addEventListener('click',record);
     source.addEventListener('click',()=>{if(!assist.hidden)record();});
     document.getElementById('bloggerBack').addEventListener('click',()=>group?openSeries(group,ep.season):openCinema(ep));
-    document.getElementById('multiCast')?.addEventListener('click',()=>castMedia(ep,rewriteArchiveUrl(parts[selected].url)).catch(()=>{label.textContent='Não foi possível transmitir esta parte';}));
+    document.getElementById('multiCast')?.addEventListener('click',()=>castMedia(ep,rewriteArchiveUrl(parts[selected].url),parts[selected].format==='hls').catch(()=>{label.textContent='Não foi possível transmitir esta parte';}));
     attachSeasonPartControls(ep,opts);
     prepareOverlayOpen();setPart(0);requestOverlayFullscreen();focusOverlayPrimary();
   }
@@ -3814,15 +3822,90 @@ function bloggerPartsOf(ep) {
   }
 
   // Detecta HLS sem extensão apenas quando a origem autoriza a leitura do Content-Type.
-  async function isHlsSource(url) {
+  // Manifestos de mídia autorizados: não depende do sufixo .m3u8.
+  async function isHlsSource(url, explicit=false) {
+    if(explicit)return true;
     if (/\.m3u8(?:[?#]|$)/i.test(url)) return true;
     if (/\.(?:mp4|webm|m4v|mov|og[gv])(?:[?#]|$)/i.test(url)) return false;
     const controller=new AbortController();
-    const timer=setTimeout(()=>controller.abort(),2200);
+    const timer=setTimeout(()=>controller.abort(),3000);
+    let reader;
     try{
-      const response=await fetch(url,{method:'HEAD',signal:controller.signal,credentials:'omit'});
-      return response.ok && /(?:mpegurl|m3u8)/i.test(response.headers.get('content-type')||'');
-    }catch(_){return false;}finally{clearTimeout(timer);}
+      let type='';
+      try{
+        const response=await fetch(url,{method:'HEAD',signal:controller.signal,credentials:'omit'});
+        if(response.ok)type=response.headers.get('content-type')||'';
+      }catch(_){}
+      if(/(?:mpegurl|m3u8)/i.test(type))return true;
+      if(/^(?:video|audio|image)\//i.test(type))return false;
+      if(type&&!/^(?:text\/plain|application\/octet-stream)/i.test(type))return false;
+      const response=await fetch(url,{method:'GET',signal:controller.signal,credentials:'omit'});
+      if(!response.ok)return false;
+      const contentType=response.headers.get('content-type')||'';
+      if(/(?:mpegurl|m3u8)/i.test(contentType))return true;
+      if(contentType&&!/^(?:text\/plain|application\/octet-stream)/i.test(contentType))return false;
+      if(!response.body)return false;
+      reader=response.body.getReader();
+      const decoder=new TextDecoder();let prefix='';
+      while(prefix.length<128){
+        const {done,value}=await reader.read();
+        if(done)break;
+        prefix+=decoder.decode(value.subarray(0,128),{stream:true});
+        if(prefix.includes('\n')||prefix.length>=8)break;
+      }
+      return /^\uFEFF?#EXTM3U(?:\r?\n|\s|$)/.test(prefix);
+    }catch(_){return false;}finally{
+      controller.abort();
+      if(reader)reader.cancel().catch(()=>{});
+      clearTimeout(timer);
+    }
+  }
+  function preferredPortugueseTrack(tracks) {
+    return tracks.findIndex(t=>/^(?:pt|por)(?:[-_]|$)/i.test(t.lang||t.language||'')||/portugu[eê]s|portuguese|dublado/i.test(t.name||t.label||''));
+  }
+  function setupAudioMenu(select,video,hls,Hls) {
+    if(!select)return;
+    select.hidden=true;
+    let preferred=false;
+    const alive=()=>activeDirectVideo===video&&video.isConnected&&select.isConnected;
+    const getTracks=()=>hls?Array.from(hls.audioTracks||[]):Array.from(video.audioTracks||[]);
+    const chosen=()=>hls?hls.audioTrack:getTracks().findIndex(t=>t.enabled);
+    const choose=n=>{
+      if(hls)hls.audioTrack=n;
+      else getTracks().forEach((t,j)=>{t.enabled=j===n;});
+    };
+    function sync(){
+      if(!alive())return;
+      const tracks=getTracks();
+      select.hidden=tracks.length<2;
+      if(!tracks.length)return;
+      const signature=JSON.stringify(tracks.map(t=>[t.name||t.label||'',t.lang||t.language||'']));
+      if(select.dataset.tracks!==signature){
+        select.replaceChildren(...tracks.map((t,j)=>{
+          const opt=document.createElement('option');opt.value=String(j);
+          const lang=t.lang||t.language||'';
+          opt.textContent=/^(?:pt|por)(?:[-_]|$)/i.test(lang)?'Português':/^(?:en|eng)(?:[-_]|$)/i.test(lang)?'Inglês':t.name||t.label||lang||('Áudio '+(j+1));return opt;
+        }));
+        select.dataset.tracks=signature;
+      }
+      if(!preferred){
+        const pt=preferredPortugueseTrack(tracks);
+        if(pt>=0){preferred=true;if(chosen()!==pt)choose(pt);}
+      }
+      if(chosen()>=0)select.value=String(chosen());
+    }
+    select.onchange=()=>{
+      if(alive()&&Number(select.value)>=0&&Number(select.value)<getTracks().length){preferred=true;choose(Number(select.value));}
+    };
+    select.dataset.tracks='';
+    if(hls){
+      for(const event of [Hls.Events.MANIFEST_PARSED,Hls.Events.AUDIO_TRACKS_UPDATED,Hls.Events.AUDIO_TRACK_SWITCHED])if(event)hls.on(event,sync);
+    }else{
+      video.addEventListener('loadedmetadata',sync);
+      video.audioTracks?.addEventListener?.('addtrack',sync);
+      video.audioTracks?.addEventListener?.('change',sync);
+    }
+    sync();
   }
   function openMedia(ep, opts) {
     const parts=providerPartsOf(ep,'media');
@@ -3841,6 +3924,7 @@ function bloggerPartsOf(ep) {
     overlayInner.innerHTML = `
       <div id="streamHost" style="width:100%;height:100%;background:#000;position:relative;"></div>
       <div class="stream-note">
+        <select id="streamAudio" class="hls-audio-menu" aria-label="Idioma do áudio" hidden></select>
         <span id="streamLabel">${ep.seasonPart?`Temporada ${Number(ep.season)} · Parte ${Number(ep.seasonPart)}`:"Tocando direto"}</span>
         ${ep.seasonPart&&Array.isArray(ep.chapters)&&ep.chapters.length?`<select id="seasonChapter" aria-label="Ir ao episódio" style="min-height:40px;color:inherit;background:#15202e;border:1px solid #42556b;border-radius:7px;padding:6px"><option value="">Ir ao episódio</option>${ep.chapters.map(c=>`<option value="${Number(c.start)}">Episódio ${Number(c.episode)}</option>`).join("")}</select>`:""}
         ${canCast() ? `<button id="castBtn" class="secondary">📺 Transmitir para TV</button>` : ''}
@@ -3868,6 +3952,7 @@ function bloggerPartsOf(ep) {
       const label = document.getElementById('streamLabel');
       if(activeDirectVideo!==v)return;
       if (label) label.textContent = '';
+      const audioMenu=document.getElementById('streamAudio');if(audioMenu)audioMenu.hidden=true;
       host.innerHTML = `<div class="stream-loading stream-retry-guide" role="status">
         <span class="retry-icon" aria-hidden="true">▶</span>
         <h2>Quase lá!</h2>
@@ -3911,10 +3996,13 @@ function bloggerPartsOf(ep) {
     }
     {
       (async () => {
-        const isM3U8=await isHlsSource(playbackUrl);
+        const explicitHls=!hasTelegram(ep)&&parts[0]?.format==='hls';
+        const audioMenu=document.getElementById('streamAudio');
+        const isM3U8=await isHlsSource(playbackUrl,explicitHls);
         if(activeDirectVideo!==v)return;
         if(!isM3U8){v.src=playbackUrl;v.play().catch(()=>{});return;}
-        if (v.canPlayType('application/vnd.apple.mpegurl')) {
+        if (!explicitHls&&v.canPlayType('application/vnd.apple.mpegurl')) {
+          setupAudioMenu(audioMenu,v);
           v.src = playbackUrl;
           v.play().catch(() => {});
           return;
@@ -3926,6 +4014,7 @@ function bloggerPartsOf(ep) {
           if (Hls.isSupported()) {
             const hls = new Hls();
             activeHls = hls;
+            setupAudioMenu(audioMenu,v,hls,Hls);
             hls.loadSource(playbackUrl);
             hls.attachMedia(v);
             hls.on(Hls.Events.MANIFEST_PARSED, () => { v.play().catch(() => {}); });
@@ -3936,10 +4025,11 @@ function bloggerPartsOf(ep) {
               }
             });
           } else {
-            v.src = playbackUrl;
+            setupAudioMenu(audioMenu,v);v.src = playbackUrl;
           }
         } catch (_) {
           if (activeDirectVideo !== v) return;
+          if(v.canPlayType('application/vnd.apple.mpegurl')){setupAudioMenu(audioMenu,v);v.src=playbackUrl;v.play().catch(()=>{});return;}
           const label = document.getElementById('streamLabel');
           if (label) label.textContent = 'Falha ao carregar hls.js';
         }
