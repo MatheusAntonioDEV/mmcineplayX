@@ -235999,5 +235999,37 @@
       "Ficção científica",
       "Aventura"
     ]
+  },
+  {
+    "id": "ep-riverdale-s01-e001",
+    "type": "series",
+    "title": "Capítulo um: Na margem do rio",
+    "series": "Riverdale",
+    "tmdbTitle": "Riverdale",
+    "season": 1,
+    "episode": 1,
+    "year": 0,
+    "tmdbType": "tv",
+    "genres": [
+      "Crime",
+      "Drama",
+      "Mistério"
+    ],
+    "mediaParts": [
+      {
+        "part": 1,
+        "url": "https://vaiquecol.com/cdn/hls/e4dec03e04e47b017210e8388ed259a2/master.txt",
+        "format": "hls"
+      }
+    ],
+    "mediaUrl": "https://vaiquecol.com/cdn/hls/e4dec03e04e47b017210e8388ed259a2/master.txt",
+    "primarySourceKind": "media",
+    "tmdbId": 69050,
+    "posterUrl": "https://image.tmdb.org/t/p/w500/d8mmn9thQ5dBk2qbv6BCqGUXWK3.jpg",
+    "backdropUrl": "https://image.tmdb.org/t/p/w1280/kb9XvtEnDhBVVit4eeKygqll4EA.jpg",
+    "overview": "Enquanto tentam lidar com problemas típicos da adolescência como amor, sexo, escola e família, Archie e sua turma se envolvem em um grande mistério.",
+    "voteAverage": 8.387,
+    "releaseYear": "2017",
+    "bloggerParts": []
   }
 ]
