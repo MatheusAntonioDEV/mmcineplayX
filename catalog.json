@@ -2883,7 +2883,7 @@
     "id": "ep-harry-potter-s01-e001",
     "type": "series",
     "title": "Episódio 1",
-    "series": "Harry potter",
+    "series": "Harry Potter",
     "season": 1,
     "episode": 1,
     "year": 2026,
@@ -2904,13 +2904,14 @@
         "part": 1,
         "url": "https://1126841.gvideo.io/videos/1126841_wUsfrI7jSmPeXdB/master.m3u8"
       }
-    ]
+    ],
+    "featured": false
   },
   {
     "id": "ep-harry-potter-s01-e002",
     "type": "series",
     "title": "Episódio 2",
-    "series": "Harry potter",
+    "series": "Harry Potter",
     "season": 1,
     "episode": 2,
     "year": 2026,
@@ -2931,7 +2932,8 @@
         "part": 1,
         "url": "https://1126841.gvideo.io/videos/1126841_6nZlrZp0O4XLh3RJ/master.m3u8"
       }
-    ]
+    ],
+    "featured": false
   },
   {
     "seasonPart": 1,
